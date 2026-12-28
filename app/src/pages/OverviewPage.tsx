@@ -10,16 +10,21 @@ import {
   SectionCard,
 } from "../components/UiPrimitives";
 import { api } from "../lib/api";
-import type { ExperimentName, OverviewResponse, PageId } from "../types/api";
+import type { CampaignPlan, ExperimentName, OverviewResponse, PageId } from "../types/api";
 
 export function OverviewPage({
   experiment,
+  plan,
   onNavigate,
+  onSelectTier,
 }: {
   experiment: ExperimentName;
+  plan: CampaignPlan;
   onNavigate: (page: PageId) => void;
+  onSelectTier: (tier: string) => void;
 }) {
   const [data, setData] = useState<OverviewResponse | null>(null);
+  const [showBacktest, setShowBacktest] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -39,6 +44,24 @@ export function OverviewPage({
     if (!data) return {};
     const items = [data.random_baseline, data.rule_baseline, data.default_scenario];
     const labels = ["Calling at Random", "Simple Business Rule", "Prioritized Call List"];
+    const series = [
+      {
+        name: "Projected Net Value",
+        type: "bar",
+        barMaxWidth: 38,
+        itemStyle: { color: "#0f766e", borderRadius: [4, 4, 0, 0] },
+        data: items.map((s) => s.expected.net_value),
+      },
+    ];
+    if (showBacktest) {
+      series.push({
+        name: "Historical Backtest Value",
+        type: "bar",
+        barMaxWidth: 38,
+        itemStyle: { color: "#1d4ed8", borderRadius: [4, 4, 0, 0] },
+        data: items.map((s) => s.realized_holdout?.net_value ?? 0),
+      });
+    }
     return {
       tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
       legend: { top: 0, textStyle: { color: "#475569", fontSize: 12 } },
@@ -50,24 +73,9 @@ export function OverviewPage({
         nameTextStyle: { color: "#64748b", fontSize: 11 },
         splitLine: { lineStyle: { color: "#f1f0eb" } },
       },
-      series: [
-        {
-          name: "Projected Net Value",
-          type: "bar",
-          barMaxWidth: 36,
-          itemStyle: { color: "#0f766e", borderRadius: [4, 4, 0, 0] },
-          data: items.map((s) => s.expected.net_value),
-        },
-        {
-          name: "Observed Holdout Value",
-          type: "bar",
-          barMaxWidth: 36,
-          itemStyle: { color: "#1d4ed8", borderRadius: [4, 4, 0, 0] },
-          data: items.map((s) => s.realized_holdout?.net_value ?? 0),
-        },
-      ],
+      series,
     };
-  }, [data]);
+  }, [data, showBacktest]);
 
   if (error) return <ErrorPanel message={error} />;
   if (!data) return <LoadingPanel />;
@@ -75,13 +83,7 @@ export function OverviewPage({
   const topK = data.default_scenario;
   const randomBaseline = data.random_baseline;
   const extraValueVsRandom = topK.expected.net_value - randomBaseline.expected.net_value;
-  const forecastGapPct =
-    topK.realized_holdout && topK.realized_holdout.net_value !== 0
-      ? Math.abs(
-          (topK.expected.net_value - topK.realized_holdout.net_value) /
-            topK.realized_holdout.net_value
-        ) * 100
-      : 0;
+  const estAgentDays = Math.ceil(plan.maxCapacity / Math.max(1, plan.callsPerAgentDay));
 
   return (
     <div className="space-y-6">
@@ -98,9 +100,9 @@ export function OverviewPage({
             <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
               Out of {data.scored_population.toLocaleString("en-US")} eligible customers, only about{" "}
               {formatPct(data.observed_subscription_rate, 1)} typically subscribe to a term deposit.
-              This workspace ranks every customer by pre-call sign-up likelihood so your team can
-              focus limited calls on the highest-potential conversations, test budget scenarios, and
-              export a ready-to-use call list.
+              This workspace ranks every customer by pre-call sign-up likelihood, groups them into
+              actionable priority tiers, lets you simulate team capacity and budget, and exports a
+              ready-to-use call list with pre-call talking cues.
             </p>
           </div>
 
@@ -116,7 +118,7 @@ export function OverviewPage({
             </button>
             <button
               type="button"
-              onClick={() => onNavigate("customers")}
+              onClick={() => onSelectTier("all")}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6d3cb] bg-white px-3.5 py-2 text-xs font-medium text-[#14191f] hover:bg-[#f8f7f4]"
             >
               <Users className="h-3.5 w-3.5" />
@@ -141,7 +143,7 @@ export function OverviewPage({
           meta={`Typical response rate: ${formatPct(data.observed_subscription_rate, 1)}`}
         />
         <KpiCard
-          label="Projected Sign-Ups (Top 1,000 Calls)"
+          label="Projected Sign-Ups (Top 1,000)"
           value={topK.expected.subscriptions.toFixed(0)}
           meta={`${formatPct(topK.expected.conversion_rate, 1)} projected response (${data.test_metrics.lift_at_1000.toFixed(1)}x vs random)`}
           accent="teal"
@@ -153,20 +155,76 @@ export function OverviewPage({
           accent="blue"
         />
         <KpiCard
-          label="Forecast Track Record"
-          value={formatEur(topK.realized_holdout?.net_value ?? 0)}
-          meta={`Observed holdout result (${forecastGapPct.toFixed(1)}% vs projection)`}
+          label="Active Plan Workload"
+          value={`${estAgentDays} agent-days`}
+          meta={`${plan.maxCapacity.toLocaleString()} calls at ${plan.callsPerAgentDay} calls/agent/day`}
           accent="amber"
         />
       </div>
 
+      {/* Priority Tiers Breakdown */}
+      <SectionCard
+        title="Customer Pool by Operational Priority Tier"
+        subtitle="Click any tier to open the pre-filtered Call List for agent assignment"
+      >
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {data.tier_summary.map((t) => {
+            const tone = t.tier.startsWith("Tier 1")
+              ? "border-teal-200 bg-teal-50/40 hover:border-teal-400"
+              : t.tier.startsWith("Tier 2")
+                ? "border-blue-200 bg-blue-50/40 hover:border-blue-400"
+                : "border-[#e6e4de] bg-[#faf9f6] hover:border-slate-400";
+            const badge = t.tier.startsWith("Tier 1")
+              ? "bg-teal-100 text-teal-900"
+              : t.tier.startsWith("Tier 2")
+                ? "bg-blue-100 text-blue-900"
+                : "bg-slate-200 text-slate-700";
+            return (
+              <button
+                key={t.tier}
+                type="button"
+                onClick={() => onSelectTier(t.tier)}
+                className={`rounded-xl border p-4 text-left transition-colors ${tone}`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className={`rounded px-2 py-0.5 text-[11px] font-semibold ${badge}`}>
+                    {t.tier}
+                  </span>
+                  <span className="font-mono-num text-xs text-[#5b6572]">
+                    {formatPct(t.share, 1)} of pool
+                  </span>
+                </div>
+                <p className="font-mono-num mt-2.5 text-2xl font-semibold text-[#14191f]">
+                  {t.count.toLocaleString()} customers
+                </p>
+                <p className="mt-1 text-xs text-[#475569]">{t.rule}</p>
+                <p className="font-mono-num mt-2 text-xs font-medium text-[#0f766e]">
+                  Avg likelihood {formatPct(t.avg_likelihood, 1)} (~{t.expected_subscriptions.toFixed(0)} projected sign-ups)
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </SectionCard>
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <SectionCard
           title="Campaign Return by Targeting Approach (1,000 Calls)"
-          subtitle="Default planning assumptions: EUR 5 per call, EUR 100 net value per term deposit sign-up"
+          subtitle="Default assumptions: EUR 5 per call, EUR 100 net value per sign-up"
+          action={
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#475569]">
+              <input
+                type="checkbox"
+                checked={showBacktest}
+                onChange={(e) => setShowBacktest(e.target.checked)}
+                className="accent-[#1d4ed8]"
+              />
+              Show Historical Backtest
+            </label>
+          }
           className="lg:col-span-2"
         >
-          <EChart option={strategyChart} height={300} />
+          <EChart option={strategyChart} height={290} />
         </SectionCard>
 
         <SectionCard
@@ -196,19 +254,21 @@ export function OverviewPage({
                 {formatPct(data.test_metrics.recall_at_1000, 1)} of all sign-ups
               </dd>
             </div>
-            <div className="flex justify-between pb-1">
-              <dt className="text-[#5b6572]">Projected vs Holdout Sign-Ups</dt>
-              <dd className="font-mono-num font-medium">
-                {topK.expected.subscriptions.toFixed(0)} projected /{" "}
-                {topK.realized_holdout?.subscriptions} observed
-              </dd>
-            </div>
+            {showBacktest && (
+              <div className="flex justify-between pb-1">
+                <dt className="text-[#5b6572]">Historical Backtest Value</dt>
+                <dd className="font-mono-num font-medium text-[#1d4ed8]">
+                  {formatEur(topK.realized_holdout?.net_value ?? 0)} (
+                  {topK.realized_holdout?.subscriptions} sign-ups)
+                </dd>
+              </div>
+            )}
           </dl>
 
           <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-xs leading-relaxed text-amber-950">
             <span className="font-semibold">Planning Note: </span>
-            EUR 5 per call and EUR 100 per sign-up are adjustable planning assumptions. Results show
-            expected targeting return from historical campaign data, not guaranteed causal uplift.
+            Unit cost and sign-up value are editable in the Campaign Simulator. Figures reflect
+            expected targeting return from historical data, not guaranteed causal uplift.
           </div>
         </SectionCard>
       </div>

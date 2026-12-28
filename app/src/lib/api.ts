@@ -53,6 +53,7 @@ export const api = {
     age_group?: string;
     housing?: string;
     poutcome?: string;
+    tier?: string;
     selected_only?: boolean;
     sort_by?: string;
     sort_dir?: string;
@@ -78,6 +79,7 @@ export const api = {
     age_group?: string;
     housing?: string;
     poutcome?: string;
+    tier?: string;
     selected_only?: boolean;
   }) => {
     const qs = new URLSearchParams();

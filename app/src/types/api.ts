@@ -1,6 +1,24 @@
 export type ExperimentName = "experiment_a" | "experiment_b";
 export type TargetingMode = "threshold" | "top_k_capacity";
 
+export interface CampaignPlan {
+  mode: TargetingMode;
+  threshold: number;
+  maxCapacity: number;
+  costPerCall: number;
+  netValuePerSub: number;
+  callsPerAgentDay: number;
+}
+
+export interface PriorityTierSummary {
+  tier: string;
+  rule: string;
+  count: number;
+  share: number;
+  avg_likelihood: number;
+  expected_subscriptions: number;
+}
+
 export type PageId =
   | "overview"
   | "models"
@@ -59,6 +77,7 @@ export interface OverviewResponse {
   default_scenario: StrategyOutcome;
   random_baseline: StrategyOutcome;
   rule_baseline: StrategyOutcome;
+  tier_summary: PriorityTierSummary[];
   reliability_status: string;
   caveat: string;
 }
@@ -195,6 +214,7 @@ export interface LocalDriver {
 export interface CustomerRow {
   synthetic_row_id: string;
   priority_rank: number;
+  priority_tier: string;
   prob_calibrated: number;
   prob_raw: number;
   selected: boolean;
@@ -225,6 +245,7 @@ export interface CustomersResponse {
     age_groups: string[];
     housing: string[];
     poutcomes: string[];
+    tiers?: string[];
   };
   items: CustomerRow[];
 }

@@ -17,7 +17,7 @@ import { MethodologyPage } from "./pages/MethodologyPage";
 import { ModelsPage } from "./pages/ModelsPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { SimulatorPage } from "./pages/SimulatorPage";
-import type { ExperimentName, PageId } from "./types/api";
+import type { CampaignPlan, ExperimentName, PageId } from "./types/api";
 
 interface NavItem {
   id: PageId;
@@ -104,21 +104,61 @@ export default function App() {
   const [page, setPage] = useState<PageId>("overview");
   const [experiment, setExperiment] = useState<ExperimentName>("experiment_b");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [tierFilter, setTierFilter] = useState<string>("all");
+  const [plan, setPlan] = useState<CampaignPlan>({
+    mode: "top_k_capacity",
+    threshold: 0.2,
+    maxCapacity: 1000,
+    costPerCall: 5,
+    netValuePerSub: 100,
+    callsPerAgentDay: 40,
+  });
 
   const activeNav = ALL_NAV_ITEMS.find((item) => item.id === page) ?? ALL_NAV_ITEMS[0];
+
+  const handleOpenCallListWithTier = (tier: string) => {
+    setTierFilter(tier);
+    setPage("customers");
+  };
 
   const renderPage = () => {
     switch (page) {
       case "overview":
-        return <OverviewPage experiment={experiment} onNavigate={setPage} />;
+        return (
+          <OverviewPage
+            experiment={experiment}
+            plan={plan}
+            onNavigate={setPage}
+            onSelectTier={handleOpenCallListWithTier}
+          />
+        );
       case "models":
         return <ModelsPage experiment={experiment} />;
       case "calibration":
         return <CalibrationPage experiment={experiment} />;
       case "simulator":
-        return <SimulatorPage experiment={experiment} />;
+        return (
+          <SimulatorPage
+            experiment={experiment}
+            plan={plan}
+            onUpdatePlan={setPlan}
+            onApplyToCallList={() => {
+              setTierFilter("all");
+              setPage("customers");
+            }}
+          />
+        );
       case "customers":
-        return <CustomersPage experiment={experiment} />;
+        return (
+          <CustomersPage
+            experiment={experiment}
+            plan={plan}
+            onUpdatePlan={setPlan}
+            tierFilter={tierFilter}
+            onChangeTierFilter={setTierFilter}
+            onOpenSimulator={() => setPage("simulator")}
+          />
+        );
       case "fairness":
         return <FairnessPage experiment={experiment} />;
       case "methodology":
