@@ -1,0 +1,920 @@
+{
+  "test_set_size": 6782,
+  "test_positive_rate": 0.116927,
+  "bootstrap_iterations": 1000,
+  "confidence_level": 0.95,
+  "experiments": {
+    "experiment_a": {
+      "selected_base_model": "CatBoost (Optuna)",
+      "selected_calibration_method": "raw",
+      "validation_calibration_selection": {
+        "raw": {
+          "val_brier_score": 0.08697,
+          "val_log_loss": 0.30624,
+          "val_ece": 0.00693
+        },
+        "sigmoid": {
+          "val_brier_score": 0.08696,
+          "val_log_loss": 0.3063,
+          "val_ece": 0.0049
+        },
+        "isotonic": {
+          "val_brier_score": 0.08747,
+          "val_log_loss": 0.31552,
+          "val_ece": 0.00613
+        }
+      },
+      "calibration_comparison": {
+        "raw": {
+          "test_metrics": {
+            "roc_auc": 0.7397,
+            "pr_auc": 0.3896,
+            "brier_score": 0.0868,
+            "log_loss": 0.3064,
+            "precision_at_05": 0.7211,
+            "recall_at_05": 0.1728,
+            "f1_at_05": 0.2787,
+            "precision_at_1000": 0.373,
+            "recall_at_1000": 0.4704,
+            "lift_at_1000": 3.19,
+            "ece": 0.00947
+          },
+          "calibration_bins": [
+            {
+              "bin_index": 1,
+              "prob_min": 0.0217,
+              "prob_max": 0.0451,
+              "count": 679,
+              "mean_predicted": 0.03906,
+              "observed_rate": 0.04418,
+              "gap": -0.00512
+            },
+            {
+              "bin_index": 2,
+              "prob_min": 0.0451,
+              "prob_max": 0.0534,
+              "count": 678,
+              "mean_predicted": 0.04961,
+              "observed_rate": 0.05162,
+              "gap": -0.00201
+            },
+            {
+              "bin_index": 3,
+              "prob_min": 0.0534,
+              "prob_max": 0.0606,
+              "count": 678,
+              "mean_predicted": 0.05687,
+              "observed_rate": 0.0472,
+              "gap": 0.00968
+            },
+            {
+              "bin_index": 4,
+              "prob_min": 0.0606,
+              "prob_max": 0.0689,
+              "count": 678,
+              "mean_predicted": 0.06478,
+              "observed_rate": 0.06637,
+              "gap": -0.00159
+            },
+            {
+              "bin_index": 5,
+              "prob_min": 0.0689,
+              "prob_max": 0.0768,
+              "count": 678,
+              "mean_predicted": 0.0727,
+              "observed_rate": 0.07375,
+              "gap": -0.00105
+            },
+            {
+              "bin_index": 6,
+              "prob_min": 0.0768,
+              "prob_max": 0.0886,
+              "count": 678,
+              "mean_predicted": 0.08242,
+              "observed_rate": 0.0708,
+              "gap": 0.01162
+            },
+            {
+              "bin_index": 7,
+              "prob_min": 0.0886,
+              "prob_max": 0.1047,
+              "count": 678,
+              "mean_predicted": 0.09629,
+              "observed_rate": 0.10029,
+              "gap": -0.00401
+            },
+            {
+              "bin_index": 8,
+              "prob_min": 0.1047,
+              "prob_max": 0.1323,
+              "count": 678,
+              "mean_predicted": 0.11794,
+              "observed_rate": 0.0944,
+              "gap": 0.02355
+            },
+            {
+              "bin_index": 9,
+              "prob_min": 0.1323,
+              "prob_max": 0.2121,
+              "count": 678,
+              "mean_predicted": 0.16139,
+              "observed_rate": 0.16224,
+              "gap": -0.00085
+            },
+            {
+              "bin_index": 10,
+              "prob_min": 0.2121,
+              "prob_max": 0.8769,
+              "count": 679,
+              "mean_predicted": 0.41662,
+              "observed_rate": 0.45803,
+              "gap": -0.04141
+            }
+          ]
+        },
+        "sigmoid": {
+          "test_metrics": {
+            "roc_auc": 0.7397,
+            "pr_auc": 0.3896,
+            "brier_score": 0.0867,
+            "log_loss": 0.3062,
+            "precision_at_05": 0.7005,
+            "recall_at_05": 0.1828,
+            "f1_at_05": 0.29,
+            "precision_at_1000": 0.373,
+            "recall_at_1000": 0.4704,
+            "lift_at_1000": 3.19,
+            "ece": 0.00906
+          },
+          "calibration_bins": [
+            {
+              "bin_index": 1,
+              "prob_min": 0.0195,
+              "prob_max": 0.0423,
+              "count": 679,
+              "mean_predicted": 0.03633,
+              "observed_rate": 0.04418,
+              "gap": -0.00785
+            },
+            {
+              "bin_index": 2,
+              "prob_min": 0.0423,
+              "prob_max": 0.0506,
+              "count": 678,
+              "mean_predicted": 0.04677,
+              "observed_rate": 0.05162,
+              "gap": -0.00485
+            },
+            {
+              "bin_index": 3,
+              "prob_min": 0.0506,
+              "prob_max": 0.0578,
+              "count": 678,
+              "mean_predicted": 0.05404,
+              "observed_rate": 0.0472,
+              "gap": 0.00684
+            },
+            {
+              "bin_index": 4,
+              "prob_min": 0.0578,
+              "prob_max": 0.0662,
+              "count": 678,
+              "mean_predicted": 0.06202,
+              "observed_rate": 0.06637,
+              "gap": -0.00436
+            },
+            {
+              "bin_index": 5,
+              "prob_min": 0.0662,
+              "prob_max": 0.0743,
+              "count": 678,
+              "mean_predicted": 0.07005,
+              "observed_rate": 0.07375,
+              "gap": -0.00369
+            },
+            {
+              "bin_index": 6,
+              "prob_min": 0.0743,
+              "prob_max": 0.0863,
+              "count": 678,
+              "mean_predicted": 0.08,
+              "observed_rate": 0.0708,
+              "gap": 0.0092
+            },
+            {
+              "bin_index": 7,
+              "prob_min": 0.0863,
+              "prob_max": 0.1031,
+              "count": 678,
+              "mean_predicted": 0.09429,
+              "observed_rate": 0.10029,
+              "gap": -0.00601
+            },
+            {
+              "bin_index": 8,
+              "prob_min": 0.1031,
+              "prob_max": 0.1319,
+              "count": 678,
+              "mean_predicted": 0.11682,
+              "observed_rate": 0.0944,
+              "gap": 0.02243
+            },
+            {
+              "bin_index": 9,
+              "prob_min": 0.1319,
+              "prob_max": 0.2166,
+              "count": 678,
+              "mean_predicted": 0.16266,
+              "observed_rate": 0.16224,
+              "gap": 0.00042
+            },
+            {
+              "bin_index": 10,
+              "prob_min": 0.2166,
+              "prob_max": 0.8974,
+              "count": 679,
+              "mean_predicted": 0.4333,
+              "observed_rate": 0.45803,
+              "gap": -0.02473
+            }
+          ]
+        },
+        "isotonic": {
+          "test_metrics": {
+            "roc_auc": 0.7385,
+            "pr_auc": 0.3743,
+            "brier_score": 0.0867,
+            "log_loss": 0.308,
+            "precision_at_05": 0.6712,
+            "recall_at_05": 0.1879,
+            "f1_at_05": 0.2936,
+            "precision_at_1000": 0.368,
+            "recall_at_1000": 0.4641,
+            "lift_at_1000": 3.1473,
+            "ece": 0.00982
+          },
+          "calibration_bins": [
+            {
+              "bin_index": 1,
+              "prob_min": 0.0,
+              "prob_max": 0.041,
+              "count": 56,
+              "mean_predicted": 0.04079,
+              "observed_rate": 0.04661,
+              "gap": -0.00582
+            },
+            {
+              "bin_index": 2,
+              "prob_min": 0.041,
+              "prob_max": 0.041,
+              "count": 0,
+              "mean_predicted": 0.05622,
+              "observed_rate": 0.04636,
+              "gap": 0.00986
+            },
+            {
+              "bin_index": 3,
+              "prob_min": 0.041,
+              "prob_max": 0.065,
+              "count": 2069,
+              "mean_predicted": 0.06503,
+              "observed_rate": 0.07916,
+              "gap": -0.01413
+            },
+            {
+              "bin_index": 4,
+              "prob_min": 0.065,
+              "prob_max": 0.0652,
+              "count": 761,
+              "mean_predicted": 0.0737,
+              "observed_rate": 0.06394,
+              "gap": 0.00976
+            },
+            {
+              "bin_index": 5,
+              "prob_min": 0.0652,
+              "prob_max": 0.0776,
+              "count": 299,
+              "mean_predicted": 0.09104,
+              "observed_rate": 0.09255,
+              "gap": -0.00151
+            },
+            {
+              "bin_index": 6,
+              "prob_min": 0.0776,
+              "prob_max": 0.0928,
+              "count": 1227,
+              "mean_predicted": 0.0929,
+              "observed_rate": 0.10089,
+              "gap": -0.00799
+            },
+            {
+              "bin_index": 7,
+              "prob_min": 0.0928,
+              "prob_max": 0.124,
+              "count": 592,
+              "mean_predicted": 0.1235,
+              "observed_rate": 0.08704,
+              "gap": 0.03646
+            },
+            {
+              "bin_index": 8,
+              "prob_min": 0.124,
+              "prob_max": 0.2041,
+              "count": 969,
+              "mean_predicted": 0.17614,
+              "observed_rate": 0.1858,
+              "gap": -0.00966
+            },
+            {
+              "bin_index": 9,
+              "prob_min": 0.2041,
+              "prob_max": 1.0,
+              "count": 809,
+              "mean_predicted": 0.46045,
+              "observed_rate": 0.46965,
+              "gap": -0.0092
+            }
+          ]
+        }
+      },
+      "logistic_regression_test_baseline": {
+        "roc_auc": 0.7312,
+        "pr_auc": 0.3781,
+        "brier_score": 0.0879,
+        "log_loss": 0.3108,
+        "precision_at_05": 0.7143,
+        "recall_at_05": 0.1639,
+        "f1_at_05": 0.2667,
+        "precision_at_1000": 0.354,
+        "recall_at_1000": 0.4464,
+        "lift_at_1000": 3.0275,
+        "ece": 0.00973
+      },
+      "test_bootstrap_ci": {
+        "roc_auc": {
+          "point": 0.7397,
+          "ci_low": 0.7185,
+          "ci_high": 0.76
+        },
+        "pr_auc": {
+          "point": 0.3896,
+          "ci_low": 0.3537,
+          "ci_high": 0.4279
+        },
+        "brier_score": {
+          "point": 0.0868,
+          "ci_low": 0.0815,
+          "ci_high": 0.0921
+        },
+        "log_loss": {
+          "point": 0.3064,
+          "ci_low": 0.291,
+          "ci_high": 0.3219
+        }
+      },
+      "error_analysis": {
+        "threshold": 0.19,
+        "confusion_matrix": {
+          "tn": 5548,
+          "fp": 441,
+          "fn": 457,
+          "tp": 336
+        },
+        "precision": 0.4324,
+        "recall": 0.4237,
+        "f1": 0.428,
+        "profiles": {
+          "TP": {
+            "count": 336,
+            "mean_prob": 0.4596,
+            "median_age": 38.0,
+            "median_balance": 994.0,
+            "pct_housing_yes": 0.1429,
+            "pct_poutcome_success": 0.4524
+          },
+          "FP": {
+            "count": 441,
+            "mean_prob": 0.336,
+            "median_age": 37.0,
+            "median_balance": 1274.0,
+            "pct_housing_yes": 0.1088,
+            "pct_poutcome_success": 0.1565
+          },
+          "FN": {
+            "count": 457,
+            "mean_prob": 0.0933,
+            "median_age": 40.0,
+            "median_balance": 495.0,
+            "pct_housing_yes": 0.5011,
+            "pct_poutcome_success": 0.0
+          },
+          "TN": {
+            "count": 5548,
+            "mean_prob": 0.0793,
+            "median_age": 39.0,
+            "median_balance": 383.0,
+            "pct_housing_yes": 0.6231,
+            "pct_poutcome_success": 0.0
+          }
+        }
+      },
+      "multi_seed_sensitivity": {
+        "runs": [
+          {
+            "seed": 42,
+            "test_roc_auc": 0.7397,
+            "test_pr_auc": 0.3896,
+            "test_brier_score": 0.0868
+          },
+          {
+            "seed": 7,
+            "test_roc_auc": 0.7467,
+            "test_pr_auc": 0.4027,
+            "test_brier_score": 0.0865
+          },
+          {
+            "seed": 101,
+            "test_roc_auc": 0.7237,
+            "test_pr_auc": 0.3735,
+            "test_brier_score": 0.088
+          },
+          {
+            "seed": 2024,
+            "test_roc_auc": 0.7284,
+            "test_pr_auc": 0.3751,
+            "test_brier_score": 0.088
+          },
+          {
+            "seed": 999,
+            "test_roc_auc": 0.7532,
+            "test_pr_auc": 0.4138,
+            "test_brier_score": 0.0858
+          }
+        ],
+        "roc_auc_mean": 0.7383,
+        "roc_auc_std": 0.011,
+        "pr_auc_mean": 0.3909,
+        "pr_auc_std": 0.0156,
+        "brier_mean": 0.087,
+        "brier_std": 0.0009
+      }
+    },
+    "experiment_b": {
+      "selected_base_model": "CatBoost (Optuna)",
+      "selected_calibration_method": "sigmoid",
+      "validation_calibration_selection": {
+        "raw": {
+          "val_brier_score": 0.07962,
+          "val_log_loss": 0.27887,
+          "val_ece": 0.01342
+        },
+        "sigmoid": {
+          "val_brier_score": 0.07953,
+          "val_log_loss": 0.27875,
+          "val_ece": 0.00965
+        },
+        "isotonic": {
+          "val_brier_score": 0.07972,
+          "val_log_loss": 0.28279,
+          "val_ece": 0.00491
+        }
+      },
+      "calibration_comparison": {
+        "raw": {
+          "test_metrics": {
+            "roc_auc": 0.7958,
+            "pr_auc": 0.4631,
+            "brier_score": 0.0804,
+            "log_loss": 0.2829,
+            "precision_at_05": 0.6701,
+            "recall_at_05": 0.2459,
+            "f1_at_05": 0.3598,
+            "precision_at_1000": 0.442,
+            "recall_at_1000": 0.5574,
+            "lift_at_1000": 3.7801,
+            "ece": 0.00905
+          },
+          "calibration_bins": [
+            {
+              "bin_index": 1,
+              "prob_min": 0.0089,
+              "prob_max": 0.0302,
+              "count": 679,
+              "mean_predicted": 0.02443,
+              "observed_rate": 0.02209,
+              "gap": 0.00234
+            },
+            {
+              "bin_index": 2,
+              "prob_min": 0.0302,
+              "prob_max": 0.0383,
+              "count": 678,
+              "mean_predicted": 0.03429,
+              "observed_rate": 0.04425,
+              "gap": -0.00996
+            },
+            {
+              "bin_index": 3,
+              "prob_min": 0.0383,
+              "prob_max": 0.0462,
+              "count": 678,
+              "mean_predicted": 0.04212,
+              "observed_rate": 0.03982,
+              "gap": 0.0023
+            },
+            {
+              "bin_index": 4,
+              "prob_min": 0.0462,
+              "prob_max": 0.0546,
+              "count": 678,
+              "mean_predicted": 0.05024,
+              "observed_rate": 0.05162,
+              "gap": -0.00138
+            },
+            {
+              "bin_index": 5,
+              "prob_min": 0.0546,
+              "prob_max": 0.0644,
+              "count": 678,
+              "mean_predicted": 0.05932,
+              "observed_rate": 0.05015,
+              "gap": 0.00918
+            },
+            {
+              "bin_index": 6,
+              "prob_min": 0.0644,
+              "prob_max": 0.077,
+              "count": 678,
+              "mean_predicted": 0.07041,
+              "observed_rate": 0.06342,
+              "gap": 0.00699
+            },
+            {
+              "bin_index": 7,
+              "prob_min": 0.077,
+              "prob_max": 0.0941,
+              "count": 678,
+              "mean_predicted": 0.08516,
+              "observed_rate": 0.0885,
+              "gap": -0.00334
+            },
+            {
+              "bin_index": 8,
+              "prob_min": 0.0941,
+              "prob_max": 0.1265,
+              "count": 678,
+              "mean_predicted": 0.10869,
+              "observed_rate": 0.08407,
+              "gap": 0.02462
+            },
+            {
+              "bin_index": 9,
+              "prob_min": 0.1265,
+              "prob_max": 0.2805,
+              "count": 678,
+              "mean_predicted": 0.17585,
+              "observed_rate": 0.20649,
+              "gap": -0.03064
+            },
+            {
+              "bin_index": 10,
+              "prob_min": 0.2805,
+              "prob_max": 0.9121,
+              "count": 679,
+              "mean_predicted": 0.50353,
+              "observed_rate": 0.51841,
+              "gap": -0.01488
+            }
+          ]
+        },
+        "sigmoid": {
+          "test_metrics": {
+            "roc_auc": 0.7958,
+            "pr_auc": 0.4631,
+            "brier_score": 0.0804,
+            "log_loss": 0.2829,
+            "precision_at_05": 0.6471,
+            "recall_at_05": 0.2774,
+            "f1_at_05": 0.3883,
+            "precision_at_1000": 0.442,
+            "recall_at_1000": 0.5574,
+            "lift_at_1000": 3.7801,
+            "ece": 0.00647
+          },
+          "calibration_bins": [
+            {
+              "bin_index": 1,
+              "prob_min": 0.0073,
+              "prob_max": 0.027,
+              "count": 679,
+              "mean_predicted": 0.0215,
+              "observed_rate": 0.02209,
+              "gap": -0.00059
+            },
+            {
+              "bin_index": 2,
+              "prob_min": 0.027,
+              "prob_max": 0.0349,
+              "count": 678,
+              "mean_predicted": 0.03095,
+              "observed_rate": 0.04425,
+              "gap": -0.0133
+            },
+            {
+              "bin_index": 3,
+              "prob_min": 0.0349,
+              "prob_max": 0.0427,
+              "count": 678,
+              "mean_predicted": 0.03864,
+              "observed_rate": 0.03982,
+              "gap": -0.00119
+            },
+            {
+              "bin_index": 4,
+              "prob_min": 0.0427,
+              "prob_max": 0.0511,
+              "count": 678,
+              "mean_predicted": 0.04673,
+              "observed_rate": 0.05162,
+              "gap": -0.00489
+            },
+            {
+              "bin_index": 5,
+              "prob_min": 0.0511,
+              "prob_max": 0.0611,
+              "count": 678,
+              "mean_predicted": 0.0559,
+              "observed_rate": 0.05015,
+              "gap": 0.00576
+            },
+            {
+              "bin_index": 6,
+              "prob_min": 0.0611,
+              "prob_max": 0.0741,
+              "count": 678,
+              "mean_predicted": 0.06725,
+              "observed_rate": 0.06342,
+              "gap": 0.00383
+            },
+            {
+              "bin_index": 7,
+              "prob_min": 0.0741,
+              "prob_max": 0.0919,
+              "count": 678,
+              "mean_predicted": 0.08256,
+              "observed_rate": 0.0885,
+              "gap": -0.00594
+            },
+            {
+              "bin_index": 8,
+              "prob_min": 0.0919,
+              "prob_max": 0.1264,
+              "count": 678,
+              "mean_predicted": 0.1074,
+              "observed_rate": 0.08407,
+              "gap": 0.02333
+            },
+            {
+              "bin_index": 9,
+              "prob_min": 0.1264,
+              "prob_max": 0.2955,
+              "count": 678,
+              "mean_predicted": 0.18023,
+              "observed_rate": 0.20649,
+              "gap": -0.02626
+            },
+            {
+              "bin_index": 10,
+              "prob_min": 0.2955,
+              "prob_max": 0.9345,
+              "count": 679,
+              "mean_predicted": 0.53467,
+              "observed_rate": 0.51841,
+              "gap": 0.01626
+            }
+          ]
+        },
+        "isotonic": {
+          "test_metrics": {
+            "roc_auc": 0.7946,
+            "pr_auc": 0.446,
+            "brier_score": 0.0804,
+            "log_loss": 0.2835,
+            "precision_at_05": 0.6064,
+            "recall_at_05": 0.309,
+            "f1_at_05": 0.4094,
+            "precision_at_1000": 0.443,
+            "recall_at_1000": 0.5586,
+            "lift_at_1000": 3.7887,
+            "ece": 0.00921
+          },
+          "calibration_bins": [
+            {
+              "bin_index": 1,
+              "prob_min": 0.0,
+              "prob_max": 0.0315,
+              "count": 741,
+              "mean_predicted": 0.01871,
+              "observed_rate": 0.02168,
+              "gap": -0.00297
+            },
+            {
+              "bin_index": 2,
+              "prob_min": 0.0315,
+              "prob_max": 0.0418,
+              "count": 641,
+              "mean_predicted": 0.03148,
+              "observed_rate": 0.04814,
+              "gap": -0.01665
+            },
+            {
+              "bin_index": 3,
+              "prob_min": 0.0418,
+              "prob_max": 0.0418,
+              "count": 0,
+              "mean_predicted": 0.04176,
+              "observed_rate": 0.04503,
+              "gap": -0.00328
+            },
+            {
+              "bin_index": 4,
+              "prob_min": 0.0418,
+              "prob_max": 0.0442,
+              "count": 1399,
+              "mean_predicted": 0.04418,
+              "observed_rate": 0.05271,
+              "gap": -0.00853
+            },
+            {
+              "bin_index": 5,
+              "prob_min": 0.0442,
+              "prob_max": 0.0616,
+              "count": 665,
+              "mean_predicted": 0.06395,
+              "observed_rate": 0.07371,
+              "gap": -0.00975
+            },
+            {
+              "bin_index": 6,
+              "prob_min": 0.0616,
+              "prob_max": 0.0905,
+              "count": 1019,
+              "mean_predicted": 0.0904,
+              "observed_rate": 0.06759,
+              "gap": 0.02281
+            },
+            {
+              "bin_index": 7,
+              "prob_min": 0.0905,
+              "prob_max": 0.1111,
+              "count": 799,
+              "mean_predicted": 0.11178,
+              "observed_rate": 0.10791,
+              "gap": 0.00386
+            },
+            {
+              "bin_index": 8,
+              "prob_min": 0.1111,
+              "prob_max": 0.3258,
+              "count": 744,
+              "mean_predicted": 0.24649,
+              "observed_rate": 0.24945,
+              "gap": -0.00297
+            },
+            {
+              "bin_index": 9,
+              "prob_min": 0.3258,
+              "prob_max": 0.9,
+              "count": 774,
+              "mean_predicted": 0.54655,
+              "observed_rate": 0.5177,
+              "gap": 0.02885
+            }
+          ]
+        }
+      },
+      "logistic_regression_test_baseline": {
+        "roc_auc": 0.7672,
+        "pr_auc": 0.4181,
+        "brier_score": 0.085,
+        "log_loss": 0.2989,
+        "precision_at_05": 0.6757,
+        "recall_at_05": 0.1892,
+        "f1_at_05": 0.2956,
+        "precision_at_1000": 0.398,
+        "recall_at_1000": 0.5019,
+        "lift_at_1000": 3.4038,
+        "ece": 0.01102
+      },
+      "test_bootstrap_ci": {
+        "roc_auc": {
+          "point": 0.7958,
+          "ci_low": 0.7757,
+          "ci_high": 0.8149
+        },
+        "pr_auc": {
+          "point": 0.4631,
+          "ci_low": 0.4261,
+          "ci_high": 0.5019
+        },
+        "brier_score": {
+          "point": 0.0804,
+          "ci_low": 0.0752,
+          "ci_high": 0.0854
+        },
+        "log_loss": {
+          "point": 0.2829,
+          "ci_low": 0.2674,
+          "ci_high": 0.2981
+        }
+      },
+      "error_analysis": {
+        "threshold": 0.25,
+        "confusion_matrix": {
+          "tn": 5605,
+          "fp": 384,
+          "fn": 406,
+          "tp": 387
+        },
+        "precision": 0.5019,
+        "recall": 0.488,
+        "f1": 0.4949,
+        "profiles": {
+          "TP": {
+            "count": 387,
+            "mean_prob": 0.5539,
+            "median_age": 40.0,
+            "median_balance": 832.0,
+            "pct_housing_yes": 0.1912,
+            "pct_poutcome_success": 0.3928
+          },
+          "FP": {
+            "count": 384,
+            "mean_prob": 0.4522,
+            "median_age": 38.0,
+            "median_balance": 1171.5,
+            "pct_housing_yes": 0.2083,
+            "pct_poutcome_success": 0.1745
+          },
+          "FN": {
+            "count": 406,
+            "mean_prob": 0.0955,
+            "median_age": 39.0,
+            "median_balance": 553.5,
+            "pct_housing_yes": 0.5,
+            "pct_poutcome_success": 0.0
+          },
+          "TN": {
+            "count": 5605,
+            "mean_prob": 0.065,
+            "median_age": 39.0,
+            "median_balance": 390.0,
+            "pct_housing_yes": 0.6111,
+            "pct_poutcome_success": 0.0004
+          }
+        }
+      },
+      "multi_seed_sensitivity": {
+        "runs": [
+          {
+            "seed": 42,
+            "test_roc_auc": 0.7958,
+            "test_pr_auc": 0.4631,
+            "test_brier_score": 0.0804
+          },
+          {
+            "seed": 7,
+            "test_roc_auc": 0.8072,
+            "test_pr_auc": 0.456,
+            "test_brier_score": 0.081
+          },
+          {
+            "seed": 101,
+            "test_roc_auc": 0.7973,
+            "test_pr_auc": 0.4575,
+            "test_brier_score": 0.0808
+          },
+          {
+            "seed": 2024,
+            "test_roc_auc": 0.7962,
+            "test_pr_auc": 0.4531,
+            "test_brier_score": 0.081
+          },
+          {
+            "seed": 999,
+            "test_roc_auc": 0.809,
+            "test_pr_auc": 0.4678,
+            "test_brier_score": 0.0802
+          }
+        ],
+        "roc_auc_mean": 0.8011,
+        "roc_auc_std": 0.0058,
+        "pr_auc_mean": 0.4595,
+        "pr_auc_std": 0.0053,
+        "brier_mean": 0.0807,
+        "brier_std": 0.0003
+      }
+    }
+  }
+}
