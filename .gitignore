@@ -68,8 +68,10 @@ htmlcov/
 mlruns/
 mlartifacts/
 mlflow.db
+optuna.db
 artifacts/models/*.joblib
 artifacts/models/*.pkl
+artifacts/predictions/*.parquet
 
 # Data files (downloaded/generated reproducibly via pipeline)
 data/raw/*.csv

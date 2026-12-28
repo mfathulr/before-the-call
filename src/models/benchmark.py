@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +12,7 @@ import mlflow
 import numpy as np
 import optuna
 import pandas as pd
+from dotenv import load_dotenv
 from sklearn.metrics import (
     average_precision_score,
     brier_score_loss,
@@ -172,10 +174,57 @@ def tune_model_optuna(
     return dict(study.best_params), float(study.best_value)
 
 
-def _setup_mlflow(experiment_name: str) -> None:
+def resolve_mlflow_tracking_uri() -> str:
+    """Resolve MLflow tracking URI from environment/.env, defaulting to local sqlite."""
+    load_dotenv()
+    env_uri = os.getenv("MLFLOW_TRACKING_URI", "").strip()
+    if env_uri:
+        return env_uri
     db_path = resolve_project_path("mlflow.db")
-    mlflow.set_tracking_uri(f"sqlite:///{db_path.as_posix()}")
+    return f"sqlite:///{db_path.as_posix()}"
+
+
+def _setup_mlflow(experiment_name: str) -> None:
+    mlflow.set_tracking_uri(resolve_mlflow_tracking_uri())
     mlflow.set_experiment(experiment_name)
+
+
+def export_optuna_study_summary(
+    study: optuna.Study,
+    experiment_name: str,
+    model_key: str,
+) -> dict[str, Any]:
+    """Serialize Optuna trial history and parameter importance for UI visualization."""
+    trials_data = [
+        {
+            "trial_number": int(t.number),
+            "value": round(float(t.value), 5) if t.value is not None else None,
+            "state": str(t.state.name),
+            "params": {
+                k: round(float(v), 6) if isinstance(v, float) else v
+                for k, v in t.params.items()
+            },
+        }
+        for t in study.trials
+    ]
+
+    try:
+        raw_imp = optuna.importance.get_param_importances(study)
+        importances = {k: round(float(v), 4) for k, v in raw_imp.items()}
+    except Exception:
+        importances = {}
+
+    return {
+        "experiment": experiment_name,
+        "model_key": model_key,
+        "best_value": round(float(study.best_value), 5),
+        "best_params": {
+            k: round(float(v), 6) if isinstance(v, float) else v
+            for k, v in study.best_params.items()
+        },
+        "param_importances": importances,
+        "trials": trials_data,
+    }
 
 
 def run_full_benchmark(
