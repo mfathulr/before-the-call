@@ -1,6 +1,7 @@
 # Local project brief & planning notes
 BRIEF.md
 brief/
+reports/
 
 # Sensitive files, credentials & secrets
 .env
