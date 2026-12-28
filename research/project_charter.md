@@ -35,19 +35,19 @@ Traditional modeling workflows often optimize ranking metrics such as ROC-AUC wi
 - Live model drift monitoring, alerting, or streaming inference infrastructure.
 - Causal uplift claims or incremental ROI measurement. Because the dataset lacks a randomized treatment-control design, this project evaluates predictive targeting and expected decision value only, not causal marketing lift.
 
-## 5. Quality Gates
+## 5. Project Milestones
 
-Every phase ends with a verifiable gate before progressing:
+Each stage concludes with a review checkpoint before moving forward:
 
-| Gate | Milestone |
+| Stage | Milestone |
 | --- | --- |
-| G0 | Research design, governance, and repository foundation approved |
-| G1 | Dataset acquired, integrity verified, and schema validated |
-| G2 | Exploratory and statistical analysis completed with documented findings |
-| G3 | Leakage-safe feature pipeline built and verified by automated tests |
-| G4 | Baseline models reproducible and logged in MLflow |
-| G5 | Advanced model benchmark completed on validation splits |
-| G6 | Probability calibration, uncertainty, and error analysis completed |
-| G7 | Explainability and subgroup fairness assessment completed |
-| G8 | Decision optimization engine validated and analytical artifacts exported |
-| G9 | Backend (Render-ready) and Decision Lab UI (Cloudflare-ready) verified on localhost and approved for release |
+| Foundation | Research design, governance, and repository foundation approved |
+| Data Quality | Dataset acquired, integrity verified, and schema validated |
+| Exploratory & Statistical Analysis | Exploratory and statistical analysis completed with documented findings |
+| Feature Engineering | Leakage-safe feature pipeline built and verified by automated tests |
+| Baseline Modeling | Baseline models reproducible and logged in MLflow |
+| Model Benchmark | Advanced model benchmark completed on validation splits |
+| Calibration & Reliability | Probability calibration, uncertainty, and error analysis completed |
+| Explainability & Fairness | Explainability and subgroup fairness assessment completed |
+| Decision Optimization | Decision optimization engine validated and analytical artifacts exported |
+| Application & Release | Backend (Render-ready) and Decision Lab UI (Cloudflare-ready) verified on localhost and approved for release |
