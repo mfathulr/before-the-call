@@ -1,5 +1,6 @@
 export type ExperimentName = "experiment_a" | "experiment_b";
 export type TargetingMode = "threshold" | "top_k_capacity";
+export type UserRole = "campaign_manager" | "telemarketing_lead" | "ds_dev";
 
 export interface CampaignPlan {
   mode: TargetingMode;

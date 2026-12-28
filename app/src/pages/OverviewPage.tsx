@@ -10,16 +10,18 @@ import {
   SectionCard,
 } from "../components/UiPrimitives";
 import { api } from "../lib/api";
-import type { CampaignPlan, ExperimentName, OverviewResponse, PageId } from "../types/api";
+import type { CampaignPlan, ExperimentName, OverviewResponse, PageId, UserRole } from "../types/api";
 
 export function OverviewPage({
   experiment,
   plan,
+  role,
   onNavigate,
   onSelectTier,
 }: {
   experiment: ExperimentName;
   plan: CampaignPlan;
+  role: UserRole;
   onNavigate: (page: PageId) => void;
   onSelectTier: (tier: string) => void;
 }) {
@@ -107,31 +109,39 @@ export function OverviewPage({
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigate("simulator")}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115e59]"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              Simulate Budget & Capacity
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+            {role !== "telemarketing_lead" && (
+              <button
+                type="button"
+                onClick={() => onNavigate("simulator")}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115e59]"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                Simulate Budget & Capacity
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
             <button
               type="button"
               onClick={() => onSelectTier("all")}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6d3cb] bg-white px-3.5 py-2 text-xs font-medium text-[#14191f] hover:bg-[#f8f7f4]"
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium ${
+                role === "telemarketing_lead"
+                  ? "bg-[#0f766e] text-white hover:bg-[#115e59]"
+                  : "border border-[#d6d3cb] bg-white text-[#14191f] hover:bg-[#f8f7f4]"
+              }`}
             >
               <Users className="h-3.5 w-3.5" />
               Open Call List
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate("calibration")}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6d3cb] bg-white px-3.5 py-2 text-xs font-medium text-[#1d4ed8] hover:bg-[#f8f7f4]"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              View Technical Audit
-            </button>
+            {role === "ds_dev" && (
+              <button
+                type="button"
+                onClick={() => onNavigate("calibration")}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6d3cb] bg-white px-3.5 py-2 text-xs font-medium text-[#1d4ed8] hover:bg-[#f8f7f4]"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                View Technical Audit
+              </button>
+            )}
           </div>
         </div>
       </section>
