@@ -306,7 +306,7 @@ export default function App() {
     <div className="flex min-h-screen bg-[#f6f6f4] text-[#111820]">
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden shrink-0 flex-col border-r border-[#111820]/[0.08] bg-white transition-[width] duration-200 ease-out lg:flex ${
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#111820]/[0.08] bg-white transition-[width] duration-200 ease-out lg:flex ${
           sidebarCollapsed ? "w-16" : "w-64"
         }`}
       >
