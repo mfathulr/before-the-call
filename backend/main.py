@@ -56,6 +56,14 @@ app.add_middleware(
 )
 
 
+def _assign_priority_tier(prob: float) -> str:
+    if prob >= 0.45:
+        return "Tier 1: High"
+    if prob >= 0.20:
+        return "Tier 2: Warm"
+    return "Tier 3: Low"
+
+
 def _downsample_curve(x: np.ndarray, y: np.ndarray, max_points: int = 80) -> list[list[float]]:
     if len(x) <= max_points:
         idx = np.arange(len(x))
@@ -86,6 +94,30 @@ def get_overview(experiment: ExperimentName = "experiment_b") -> dict[str, Any]:
     manifest = load_manifest()
     rel = load_json_artifact(manifest["files"]["reliability_evaluation"])
     dec = load_json_artifact(manifest["files"]["decision_analysis"])
+    df = load_scored_customers(experiment)
+
+    probs = df["prob_calibrated"].to_numpy(dtype=float)
+    tiers = np.where(
+        probs >= 0.45, "Tier 1: High", np.where(probs >= 0.20, "Tier 2: Warm", "Tier 3: Low")
+    )
+    tier_summary = []
+    for label, rule_desc in [
+        ("Tier 1: High", "Likelihood >= 45% (Senior Agents / RM)"),
+        ("Tier 2: Warm", "Likelihood 20% to 44% (Regular Call Queue)"),
+        ("Tier 3: Low", "Likelihood < 20% (Skip or Low-Cost Digital)"),
+    ]:
+        mask = tiers == label
+        count = int(mask.sum())
+        tier_summary.append(
+            {
+                "tier": label,
+                "rule": rule_desc,
+                "count": count,
+                "share": round(count / len(probs), 4) if len(probs) else 0.0,
+                "avg_likelihood": round(float(probs[mask].mean()), 4) if count else 0.0,
+                "expected_subscriptions": round(float(probs[mask].sum()), 1) if count else 0.0,
+            }
+        )
 
     exp_rel = rel["experiments"][experiment]
     exp_dec = dec["experiments"][experiment]
@@ -105,6 +137,7 @@ def get_overview(experiment: ExperimentName = "experiment_b") -> dict[str, Any]:
         "default_scenario": exp_dec["strategy_comparison"]["model_top_k"],
         "random_baseline": exp_dec["strategy_comparison"]["random_top_k"],
         "rule_baseline": exp_dec["strategy_comparison"]["rule_based"],
+        "tier_summary": tier_summary,
         "reliability_status": (
             "Calibrated (ECE < 1%)" if test_metrics["ece"] < 0.01 else "Review Calibration"
         ),
@@ -215,17 +248,20 @@ def _filter_customers_frame(
     age_group: str | None,
     housing: str | None,
     poutcome: str | None,
+    tier: str | None,
     min_prob: float,
     max_prob: float,
     selected_only: bool,
 ) -> tuple[Any, dict[str, list[str]]]:
     df = load_scored_customers(experiment).copy()
+    df["priority_tier"] = df["prob_calibrated"].apply(_assign_priority_tier)
 
     filter_options = {
         "jobs": sorted(df["job"].dropna().unique().tolist()),
         "age_groups": ["18-29", "30-39", "40-49", "50-59", "60+"],
         "housing": sorted(df["housing"].dropna().unique().tolist()),
         "poutcomes": sorted(df["poutcome"].dropna().unique().tolist()),
+        "tiers": ["Tier 1: High", "Tier 2: Warm", "Tier 3: Low"],
     }
 
     if mode == "top_k_capacity":
@@ -249,6 +285,8 @@ def _filter_customers_frame(
         mask &= df["housing"] == housing
     if poutcome and poutcome != "all":
         mask &= df["poutcome"] == poutcome
+    if tier and tier != "all":
+        mask &= df["priority_tier"] == tier
     if selected_only:
         mask &= df["selected"]
 
@@ -266,6 +304,7 @@ def get_customers(
     age_group: str | None = None,
     housing: str | None = None,
     poutcome: str | None = None,
+    tier: str | None = None,
     min_prob: float = Query(default=0.0, ge=0.0, le=1.0),
     max_prob: float = Query(default=1.0, ge=0.0, le=1.0),
     selected_only: bool = False,
@@ -285,6 +324,7 @@ def get_customers(
         age_group=age_group,
         housing=housing,
         poutcome=poutcome,
+        tier=tier,
         min_prob=min_prob,
         max_prob=max_prob,
         selected_only=selected_only,
@@ -303,6 +343,7 @@ def get_customers(
             {
                 "synthetic_row_id": str(row["synthetic_row_id"]),
                 "priority_rank": int(row["priority_rank"]),
+                "priority_tier": str(row["priority_tier"]),
                 "prob_calibrated": round(float(row["prob_calibrated"]), 4),
                 "prob_raw": round(float(row["prob_raw"]), 4),
                 "selected": bool(row["selected"]),
@@ -345,6 +386,7 @@ def export_customers_csv(
     age_group: str | None = None,
     housing: str | None = None,
     poutcome: str | None = None,
+    tier: str | None = None,
     min_prob: float = Query(default=0.0, ge=0.0, le=1.0),
     max_prob: float = Query(default=1.0, ge=0.0, le=1.0),
     selected_only: bool = True,
@@ -360,6 +402,7 @@ def export_customers_csv(
         age_group=age_group,
         housing=housing,
         poutcome=poutcome,
+        tier=tier,
         min_prob=min_prob,
         max_prob=max_prob,
         selected_only=selected_only,
@@ -369,6 +412,7 @@ def export_customers_csv(
     export_cols = [
         "synthetic_row_id",
         "priority_rank",
+        "priority_tier",
         "prob_calibrated",
         "selected",
         "age",

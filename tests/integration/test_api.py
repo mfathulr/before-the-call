@@ -23,6 +23,7 @@ def test_overview_and_models_endpoints() -> None:
         assert ov.status_code == 200
         assert ov.json()["experiment"] == exp
         assert ov.json()["test_metrics"]["roc_auc"] > 0.70
+        assert len(ov.json()["tier_summary"]) == 3
 
         mod = client.get(f"/api/models?experiment={exp}")
         assert mod.status_code == 200
@@ -74,11 +75,14 @@ def test_simulate_endpoint_responds_to_custom_parameters() -> None:
 
 
 def test_customers_pagination_filtering_and_csv_export() -> None:
-    resp = client.get("/api/customers?experiment=experiment_b&job=retired&page=1&page_size=10")
+    resp = client.get(
+        "/api/customers?experiment=experiment_b&job=retired&tier=Tier%201%3A%20High&page=1&page_size=10"
+    )
     assert resp.status_code == 200
     body = resp.json()
     assert len(body["items"]) <= 10
     assert all(item["job"] == "retired" for item in body["items"])
+    assert all(item["priority_tier"] == "Tier 1: High" for item in body["items"])
     assert len(body["items"][0]["top_drivers"]) == 5
 
     export = client.get(
@@ -88,6 +92,7 @@ def test_customers_pagination_filtering_and_csv_export() -> None:
     assert "text/csv" in export.headers["content-type"]
     lines = [line for line in export.text.splitlines() if line.strip()]
     assert len(lines) == 26  # 1 header + 25 rows
+    assert "priority_tier" in lines[0]
 
 
 def test_invalid_experiment_returns_422() -> None:
