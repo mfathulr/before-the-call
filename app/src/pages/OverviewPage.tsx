@@ -246,7 +246,7 @@ export function OverviewPage({
               </div>
 
               <div className="flex flex-wrap items-center gap-6 text-right">
-                <div>
+                <div className="min-w-24 whitespace-nowrap">
                   <p className="font-mono-num text-sm font-medium text-[#111820]">
                     {t.count.toLocaleString()}
                   </p>
@@ -254,19 +254,19 @@ export function OverviewPage({
                     {formatPct(t.share, 1)} of pool
                   </p>
                 </div>
-                <div>
+                <div className="min-w-24 whitespace-nowrap">
                   <p className="font-mono-num text-sm font-medium text-[#0f6b5c]">
                     {formatPct(t.avg_likelihood, 1)}
                   </p>
                   <p className="text-[11px] text-[#737d8a]">Avg likelihood</p>
                 </div>
-                <div className="w-24">
+                <div className="min-w-32 whitespace-nowrap">
                   <p className="font-mono-num text-sm font-medium text-[#111820]">
                     {t.expected_subscriptions.toFixed(0)} sign-ups
                   </p>
                   <p className="text-[11px] text-[#737d8a]">Projected</p>
                 </div>
-                <span className="text-xs font-medium text-[#737d8a] transition-colors group-hover:text-[#0f6b5c]">
+                <span className="whitespace-nowrap text-xs font-medium text-[#737d8a] transition-colors group-hover:text-[#0f6b5c]">
                   Open list
                 </span>
               </div>
