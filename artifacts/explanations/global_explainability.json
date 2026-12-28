@@ -1,0 +1,493 @@
+{
+  "methodological_note": "Feature importance and SHAP values reflect predictive association under the trained model, not causal impact of marketing outreach.",
+  "experiments": {
+    "experiment_a": {
+      "permutation_importance": [
+        {
+          "feature": "housing",
+          "importance_mean": 0.03644,
+          "importance_std": 0.00318
+        },
+        {
+          "feature": "poutcome",
+          "importance_mean": 0.03113,
+          "importance_std": 0.00236
+        },
+        {
+          "feature": "age",
+          "importance_mean": 0.02087,
+          "importance_std": 0.00346
+        },
+        {
+          "feature": "balance",
+          "importance_mean": 0.01909,
+          "importance_std": 0.00477
+        },
+        {
+          "feature": "pdays",
+          "importance_mean": 0.01468,
+          "importance_std": 0.00273
+        },
+        {
+          "feature": "loan",
+          "importance_mean": 0.00846,
+          "importance_std": 0.00225
+        },
+        {
+          "feature": "education",
+          "importance_mean": 0.00708,
+          "importance_std": 0.00236
+        },
+        {
+          "feature": "marital",
+          "importance_mean": 0.00406,
+          "importance_std": 0.00225
+        },
+        {
+          "feature": "job",
+          "importance_mean": 0.00203,
+          "importance_std": 0.00108
+        },
+        {
+          "feature": "previous",
+          "importance_mean": 0.00173,
+          "importance_std": 0.00112
+        },
+        {
+          "feature": "default",
+          "importance_mean": 0.00015,
+          "importance_std": 0.00022
+        }
+      ],
+      "global_shap": [
+        {
+          "feature": "housing",
+          "mean_abs_shap": 0.27623,
+          "mean_signed_shap": -0.00149
+        },
+        {
+          "feature": "balance",
+          "mean_abs_shap": 0.19164,
+          "mean_signed_shap": -0.00414
+        },
+        {
+          "feature": "age",
+          "mean_abs_shap": 0.16397,
+          "mean_signed_shap": -0.004
+        },
+        {
+          "feature": "poutcome",
+          "mean_abs_shap": 0.13478,
+          "mean_signed_shap": -0.00169
+        },
+        {
+          "feature": "marital",
+          "mean_abs_shap": 0.12915,
+          "mean_signed_shap": -0.00061
+        },
+        {
+          "feature": "education",
+          "mean_abs_shap": 0.09529,
+          "mean_signed_shap": 0.00083
+        },
+        {
+          "feature": "loan",
+          "mean_abs_shap": 0.07061,
+          "mean_signed_shap": 0.00011
+        },
+        {
+          "feature": "pdays_history",
+          "mean_abs_shap": 0.06721,
+          "mean_signed_shap": 0.00251
+        },
+        {
+          "feature": "previous",
+          "mean_abs_shap": 0.05049,
+          "mean_signed_shap": 0.00222
+        },
+        {
+          "feature": "job",
+          "mean_abs_shap": 0.04136,
+          "mean_signed_shap": -0.0007
+        },
+        {
+          "feature": "default",
+          "mean_abs_shap": 0.0027,
+          "mean_signed_shap": -8e-05
+        }
+      ],
+      "local_case_studies": [
+        {
+          "synthetic_row_id": "ROW-43441",
+          "actual_target": 0,
+          "prob_calibrated": 0.8769,
+          "age": 73,
+          "job": "retired",
+          "balance": 7111,
+          "housing": "yes",
+          "poutcome": "success",
+          "top_drivers": [
+            {
+              "feature": "poutcome",
+              "shap_value": 1.8745,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "age",
+              "shap_value": 1.7421,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "balance",
+              "shap_value": 0.2814,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "pdays_history",
+              "shap_value": 0.157,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "marital",
+              "shap_value": 0.1334,
+              "direction": "increases_propensity"
+            }
+          ]
+        },
+        {
+          "synthetic_row_id": "ROW-40069",
+          "actual_target": 1,
+          "prob_calibrated": 0.1901,
+          "age": 39,
+          "job": "admin.",
+          "balance": 22086,
+          "housing": "no",
+          "poutcome": "unknown",
+          "top_drivers": [
+            {
+              "feature": "housing",
+              "shap_value": 0.3318,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "balance",
+              "shap_value": 0.2403,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "marital",
+              "shap_value": 0.2301,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "education",
+              "shap_value": 0.1741,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "age",
+              "shap_value": -0.0882,
+              "direction": "decreases_propensity"
+            }
+          ]
+        },
+        {
+          "synthetic_row_id": "ROW-29706",
+          "actual_target": 0,
+          "prob_calibrated": 0.0217,
+          "age": 53,
+          "job": "blue-collar",
+          "balance": -211,
+          "housing": "yes",
+          "poutcome": "failure",
+          "top_drivers": [
+            {
+              "feature": "balance",
+              "shap_value": -0.3064,
+              "direction": "decreases_propensity"
+            },
+            {
+              "feature": "education",
+              "shap_value": -0.2805,
+              "direction": "decreases_propensity"
+            },
+            {
+              "feature": "age",
+              "shap_value": -0.2498,
+              "direction": "decreases_propensity"
+            },
+            {
+              "feature": "housing",
+              "shap_value": -0.2052,
+              "direction": "decreases_propensity"
+            },
+            {
+              "feature": "loan",
+              "shap_value": -0.1486,
+              "direction": "decreases_propensity"
+            }
+          ]
+        }
+      ]
+    },
+    "experiment_b": {
+      "permutation_importance": [
+        {
+          "feature": "month",
+          "importance_mean": 0.08201,
+          "importance_std": 0.00502
+        },
+        {
+          "feature": "contact",
+          "importance_mean": 0.0513,
+          "importance_std": 0.00436
+        },
+        {
+          "feature": "day",
+          "importance_mean": 0.03343,
+          "importance_std": 0.00356
+        },
+        {
+          "feature": "poutcome",
+          "importance_mean": 0.01908,
+          "importance_std": 0.00182
+        },
+        {
+          "feature": "housing",
+          "importance_mean": 0.00942,
+          "importance_std": 0.00219
+        },
+        {
+          "feature": "pdays",
+          "importance_mean": 0.00836,
+          "importance_std": 0.00227
+        },
+        {
+          "feature": "age",
+          "importance_mean": 0.00828,
+          "importance_std": 0.00193
+        },
+        {
+          "feature": "balance",
+          "importance_mean": 0.00701,
+          "importance_std": 0.00197
+        },
+        {
+          "feature": "marital",
+          "importance_mean": 0.00308,
+          "importance_std": 0.00174
+        },
+        {
+          "feature": "loan",
+          "importance_mean": 0.00216,
+          "importance_std": 0.00095
+        },
+        {
+          "feature": "job",
+          "importance_mean": 0.00129,
+          "importance_std": 0.0006
+        },
+        {
+          "feature": "education",
+          "importance_mean": 0.00123,
+          "importance_std": 0.0009
+        },
+        {
+          "feature": "previous",
+          "importance_mean": 0.00015,
+          "importance_std": 0.00071
+        },
+        {
+          "feature": "default",
+          "importance_mean": 0.00013,
+          "importance_std": 6e-05
+        }
+      ],
+      "global_shap": [
+        {
+          "feature": "contact",
+          "mean_abs_shap": 0.39842,
+          "mean_signed_shap": 0.02919
+        },
+        {
+          "feature": "month",
+          "mean_abs_shap": 0.25854,
+          "mean_signed_shap": -0.04925
+        },
+        {
+          "feature": "housing",
+          "mean_abs_shap": 0.17309,
+          "mean_signed_shap": 0.00385
+        },
+        {
+          "feature": "day",
+          "mean_abs_shap": 0.16801,
+          "mean_signed_shap": 0.02006
+        },
+        {
+          "feature": "balance",
+          "mean_abs_shap": 0.15527,
+          "mean_signed_shap": -0.00214
+        },
+        {
+          "feature": "marital",
+          "mean_abs_shap": 0.14194,
+          "mean_signed_shap": 0.0006
+        },
+        {
+          "feature": "poutcome",
+          "mean_abs_shap": 0.12126,
+          "mean_signed_shap": 0.00443
+        },
+        {
+          "feature": "age",
+          "mean_abs_shap": 0.11574,
+          "mean_signed_shap": -0.00569
+        },
+        {
+          "feature": "pdays_history",
+          "mean_abs_shap": 0.0543,
+          "mean_signed_shap": -0.01636
+        },
+        {
+          "feature": "loan",
+          "mean_abs_shap": 0.04742,
+          "mean_signed_shap": 0.00031
+        },
+        {
+          "feature": "education",
+          "mean_abs_shap": 0.04473,
+          "mean_signed_shap": 0.00236
+        },
+        {
+          "feature": "job",
+          "mean_abs_shap": 0.02755,
+          "mean_signed_shap": -0.00058
+        },
+        {
+          "feature": "previous",
+          "mean_abs_shap": 0.02754,
+          "mean_signed_shap": 0.00043
+        },
+        {
+          "feature": "default",
+          "mean_abs_shap": 0.00091,
+          "mean_signed_shap": 8e-05
+        }
+      ],
+      "local_case_studies": [
+        {
+          "synthetic_row_id": "ROW-40591",
+          "actual_target": 1,
+          "prob_calibrated": 0.9345,
+          "age": 42,
+          "job": "management",
+          "balance": 11008,
+          "housing": "no",
+          "poutcome": "success",
+          "top_drivers": [
+            {
+              "feature": "poutcome",
+              "shap_value": 1.9055,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "pdays_history",
+              "shap_value": 1.2843,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "balance",
+              "shap_value": 0.3841,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "contact",
+              "shap_value": 0.2547,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "housing",
+              "shap_value": 0.2092,
+              "direction": "increases_propensity"
+            }
+          ]
+        },
+        {
+          "synthetic_row_id": "ROW-34287",
+          "actual_target": 0,
+          "prob_calibrated": 0.25,
+          "age": 30,
+          "job": "management",
+          "balance": 11278,
+          "housing": "no",
+          "poutcome": "unknown",
+          "top_drivers": [
+            {
+              "feature": "contact",
+              "shap_value": 0.3884,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "balance",
+              "shap_value": 0.2772,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "day",
+              "shap_value": 0.2394,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "housing",
+              "shap_value": 0.224,
+              "direction": "increases_propensity"
+            },
+            {
+              "feature": "marital",
+              "shap_value": 0.1851,
+              "direction": "increases_propensity"
+            }
+          ]
+        },
+        {
+          "synthetic_row_id": "ROW-28505",
+          "actual_target": 0,
+          "prob_calibrated": 0.0073,
+          "age": 57,
+          "job": "management",
+          "balance": -676,
+          "housing": "yes",
+          "poutcome": "failure",
+          "top_drivers": [
+            {
+              "feature": "month",
+              "shap_value": -0.7507,
+              "direction": "decreases_propensity"
+            },
+            {
+              "feature": "day",
+              "shap_value": -0.6754,
+              "direction": "decreases_propensity"
+            },
+            {
+              "feature": "pdays_history",
+              "shap_value": -0.3973,
+              "direction": "decreases_propensity"
+            },
+            {
+              "feature": "balance",
+              "shap_value": -0.2861,
+              "direction": "decreases_propensity"
+            },
+            {
+              "feature": "contact",
+              "shap_value": 0.2858,
+              "direction": "increases_propensity"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
