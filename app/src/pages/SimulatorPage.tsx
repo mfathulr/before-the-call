@@ -1,11 +1,9 @@
-import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { EChart } from "../components/EChart";
 import {
   ErrorPanel,
   formatEur,
   formatPct,
-  KpiCard,
   LoadingPanel,
   SectionCard,
 } from "../components/UiPrimitives";
@@ -13,9 +11,9 @@ import { api } from "../lib/api";
 import type { CampaignPlan, ExperimentName, SimulationResponse } from "../types/api";
 
 const PRESETS = [
-  { label: "Lean Pilot (500 calls)", maxCapacity: 500, threshold: 0.3, mode: "top_k_capacity" as const },
-  { label: "Standard Sprint (1,000 calls)", maxCapacity: 1000, threshold: 0.2, mode: "top_k_capacity" as const },
-  { label: "Broad Reach (2,500 calls)", maxCapacity: 2500, threshold: 0.12, mode: "top_k_capacity" as const },
+  { label: "Lean pilot (500)", maxCapacity: 500, threshold: 0.3, mode: "top_k_capacity" as const },
+  { label: "Standard sprint (1,000)", maxCapacity: 1000, threshold: 0.2, mode: "top_k_capacity" as const },
+  { label: "Broad reach (2,500)", maxCapacity: 2500, threshold: 0.12, mode: "top_k_capacity" as const },
 ];
 
 export function SimulatorPage({
@@ -58,32 +56,39 @@ export function SimulatorPage({
     const curve = data.threshold_curve;
     const series = [
       {
-        name: "Projected Net Value",
+        name: "Projected net value",
         type: "line",
         showSymbol: false,
-        lineStyle: { color: "#0f766e", width: 2.4 },
+        lineStyle: { color: "#0f6b5c", width: 2.2 },
         data: curve.map((p) => p.expected.net_value),
       },
     ];
     if (showBacktest) {
       series.push({
-        name: "Historical Backtest Value",
+        name: "Historical backtest",
         type: "line",
         showSymbol: false,
-        lineStyle: { color: "#1d4ed8", width: 1.8 },
+        lineStyle: { color: "#64707d", width: 1.6 },
         data: curve.map((p) => p.realized_holdout?.net_value ?? 0),
       });
     }
     return {
       tooltip: { trigger: "axis" },
-      legend: { top: 0, textStyle: { fontSize: 11 } },
-      grid: { left: 60, right: 20, top: 34, bottom: 36 },
+      legend: { top: 0, right: 0, textStyle: { fontSize: 11, color: "#64707d" } },
+      grid: { left: 58, right: 16, top: 32, bottom: 32 },
       xAxis: {
         type: "category",
-        name: "Min Likelihood",
+        name: "Min likelihood",
+        axisLine: { lineStyle: { color: "#e5e7eb" } },
+        axisLabel: { color: "#64707d", fontSize: 11 },
         data: curve.map((p) => `${Math.round((p.threshold ?? 0) * 100)}%`),
       },
-      yAxis: { type: "value", name: "EUR", splitLine: { lineStyle: { color: "#f1f0eb" } } },
+      yAxis: {
+        type: "value",
+        name: "EUR",
+        axisLabel: { color: "#737d8a", fontSize: 11 },
+        splitLine: { lineStyle: { color: "#f1f2ef" } },
+      },
       series,
     };
   }, [data, showBacktest]);
@@ -93,34 +98,41 @@ export function SimulatorPage({
     const curve = data.capacity_curve;
     const series = [
       {
-        name: "Projected Net Value",
+        name: "Projected net value",
         type: "line",
         symbolSize: 6,
-        lineStyle: { color: "#0f766e", width: 2.4 },
-        itemStyle: { color: "#0f766e" },
+        lineStyle: { color: "#0f6b5c", width: 2.2 },
+        itemStyle: { color: "#0f6b5c" },
         data: curve.map((p) => p.expected.net_value),
       },
     ];
     if (showBacktest) {
       series.push({
-        name: "Historical Backtest Value",
+        name: "Historical backtest",
         type: "line",
-        symbolSize: 6,
-        lineStyle: { color: "#1d4ed8", width: 1.8 },
-        itemStyle: { color: "#1d4ed8" },
+        symbolSize: 5,
+        lineStyle: { color: "#64707d", width: 1.6 },
+        itemStyle: { color: "#64707d" },
         data: curve.map((p) => p.realized_holdout?.net_value ?? 0),
       });
     }
     return {
       tooltip: { trigger: "axis" },
-      legend: { top: 0, textStyle: { fontSize: 11 } },
-      grid: { left: 60, right: 20, top: 34, bottom: 36 },
+      legend: { top: 0, right: 0, textStyle: { fontSize: 11, color: "#64707d" } },
+      grid: { left: 58, right: 16, top: 32, bottom: 32 },
       xAxis: {
         type: "category",
         name: "Calls",
+        axisLine: { lineStyle: { color: "#e5e7eb" } },
+        axisLabel: { color: "#64707d", fontSize: 11 },
         data: curve.map((p) => String(p.max_capacity ?? p.targeted_count)),
       },
-      yAxis: { type: "value", name: "EUR", splitLine: { lineStyle: { color: "#f1f0eb" } } },
+      yAxis: {
+        type: "value",
+        name: "EUR",
+        axisLabel: { color: "#737d8a", fontSize: 11 },
+        splitLine: { lineStyle: { color: "#f1f2ef" } },
+      },
       series,
     };
   }, [data, showBacktest]);
@@ -143,20 +155,22 @@ export function SimulatorPage({
         position: "top",
         formatter: (params: { value: [number, number, number] }) => {
           const [vi, ci, nv] = params.value;
-          return `Sign-Up Value: EUR ${values[vi]}<br/>Call Cost: EUR ${costs[ci]}<br/>Top-${plan.maxCapacity.toLocaleString()} Projected Net Value: <b>EUR ${nv.toLocaleString()}</b>`;
+          return `Sign-up value: EUR ${values[vi]}<br/>Call cost: EUR ${costs[ci]}<br/>Top-${plan.maxCapacity.toLocaleString()} net value: <b>EUR ${nv.toLocaleString()}</b>`;
         },
       },
-      grid: { left: 68, right: 20, top: 16, bottom: 44 },
+      grid: { left: 68, right: 16, top: 12, bottom: 42 },
       xAxis: {
         type: "category",
-        name: "Net Value per Sign-Up (EUR)",
+        name: "Net value per sign-up (EUR)",
         nameLocation: "middle",
         nameGap: 26,
+        axisLabel: { color: "#4b5563", fontSize: 11 },
         data: values.map((v) => `EUR ${v}`),
       },
       yAxis: {
         type: "category",
-        name: "Cost / Call",
+        name: "Cost / call",
+        axisLabel: { color: "#4b5563", fontSize: 11 },
         data: costs.map((c) => `EUR ${c}`),
       },
       visualMap: {
@@ -164,23 +178,23 @@ export function SimulatorPage({
         max: Math.max(...vals),
         calculable: false,
         show: false,
-        inRange: { color: ["#fef3c7", "#99f6e4", "#0f766e"] },
+        inRange: { color: ["#f2f2ef", "#b9dcd5", "#0f6b5c"] },
       },
       series: [
         {
           type: "heatmap",
           data: points,
-          label: { show: true, fontSize: 11, color: "#14191f" },
+          label: { show: true, fontSize: 11, color: "#111820" },
         },
       ],
     };
   }, [data, plan.maxCapacity]);
 
   const STRATEGY_LABELS: Record<string, string> = {
-    random_top_k: `Call at Random (${plan.maxCapacity.toLocaleString()} calls)`,
-    rule_based: "Simple Business Rule (Prior Success or No Housing Loan + High Balance)",
-    model_threshold: `Minimum Likelihood Cutoff (>= ${Math.round(plan.threshold * 100)}%)`,
-    model_top_k: `Top-${plan.maxCapacity.toLocaleString()} Priority Call List`,
+    random_top_k: `Call at random (${plan.maxCapacity.toLocaleString()} calls)`,
+    rule_based: "Simple business rule (prior success or high balance without housing loan)",
+    model_threshold: `Minimum likelihood cutoff (>= ${Math.round(plan.threshold * 100)}%)`,
+    model_top_k: `Top-${plan.maxCapacity.toLocaleString()} priority call list`,
   };
 
   const agentDaysTopK = Math.ceil(plan.maxCapacity / Math.max(1, plan.callsPerAgentDay));
@@ -188,25 +202,24 @@ export function SimulatorPage({
   return (
     <div className="space-y-6">
       <SectionCard
-        title="Campaign Planning Controls"
-        subtitle="Changes here stay synced with your Call List Explorer and CSV export"
+        title="Campaign planning controls"
+        subtitle="Changes stay synced with Call list explorer and CSV export"
         action={
-          <div className="flex flex-wrap items-center gap-2">
-            {loading && <span className="text-xs font-medium text-[#0f766e]">Updating...</span>}
+          <div className="flex flex-wrap items-center gap-3">
+            {loading && <span className="text-xs text-[#64707d]">Updating...</span>}
             <button
               type="button"
               onClick={onApplyToCallList}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115e59]"
+              className="h-9 rounded-lg bg-[#0f6b5c] px-4 text-xs font-medium text-white transition-colors hover:bg-[#0c564a] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
             >
-              Apply Plan to Call List
-              <ArrowRight className="h-3.5 w-3.5" />
+              Apply plan to call list
             </button>
           </div>
         }
       >
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#f1f0eb] pb-3">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#111820]/[0.08] pb-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#5b6572]">Quick Presets:</span>
+            <span className="text-xs text-[#737d8a]">Presets:</span>
             {PRESETS.map((preset) => (
               <button
                 key={preset.label}
@@ -219,10 +232,10 @@ export function SimulatorPage({
                     threshold: preset.threshold,
                   })
                 }
-                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`h-7 rounded-md border px-2.5 text-xs font-medium transition-colors ${
                   plan.maxCapacity === preset.maxCapacity
-                    ? "border-[#0f766e] bg-[#0f766e]/10 text-[#0f766e]"
-                    : "border-[#d6d3cb] bg-white text-[#334155] hover:bg-[#f8f7f4]"
+                    ? "border-[#0f6b5c] bg-[#0f6b5c]/[0.08] text-[#0f6b5c]"
+                    : "border-[#111820]/[0.12] bg-white text-[#4b5563] hover:bg-[#f6f6f4]"
                 }`}
               >
                 {preset.label}
@@ -230,22 +243,22 @@ export function SimulatorPage({
             ))}
           </div>
 
-          <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#475569]">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#64707d]">
             <input
               type="checkbox"
               checked={showBacktest}
               onChange={(e) => setShowBacktest(e.target.checked)}
-              className="accent-[#1d4ed8]"
+              className="accent-[#0f6b5c]"
             />
-            Show Historical Backtest
+            Historical backtest
           </label>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5">
           <div>
-            <div className="flex justify-between text-xs font-medium text-[#334155]">
-              <label htmlFor="threshold-slider">Min Likelihood</label>
-              <span className="font-mono-num text-[#0f766e]">
+            <div className="flex justify-between text-xs font-medium text-[#4b5563]">
+              <label htmlFor="threshold-slider">Min likelihood</label>
+              <span className="font-mono-num text-[#111820]">
                 {Math.round(plan.threshold * 100)}%
               </span>
             </div>
@@ -257,14 +270,14 @@ export function SimulatorPage({
               step={0.01}
               value={plan.threshold}
               onChange={(e) => onUpdatePlan({ ...plan, threshold: Number(e.target.value) })}
-              className="mt-2 w-full accent-[#0f766e]"
+              className="mt-2.5 w-full accent-[#0f6b5c]"
             />
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-medium text-[#334155]">
-              <label htmlFor="capacity-slider">Call Capacity</label>
-              <span className="font-mono-num text-[#1d4ed8]">
+            <div className="flex justify-between text-xs font-medium text-[#4b5563]">
+              <label htmlFor="capacity-slider">Call capacity</label>
+              <span className="font-mono-num text-[#111820]">
                 {plan.maxCapacity.toLocaleString()}
               </span>
             </div>
@@ -276,13 +289,13 @@ export function SimulatorPage({
               step={100}
               value={plan.maxCapacity}
               onChange={(e) => onUpdatePlan({ ...plan, maxCapacity: Number(e.target.value) })}
-              className="mt-2 w-full accent-[#1d4ed8]"
+              className="mt-2.5 w-full accent-[#0f6b5c]"
             />
           </div>
 
           <div>
-            <label htmlFor="cost-input" className="block text-xs font-medium text-[#334155]">
-              Cost / Call (EUR)
+            <label htmlFor="cost-input" className="block text-xs font-medium text-[#4b5563]">
+              Cost per call (EUR)
             </label>
             <input
               id="cost-input"
@@ -294,13 +307,13 @@ export function SimulatorPage({
               onChange={(e) =>
                 onUpdatePlan({ ...plan, costPerCall: Math.max(0, Number(e.target.value) || 0) })
               }
-              className="font-mono-num mt-1.5 w-full rounded-lg border border-[#d6d3cb] px-3 py-1.5 text-sm focus:border-[#0f766e] focus:outline-none"
+              className="font-mono-num mt-1.5 h-9 w-full rounded-lg border border-[#111820]/[0.14] px-3 text-sm focus:border-[#0f6b5c] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="value-input" className="block text-xs font-medium text-[#334155]">
-              Value / Sign-Up (EUR)
+            <label htmlFor="value-input" className="block text-xs font-medium text-[#4b5563]">
+              Value per sign-up (EUR)
             </label>
             <input
               id="value-input"
@@ -315,13 +328,13 @@ export function SimulatorPage({
                   netValuePerSub: Math.max(10, Number(e.target.value) || 10),
                 })
               }
-              className="font-mono-num mt-1.5 w-full rounded-lg border border-[#d6d3cb] px-3 py-1.5 text-sm focus:border-[#0f766e] focus:outline-none"
+              className="font-mono-num mt-1.5 h-9 w-full rounded-lg border border-[#111820]/[0.14] px-3 text-sm focus:border-[#0f6b5c] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="agent-rate" className="block text-xs font-medium text-[#334155]">
-              Calls / Agent / Day
+            <label htmlFor="agent-rate" className="block text-xs font-medium text-[#4b5563]">
+              Calls per agent / day
             </label>
             <input
               id="agent-rate"
@@ -336,99 +349,125 @@ export function SimulatorPage({
                   callsPerAgentDay: Math.max(5, Number(e.target.value) || 40),
                 })
               }
-              className="font-mono-num mt-1.5 w-full rounded-lg border border-[#d6d3cb] px-3 py-1.5 text-sm focus:border-[#0f766e] focus:outline-none"
+              className="font-mono-num mt-1.5 h-9 w-full rounded-lg border border-[#111820]/[0.14] px-3 text-sm focus:border-[#0f6b5c] focus:outline-none"
             />
           </div>
         </div>
       </SectionCard>
 
       {error && <ErrorPanel message={error} />}
-      {!data && !error && <LoadingPanel label="Running campaign simulation..." />}
+      {!data && !error && <LoadingPanel label="Calculating campaign scenarios..." />}
 
       {data && (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <KpiCard
-              label={`Top-${plan.maxCapacity.toLocaleString()} Projected Net Value`}
-              value={formatEur(data.strategy_comparison.model_top_k.expected.net_value)}
-              meta={
-                showBacktest
-                  ? `Historical backtest: ${formatEur(data.strategy_comparison.model_top_k.realized_holdout?.net_value ?? 0)}`
-                  : `Call budget: ${formatEur(data.strategy_comparison.model_top_k.total_contact_cost)}`
-              }
-              accent="teal"
-            />
-            <KpiCard
-              label="Estimated Team Workload"
-              value={`${agentDaysTopK} agent-days`}
-              meta={`e.g. 5 agents x ${Math.ceil(agentDaysTopK / 5)} working days`}
-              accent="blue"
-            />
-            <KpiCard
-              label="Projected Sign-Ups (Top List)"
-              value={data.strategy_comparison.model_top_k.expected.subscriptions.toFixed(0)}
-              meta={`${formatPct(data.strategy_comparison.model_top_k.expected.conversion_rate, 1)} projected response rate`}
-            />
-            <KpiCard
-              label="Break-Even Response Rate"
-              value={formatPct(plan.costPerCall / plan.netValuePerSub, 1)}
-              meta={`Lowest score in Top-${plan.maxCapacity.toLocaleString()}: ${formatPct(data.strategy_comparison.model_top_k.effective_threshold ?? 0, 1)}`}
-              accent="amber"
-            />
-          </div>
+          {/* Single hairline-divided summary ledger instead of 4 identical cards */}
+          <section className="rounded-xl border border-[#111820]/[0.08] bg-white p-6">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[#111820]/[0.08]">
+              <div className="lg:pr-6">
+                <p className="text-xs text-[#64707d]">
+                  Top-{plan.maxCapacity.toLocaleString()} projected net value
+                </p>
+                <p className="font-mono-num mt-2 text-2xl font-medium text-[#0f6b5c]">
+                  {formatEur(data.strategy_comparison.model_top_k.expected.net_value)}
+                </p>
+                <p className="mt-1 text-xs text-[#737d8a]">
+                  {showBacktest
+                    ? `Backtest: ${formatEur(data.strategy_comparison.model_top_k.realized_holdout?.net_value ?? 0)}`
+                    : `Call budget: ${formatEur(data.strategy_comparison.model_top_k.total_contact_cost)}`}
+                </p>
+              </div>
+
+              <div className="lg:px-6">
+                <p className="text-xs text-[#64707d]">Estimated team workload</p>
+                <p className="font-mono-num mt-2 text-2xl font-medium text-[#111820]">
+                  {agentDaysTopK} agent-days
+                </p>
+                <p className="mt-1 text-xs text-[#737d8a]">
+                  5 agents for {Math.ceil(agentDaysTopK / 5)} working days
+                </p>
+              </div>
+
+              <div className="lg:px-6">
+                <p className="text-xs text-[#64707d]">Projected sign-ups</p>
+                <p className="font-mono-num mt-2 text-2xl font-medium text-[#111820]">
+                  {data.strategy_comparison.model_top_k.expected.subscriptions.toFixed(0)}
+                </p>
+                <p className="mt-1 text-xs text-[#737d8a]">
+                  {formatPct(data.strategy_comparison.model_top_k.expected.conversion_rate, 1)}{" "}
+                  projected response rate
+                </p>
+              </div>
+
+              <div className="lg:pl-6">
+                <p className="text-xs text-[#64707d]">Break-even response rate</p>
+                <p className="font-mono-num mt-2 text-2xl font-medium text-[#111820]">
+                  {formatPct(plan.costPerCall / plan.netValuePerSub, 1)}
+                </p>
+                <p className="mt-1 text-xs text-[#737d8a]">
+                  Lowest score in list:{" "}
+                  {formatPct(data.strategy_comparison.model_top_k.effective_threshold ?? 0, 1)}
+                </p>
+              </div>
+            </div>
+          </section>
 
           <SectionCard
-            title="Compare 4 Targeting Approaches"
-            subtitle="Compare prioritized lists against calling at random or using a simple static rule"
+            title="Compare 4 targeting approaches"
+            subtitle="Projected figures come from customer likelihood scores under your current assumptions"
           >
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#e6e4de] text-[#5b6572]">
-                    <th className="py-2 pr-4 font-semibold">Approach</th>
-                    <th className="py-2 pr-4 text-right font-semibold">Calls</th>
-                    <th className="py-2 pr-4 text-right font-semibold">Agent-Days</th>
-                    <th className="py-2 pr-4 text-right font-semibold">Call Budget</th>
-                    <th className="py-2 pr-4 text-right font-semibold">Projected Sign-Ups</th>
-                    <th className="py-2 pr-4 text-right font-semibold">Projected Net Value</th>
+                  <tr className="border-b border-[#111820]/[0.08] text-[#737d8a]">
+                    <th className="py-2.5 pr-4 font-medium">Approach</th>
+                    <th className="py-2.5 pr-4 text-right font-medium">Calls</th>
+                    <th className="py-2.5 pr-4 text-right font-medium">Agent-days</th>
+                    <th className="py-2.5 pr-4 text-right font-medium">Call budget</th>
+                    <th className="py-2.5 pr-4 text-right font-medium">Projected sign-ups</th>
+                    <th className="py-2.5 pr-4 text-right font-medium">Projected net value</th>
                     {showBacktest && (
                       <>
-                        <th className="py-2 pr-4 text-right font-semibold">Backtest Sign-Ups</th>
-                        <th className="py-2 text-right font-semibold">Backtest Net Value</th>
+                        <th className="py-2.5 pr-4 text-right font-medium">Backtest sign-ups</th>
+                        <th className="py-2.5 text-right font-medium">Backtest net value</th>
                       </>
                     )}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f0eb]">
+                <tbody className="divide-y divide-[#111820]/[0.06]">
                   {["random_top_k", "rule_based", "model_threshold", "model_top_k"].map((k) => {
                     const s = data.strategy_comparison[k];
                     const days = Math.ceil(s.targeted_count / Math.max(1, plan.callsPerAgentDay));
+                    const highlight = k === "model_top_k";
                     return (
-                      <tr key={k} className="hover:bg-[#faf9f6]">
-                        <td className="py-2.5 pr-4 font-medium text-[#14191f]">
+                      <tr key={k} className={highlight ? "bg-[#0f6b5c]/[0.04]" : "hover:bg-[#f6f6f4]"}>
+                        <td className="py-3 pr-4 font-medium text-[#111820]">
                           {STRATEGY_LABELS[k] ?? s.strategy_label}
                         </td>
-                        <td className="font-mono-num py-2.5 pr-4 text-right">
+                        <td className="font-mono-num py-3 pr-4 text-right text-[#4b5563]">
                           {s.targeted_count.toLocaleString()}
                         </td>
-                        <td className="font-mono-num py-2.5 pr-4 text-right text-[#5b6572]">
+                        <td className="font-mono-num py-3 pr-4 text-right text-[#737d8a]">
                           {days}d
                         </td>
-                        <td className="font-mono-num py-2.5 pr-4 text-right">
+                        <td className="font-mono-num py-3 pr-4 text-right text-[#4b5563]">
                           {formatEur(s.total_contact_cost)}
                         </td>
-                        <td className="font-mono-num py-2.5 pr-4 text-right">
+                        <td className="font-mono-num py-3 pr-4 text-right text-[#111820]">
                           {s.expected.subscriptions.toFixed(0)}
                         </td>
-                        <td className="font-mono-num py-2.5 pr-4 text-right font-semibold text-[#0f766e]">
+                        <td
+                          className={`font-mono-num py-3 pr-4 text-right font-medium ${
+                            highlight ? "text-[#0f6b5c]" : "text-[#111820]"
+                          }`}
+                        >
                           {formatEur(s.expected.net_value)}
                         </td>
                         {showBacktest && (
                           <>
-                            <td className="font-mono-num py-2.5 pr-4 text-right">
+                            <td className="font-mono-num py-3 pr-4 text-right text-[#4b5563]">
                               {s.realized_holdout?.subscriptions ?? "-"}
                             </td>
-                            <td className="font-mono-num py-2.5 text-right font-semibold text-[#1d4ed8]">
+                            <td className="font-mono-num py-3 text-right font-medium text-[#4b5563]">
                               {formatEur(s.realized_holdout?.net_value ?? 0)}
                             </td>
                           </>
@@ -443,24 +482,24 @@ export function SimulatorPage({
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <SectionCard
-              title="Net Value by Minimum Likelihood Cutoff"
-              subtitle="How campaign return changes as you tighten or relax who qualifies for a call"
+              title="How does net value respond to call capacity?"
+              subtitle="Additional calls yield diminishing returns after high-likelihood customers are reached"
             >
-              <EChart option={thresholdOption} height={280} />
+              <EChart option={capacityOption} height={270} />
             </SectionCard>
             <SectionCard
-              title="Net Value by Team Call Capacity"
-              subtitle="Additional calls yield diminishing returns once the highest-potential customers are contacted"
+              title="How does net value respond to minimum likelihood?"
+              subtitle="Tightening the cutoff reduces cost while leaving moderate-likelihood buyers uncalled"
             >
-              <EChart option={capacityOption} height={280} />
+              <EChart option={thresholdOption} height={270} />
             </SectionCard>
           </div>
 
           <SectionCard
-            title={`Budget & Value Stress Test (Top-${plan.maxCapacity.toLocaleString()} Projected Net Value)`}
-            subtitle="Check whether the call list stays profitable if call costs rise or sign-up value drops"
+            title={`Budget and value stress test (Top-${plan.maxCapacity.toLocaleString()} projected net value)`}
+            subtitle="Checks whether the call list stays positive if call costs rise or sign-up value drops"
           >
-            <EChart option={heatmapOption} height={290} />
+            <EChart option={heatmapOption} height={280} />
           </SectionCard>
         </>
       )}

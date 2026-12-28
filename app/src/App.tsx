@@ -37,7 +37,7 @@ interface RoleConfig {
   id: UserRole;
   label: string;
   shortLabel: string;
-  group: "Business User" | "Developer / DS";
+  group: "Business user" | "Developer / DS";
   description: string;
   defaultPage: PageId;
   allowedPages: PageId[];
@@ -49,8 +49,8 @@ const ROLE_CONFIGS: RoleConfig[] = [
     id: "campaign_manager",
     label: "Campaign Manager",
     shortLabel: "Campaign Mgr",
-    group: "Business User",
-    description: "Budget planning, call capacity, priority tiers & call list",
+    group: "Business user",
+    description: "Budget planning, call capacity, priority tiers and call list",
     defaultPage: "overview",
     allowedPages: ["overview", "simulator", "customers"],
     icon: Target,
@@ -59,8 +59,8 @@ const ROLE_CONFIGS: RoleConfig[] = [
     id: "telemarketing_lead",
     label: "Telemarketing Lead",
     shortLabel: "Telemarketing",
-    group: "Business User",
-    description: "Daily prioritized call queue, pre-call brief & CSV export",
+    group: "Business user",
+    description: "Daily prioritized call queue, pre-call brief and CSV export",
     defaultPage: "customers",
     allowedPages: ["customers", "overview"],
     icon: Headphones,
@@ -70,7 +70,7 @@ const ROLE_CONFIGS: RoleConfig[] = [
     label: "Data Scientist / Dev",
     shortLabel: "DS / Dev",
     group: "Developer / DS",
-    description: "Full workspace + benchmarks, Optuna, calibration, fairness & methodology",
+    description: "Full workspace plus benchmarks, Optuna, calibration, fairness and methodology",
     defaultPage: "models",
     allowedPages: [
       "overview",
@@ -88,32 +88,30 @@ const ROLE_CONFIGS: RoleConfig[] = [
 const NAV_SECTIONS: Array<{
   key: "workspace" | "governance";
   heading: string;
-  audience: string;
   items: NavItem[];
 }> = [
   {
     key: "workspace",
-    heading: "Decision Workspace",
-    audience: "Campaign & Telemarketing Teams",
+    heading: "Decision workspace",
     items: [
       {
         id: "overview",
-        label: "Campaign Overview",
-        subtitle: "Decision brief & expected return",
+        label: "Campaign overview",
+        subtitle: "Decision brief and expected return",
         section: "workspace",
         icon: LayoutDashboard,
       },
       {
         id: "simulator",
-        label: "Campaign Simulator",
-        subtitle: "Budget, call capacity & scenarios",
+        label: "Campaign simulator",
+        subtitle: "Budget, capacity and scenarios",
         section: "workspace",
         icon: SlidersHorizontal,
       },
       {
         id: "customers",
-        label: "Call List Explorer",
-        subtitle: "Prioritized call list & CSV export",
+        label: "Call list explorer",
+        subtitle: "Prioritized list and CSV export",
         section: "workspace",
         icon: Users,
       },
@@ -121,34 +119,33 @@ const NAV_SECTIONS: Array<{
   },
   {
     key: "governance",
-    heading: "Model Governance",
-    audience: "DS, Risk & Compliance Review",
+    heading: "Model governance",
     items: [
       {
         id: "models",
-        label: "Model Performance",
-        subtitle: "6-model benchmark & Optuna",
+        label: "Model performance",
+        subtitle: "6-model benchmark and Optuna",
         section: "governance",
         icon: BarChart3,
       },
       {
         id: "calibration",
-        label: "Probability Reliability",
-        subtitle: "Calibration, CI & multi-seed",
+        label: "Probability reliability",
+        subtitle: "Calibration, CI and multi-seed",
         section: "governance",
         icon: Activity,
       },
       {
         id: "fairness",
-        label: "Responsible Modeling",
-        subtitle: "Subgroup metrics & disparity",
+        label: "Responsible modeling",
+        subtitle: "Subgroup metrics and disparity",
         section: "governance",
         icon: Scale,
       },
       {
         id: "methodology",
-        label: "Research & Methodology",
-        subtitle: "Provenance, policy & caveats",
+        label: "Research & methodology",
+        subtitle: "Provenance, policy and caveats",
         section: "governance",
         icon: BookOpen,
       },
@@ -207,7 +204,6 @@ export default function App() {
     const nextRole = ROLE_CONFIGS.find((r) => r.id === nextRoleId) ?? ROLE_CONFIGS[0];
     setRole(nextRoleId);
     setProfileMenuOpen(false);
-    // Navigate to that role's primary landing page when switching persona
     setPage(nextRole.defaultPage);
   };
 
@@ -270,23 +266,16 @@ export default function App() {
   };
 
   const renderNavSections = (onSelect?: () => void) => (
-    <nav className="flex-1 space-y-5 overflow-y-auto p-3">
-      {visibleSections.map((group) => (
-        <div key={group.key}>
-          <div className="mb-1.5 px-3">
-            <p className="text-[10px] font-semibold tracking-wider text-[#5b6572] uppercase">
-              {group.heading}
-            </p>
-            <p className="text-[10px] text-[#8a94a2]">{group.audience}</p>
-          </div>
-          <div className="space-y-0.5">
+    <nav className="flex-1 overflow-y-auto px-3 py-4">
+      {visibleSections.map((group, groupIdx) => (
+        <div key={group.key} className={groupIdx > 0 ? "mt-6" : ""}>
+          <p className="mb-2 px-3 text-xs font-medium text-[#737d8a]">
+            {group.heading}
+          </p>
+          <div className="space-y-1">
             {group.items.map((item) => {
               const Icon = item.icon;
               const active = page === item.id;
-              const activeStyle =
-                group.key === "workspace"
-                  ? "bg-[#0f766e]/10 text-[#0f766e]"
-                  : "bg-[#1d4ed8]/10 text-[#1d4ed8]";
               return (
                 <button
                   key={item.id}
@@ -295,17 +284,17 @@ export default function App() {
                     setPage(item.id);
                     onSelect?.();
                   }}
-                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
-                    active ? activeStyle : "text-[#334155] hover:bg-[#f8f7f4]"
+                  className={`relative flex h-9 w-full items-center gap-2.5 rounded-lg px-3 text-left text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
+                    active
+                      ? "bg-[#0f6b5c]/[0.08] font-semibold text-[#0f6b5c]"
+                      : "font-medium text-[#4b5563] hover:bg-[#f2f2ef] hover:text-[#111820]"
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <div className="min-w-0">
-                    <p className={`truncate text-xs ${active ? "font-semibold" : "font-medium"}`}>
-                      {item.label}
-                    </p>
-                    <p className="truncate text-[10px] text-[#64748b]">{item.subtitle}</p>
-                  </div>
+                  {active && (
+                    <span className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-[#0f6b5c]" />
+                  )}
+                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+                  <span className="truncate">{item.label}</span>
                 </button>
               );
             })}
@@ -316,26 +305,23 @@ export default function App() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#f8f7f4] text-[#14191f]">
+    <div className="flex min-h-screen bg-[#f6f6f4] text-[#111820]">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-68 shrink-0 flex-col border-r border-[#e6e4de] bg-white lg:flex">
-        <div className="border-b border-[#e6e4de] px-5 py-5">
-          <p className="font-mono-num text-[11px] font-semibold tracking-wider text-[#0f766e] uppercase">
-            DS01 Decision Lab
-          </p>
-          <h1 className="mt-1 text-lg font-bold tracking-tight text-[#14191f]">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#111820]/[0.08] bg-white lg:flex">
+        <div className="border-b border-[#111820]/[0.08] px-5 py-5">
+          <h1 className="text-[16px] font-semibold tracking-tight text-[#111820]">
             Before the Call
           </h1>
-          <p className="mt-0.5 text-xs text-[#5b6572]">
-            Predicting interest. Prioritizing conversations.
+          <p className="mt-0.5 text-xs text-[#737d8a]">
+            Campaign targeting workspace
           </p>
         </div>
 
         {renderNavSections()}
 
-        <div className="border-t border-[#e6e4de] p-4 text-[11px] text-[#64748b]">
-          <p className="font-medium text-[#334155]">Viewing as: {activeRole.label}</p>
-          <p className="mt-0.5">Switch role from the profile icon in the top-right header.</p>
+        <div className="border-t border-[#111820]/[0.08] px-5 py-4 text-xs text-[#737d8a]">
+          <p className="font-medium text-[#4b5563]">{activeRole.label}</p>
+          <p className="mt-0.5 text-[11px]">UCI Bank Marketing dataset</p>
         </div>
       </aside>
 
@@ -343,18 +329,19 @@ export default function App() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/30"
+            className="fixed inset-0 bg-[#111820]/30"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 flex w-68 flex-col bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#e6e4de] px-4 py-4">
-              <span className="text-sm font-bold">Before the Call</span>
+          <aside className="relative z-10 flex w-64 flex-col bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-[#111820]/[0.08] px-4 py-4">
+              <span className="text-sm font-semibold">Before the Call</span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation"
+                className="rounded-lg p-1 text-[#4b5563] hover:bg-[#f2f2ef]"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" strokeWidth={1.6} />
               </button>
             </div>
             {renderNavSections(() => setMobileMenuOpen(false))}
@@ -364,65 +351,49 @@ export default function App() {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#e6e4de] bg-white/90 px-5 py-3.5 backdrop-blur">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#111820]/[0.08] bg-white px-6 py-3.5">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="rounded-lg border border-[#d6d3cb] p-1.5 lg:hidden"
+              className="rounded-lg border border-[#111820]/[0.12] p-1.5 text-[#4b5563] lg:hidden"
               aria-label="Open navigation"
             >
-              <Menu className="h-4 w-4" />
+              <Menu className="h-4 w-4" strokeWidth={1.6} />
             </button>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base font-semibold tracking-tight text-[#14191f]">
-                  {activeNav.label}
-                </h2>
-                <span
-                  className={`rounded px-2 py-0.5 text-[10px] font-semibold ${
-                    activeNav.section === "workspace"
-                      ? "bg-[#0f766e]/10 text-[#0f766e]"
-                      : "bg-[#1d4ed8]/10 text-[#1d4ed8]"
-                  }`}
-                >
-                  {activeNav.section === "workspace" ? "Decision Workspace" : "Model Governance"}
-                </span>
-              </div>
-              <p className="text-xs text-[#5b6572]">{activeNav.subtitle}</p>
+              <h2 className="text-[15px] font-semibold tracking-tight text-[#111820]">
+                {activeNav.label}
+              </h2>
+              <p className="text-xs text-[#737d8a]">{activeNav.subtitle}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Scoring Mode / Experiment Switcher */}
-            <div className="flex items-center gap-2">
-              <span className="hidden text-xs font-medium text-[#5b6572] xl:inline">
-                {isDevRole ? "Feature Policy:" : "Scoring Mode:"}
-              </span>
-              <div className="inline-flex rounded-lg border border-[#d6d3cb] bg-[#f8f7f4] p-0.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setExperiment("experiment_a")}
-                  className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                    experiment === "experiment_a"
-                      ? "bg-white text-[#0f766e] shadow-xs"
-                      : "text-[#5b6572] hover:text-[#14191f]"
-                  }`}
-                >
-                  {isDevRole ? "Exp A: Strict Pre-Campaign" : "Customer Profile Only"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setExperiment("experiment_b")}
-                  className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
-                    experiment === "experiment_b"
-                      ? "bg-white text-[#1d4ed8] shadow-xs"
-                      : "text-[#5b6572] hover:text-[#14191f]"
-                  }`}
-                >
-                  {isDevRole ? "Exp B: Pre-Contact Context" : "With Contact Schedule"}
-                </button>
-              </div>
+            <div className="inline-flex rounded-lg border border-[#111820]/[0.1] bg-[#f6f6f4] p-0.5 text-xs">
+              <button
+                type="button"
+                onClick={() => setExperiment("experiment_a")}
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                  experiment === "experiment_a"
+                    ? "bg-white text-[#111820] shadow-[0_1px_2px_rgba(17,24,32,0.06)]"
+                    : "text-[#64707d] hover:text-[#111820]"
+                }`}
+              >
+                {isDevRole ? "Exp A: Strict pre-campaign" : "Customer profile only"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setExperiment("experiment_b")}
+                className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
+                  experiment === "experiment_b"
+                    ? "bg-white text-[#111820] shadow-[0_1px_2px_rgba(17,24,32,0.06)]"
+                    : "text-[#64707d] hover:text-[#111820]"
+                }`}
+              >
+                {isDevRole ? "Exp B: Pre-contact context" : "With contact schedule"}
+              </button>
             </div>
 
             {/* Profile / Persona Switcher */}
@@ -432,35 +403,31 @@ export default function App() {
                 onClick={() => setProfileMenuOpen((open) => !open)}
                 aria-expanded={profileMenuOpen}
                 aria-haspopup="menu"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs font-medium text-[#14191f] hover:bg-[#f8f7f4]"
+                className="inline-flex h-8 items-center gap-2 rounded-lg border border-[#111820]/[0.12] bg-white px-2.5 text-xs font-medium text-[#111820] transition-colors hover:bg-[#f6f6f4] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
               >
-                <UserCircle2
-                  className={`h-4 w-4 ${isDevRole ? "text-[#1d4ed8]" : "text-[#0f766e]"}`}
-                />
+                <UserCircle2 className="h-4 w-4 text-[#0f6b5c]" strokeWidth={1.6} />
                 <span className="hidden sm:inline">{activeRole.shortLabel}</span>
-                <ChevronDown className="h-3.5 w-3.5 text-[#64748b]" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#737d8a]" strokeWidth={1.6} />
               </button>
 
               {profileMenuOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-2 w-76 rounded-xl border border-[#e6e4de] bg-white p-2 shadow-lg"
+                  className="absolute right-0 mt-2 w-76 rounded-xl border border-[#111820]/[0.1] bg-white p-2 shadow-[0_8px_24px_rgba(17,24,32,0.08)]"
                 >
-                  <div className="border-b border-[#f1f0eb] px-2.5 py-2">
-                    <p className="text-[11px] font-semibold tracking-wider text-[#5b6572] uppercase">
-                      Switch View Profile
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-[#64748b]">
-                      Tailors navigation and controls to the selected role
+                  <div className="border-b border-[#111820]/[0.08] px-2.5 py-2">
+                    <p className="text-xs font-semibold text-[#111820]">Switch view profile</p>
+                    <p className="mt-0.5 text-[11px] text-[#737d8a]">
+                      Adjusts navigation and controls for the selected role
                     </p>
                   </div>
 
-                  {(["Business User", "Developer / DS"] as const).map((groupLabel) => (
+                  {(["Business user", "Developer / DS"] as const).map((groupLabel) => (
                     <div key={groupLabel} className="mt-2">
-                      <p className="px-2.5 pb-1 text-[10px] font-semibold tracking-wider text-[#8a94a2] uppercase">
+                      <p className="px-2.5 pb-1 text-[11px] font-medium text-[#737d8a]">
                         {groupLabel}
                       </p>
-                      <div className="space-y-1">
+                      <div className="space-y-0.5">
                         {ROLE_CONFIGS.filter((r) => r.group === groupLabel).map((r) => {
                           const RoleIcon = r.icon;
                           const selected = r.id === role;
@@ -471,22 +438,25 @@ export default function App() {
                               role="menuitem"
                               onClick={() => handleSelectRole(r.id)}
                               className={`flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors ${
-                                selected ? "bg-[#f8f7f4]" : "hover:bg-[#faf9f6]"
+                                selected ? "bg-[#0f6b5c]/[0.06]" : "hover:bg-[#f6f6f4]"
                               }`}
                             >
                               <RoleIcon
                                 className={`mt-0.5 h-4 w-4 shrink-0 ${
-                                  r.id === "ds_dev" ? "text-[#1d4ed8]" : "text-[#0f766e]"
+                                  selected ? "text-[#0f6b5c]" : "text-[#64707d]"
                                 }`}
+                                strokeWidth={1.6}
                               />
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="text-xs font-semibold text-[#14191f]">
+                                  <span className="text-xs font-semibold text-[#111820]">
                                     {r.label}
                                   </span>
-                                  {selected && <Check className="h-3.5 w-3.5 text-[#0f766e]" />}
+                                  {selected && (
+                                    <Check className="h-3.5 w-3.5 text-[#0f6b5c]" strokeWidth={1.8} />
+                                  )}
                                 </div>
-                                <p className="mt-0.5 text-[11px] leading-snug text-[#5b6572]">
+                                <p className="mt-0.5 text-[11px] leading-snug text-[#64707d]">
                                   {r.description}
                                 </p>
                               </div>
@@ -502,7 +472,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-5 lg:p-6">{renderPage()}</main>
+        <main className="mx-auto w-full max-w-[1440px] flex-1 p-6">{renderPage()}</main>
       </div>
     </div>
   );

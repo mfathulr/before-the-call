@@ -1,4 +1,4 @@
-import { Download, Search, SlidersHorizontal } from "lucide-react";
+import { Download, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { EChart } from "../components/EChart";
 import {
@@ -6,7 +6,6 @@ import {
   formatEur,
   formatPct,
   LoadingPanel,
-  SectionCard,
 } from "../components/UiPrimitives";
 import { api } from "../lib/api";
 import type {
@@ -18,20 +17,20 @@ import type {
 } from "../types/api";
 
 const HUMAN_FEATURE_LABELS: Record<string, string> = {
-  poutcome: "Past Campaign Result",
-  pdays_history: "Recent Contact History",
-  balance: "Account Balance",
-  contact: "Contact Channel",
-  housing: "Housing Loan",
-  loan: "Personal Loan",
-  month: "Campaign Month",
-  day: "Day of Month",
-  age: "Age Profile",
+  poutcome: "Past campaign result",
+  pdays_history: "Recent contact history",
+  balance: "Account balance",
+  contact: "Contact channel",
+  housing: "Housing loan",
+  loan: "Personal loan",
+  month: "Campaign month",
+  day: "Day of month",
+  age: "Age profile",
   job: "Occupation",
-  education: "Education Level",
-  marital: "Marital Status",
-  previous: "Prior Contacts Count",
-  default: "Credit Default Status",
+  education: "Education level",
+  marital: "Marital status",
+  previous: "Prior contacts count",
+  default: "Credit default status",
 };
 
 function buildPreCallBrief(row: CustomerRow): string[] {
@@ -76,10 +75,10 @@ function buildPreCallBrief(row: CustomerRow): string[] {
   return cues.slice(0, 3);
 }
 
-function tierBadgeClass(tier: string): string {
-  if (tier.startsWith("Tier 1")) return "bg-teal-100 text-teal-900";
-  if (tier.startsWith("Tier 2")) return "bg-blue-100 text-blue-900";
-  return "bg-slate-100 text-slate-600";
+function tierSignalColor(tier: string): string {
+  if (tier.startsWith("Tier 1")) return "#0f6b5c";
+  if (tier.startsWith("Tier 2")) return "#5b9a8e";
+  return "#cfd4d1";
 }
 
 export function CustomersPage({
@@ -195,26 +194,27 @@ export function CustomersPage({
           return `${item.name}<br/>${effect} (${item.value >= 0 ? "+" : ""}${item.value.toFixed(2)})`;
         },
       },
-      grid: { left: 132, right: 16, top: 12, bottom: 26 },
+      grid: { left: 132, right: 16, top: 8, bottom: 24 },
       xAxis: {
         type: "value",
-        name: "Score Impact",
-        nameTextStyle: { fontSize: 10 },
-        splitLine: { lineStyle: { color: "#f1f0eb" } },
+        axisLabel: { color: "#737d8a", fontSize: 10 },
+        splitLine: { lineStyle: { color: "#f1f2ef" } },
       },
       yAxis: {
         type: "category",
         data: drivers.map((d) => HUMAN_FEATURE_LABELS[d.feature] ?? d.feature),
-        axisLabel: { fontSize: 11 },
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: "#4b5563", fontSize: 11 },
       },
       series: [
         {
           type: "bar",
-          barMaxWidth: 18,
+          barMaxWidth: 16,
           data: drivers.map((d) => ({
             value: d.shap_value,
             itemStyle: {
-              color: d.shap_value >= 0 ? "#0f766e" : "#be123c",
+              color: d.shap_value >= 0 ? "#0f6b5c" : "#b91c1c",
               borderRadius: d.shap_value >= 0 ? [0, 3, 3, 0] : [3, 0, 0, 3],
             },
           })),
@@ -237,59 +237,61 @@ export function CustomersPage({
     selected_only: selectedOnly,
   });
 
-  const estBudget =
-    plan.mode === "top_k_capacity" ? plan.maxCapacity * plan.costPerCall : (data?.selected_in_filter ?? 0) * plan.costPerCall;
-  const estDays = Math.ceil(
-    (plan.mode === "top_k_capacity" ? plan.maxCapacity : data?.selected_in_filter ?? 0) /
-      Math.max(1, plan.callsPerAgentDay)
-  );
+  const activeCalls =
+    plan.mode === "top_k_capacity" ? plan.maxCapacity : (data?.selected_in_filter ?? 0);
+  const estBudget = activeCalls * plan.costPerCall;
+  const estDays = Math.ceil(activeCalls / Math.max(1, plan.callsPerAgentDay));
 
   return (
-    <div className="space-y-6">
-      {/* Synced Active Plan Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-teal-200 bg-teal-50/60 px-4 py-3 text-xs text-teal-950">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="font-semibold">Active Campaign Plan:</span>
-          <span className="font-mono-num">
-            {plan.mode === "top_k_capacity"
-              ? `Top ${plan.maxCapacity.toLocaleString()} calls`
-              : `Likelihood >= ${Math.round(plan.threshold * 100)}%`}
-          </span>
-          <span className="font-mono-num">Est. Budget: {formatEur(estBudget)}</span>
-          <span className="font-mono-num">Workload: ~{estDays} agent-days</span>
-        </div>
-        <button
-          type="button"
-          onClick={onOpenSimulator}
-          className="inline-flex items-center gap-1 font-medium text-[#0f766e] underline hover:text-[#115e59]"
-        >
-          <SlidersHorizontal className="h-3.5 w-3.5" />
-          Adjust in Simulator
-        </button>
-      </div>
+    <div className="space-y-5">
+      {/* Quiet Active Plan Bar + Filter Controls in 1 flat surface */}
+      <section className="rounded-xl border border-[#111820]/[0.08] bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#111820]/[0.08] pb-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs">
+            <span className="font-semibold text-[#111820]">
+              Active plan:{" "}
+              <span className="font-mono-num text-[#0f6b5c]">
+                {plan.mode === "top_k_capacity"
+                  ? `Top ${plan.maxCapacity.toLocaleString()} calls`
+                  : `Likelihood >= ${Math.round(plan.threshold * 100)}%`}
+              </span>
+            </span>
+            <span className="font-mono-num text-[#64707d]">
+              Budget {formatEur(estBudget)}
+            </span>
+            <span className="font-mono-num text-[#64707d]">
+              ~{estDays} agent-days
+            </span>
+            <button
+              type="button"
+              onClick={onOpenSimulator}
+              className="font-medium text-[#4b5563] underline-offset-4 hover:text-[#111820] hover:underline"
+            >
+              Adjust in simulator
+            </button>
+          </div>
 
-      <SectionCard
-        title="Filter & Build Your Call List"
-        subtitle="Browse ranked customers, filter by operational tier, and export your call list to CSV (includes priority_tier column)"
-        action={
           <a
             href={exportUrl}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115e59]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#0f6b5c] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#0c564a]"
           >
-            <Download className="h-3.5 w-3.5" />
-            Export Call List (CSV)
+            <Download className="h-3.5 w-3.5" strokeWidth={1.6} />
+            Export call list (CSV)
           </a>
-        }
-      >
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative lg:col-span-2">
-            <Search className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 text-[#64748b]" />
+            <Search
+              className="pointer-events-none absolute top-2.5 left-3 h-3.5 w-3.5 text-[#737d8a]"
+              strokeWidth={1.6}
+            />
             <input
               type="text"
-              placeholder="Search reference ID, occupation, education..."
+              placeholder="Search ID, occupation, education"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-lg border border-[#d6d3cb] py-1.5 pr-3 pl-8 text-xs focus:border-[#0f766e] focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[#111820]/[0.14] pr-3 pl-8 text-xs focus:border-[#0f6b5c] focus:outline-none"
             />
           </div>
 
@@ -298,10 +300,10 @@ export function CustomersPage({
             onChange={(e) =>
               onUpdatePlan({ ...plan, mode: e.target.value as TargetingMode })
             }
-            className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
+            className="h-9 rounded-lg border border-[#111820]/[0.14] bg-white px-2.5 text-xs text-[#111820]"
           >
-            <option value="top_k_capacity">Selection: Top-K Call List</option>
-            <option value="threshold">Selection: Min Likelihood</option>
+            <option value="top_k_capacity">Rule: Top-K call list</option>
+            <option value="threshold">Rule: Min likelihood</option>
           </select>
 
           {plan.mode === "top_k_capacity" ? (
@@ -317,8 +319,8 @@ export function CustomersPage({
                   maxCapacity: Math.max(1, Number(e.target.value) || 1000),
                 })
               }
-              className="font-mono-num rounded-lg border border-[#d6d3cb] px-2.5 py-1.5 text-xs"
-              aria-label="Call Capacity"
+              className="font-mono-num h-9 rounded-lg border border-[#111820]/[0.14] px-2.5 text-xs"
+              aria-label="Call capacity"
             />
           ) : (
             <input
@@ -333,28 +335,28 @@ export function CustomersPage({
                   threshold: Math.min(0.99, Math.max(0.01, Number(e.target.value) || 0.2)),
                 })
               }
-              className="font-mono-num rounded-lg border border-[#d6d3cb] px-2.5 py-1.5 text-xs"
-              aria-label="Minimum Likelihood"
+              className="font-mono-num h-9 rounded-lg border border-[#111820]/[0.14] px-2.5 text-xs"
+              aria-label="Minimum likelihood"
             />
           )}
 
           <select
             value={tierFilter}
             onChange={(e) => onChangeTierFilter(e.target.value)}
-            className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
+            className="h-9 rounded-lg border border-[#111820]/[0.14] bg-white px-2.5 text-xs text-[#111820]"
           >
-            <option value="all">All Priority Tiers</option>
+            <option value="all">All priority tiers</option>
             <option value="Tier 1: High">Tier 1: High (&gt;= 45%)</option>
-            <option value="Tier 2: Warm">Tier 2: Warm (20%-44%)</option>
+            <option value="Tier 2: Warm">Tier 2: Warm (20% to 44%)</option>
             <option value="Tier 3: Low">Tier 3: Low (&lt; 20%)</option>
           </select>
 
           <select
             value={job}
             onChange={(e) => setJob(e.target.value)}
-            className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
+            className="h-9 rounded-lg border border-[#111820]/[0.14] bg-white px-2.5 text-xs text-[#111820]"
           >
-            <option value="all">All Occupations</option>
+            <option value="all">All occupations</option>
             {(data?.filter_options.jobs ?? []).map((j) => (
               <option key={j} value={j}>
                 {j}
@@ -367,9 +369,9 @@ export function CustomersPage({
           <select
             value={ageGroup}
             onChange={(e) => setAgeGroup(e.target.value)}
-            className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
+            className="h-8 rounded-lg border border-[#111820]/[0.14] bg-white px-2.5 text-xs"
           >
-            <option value="all">All Age Groups</option>
+            <option value="all">All age groups</option>
             {(data?.filter_options.age_groups ?? []).map((g) => (
               <option key={g} value={g}>
                 {g}
@@ -380,19 +382,19 @@ export function CustomersPage({
           <select
             value={housing}
             onChange={(e) => setHousing(e.target.value)}
-            className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
+            className="h-8 rounded-lg border border-[#111820]/[0.14] bg-white px-2.5 text-xs"
           >
-            <option value="all">Housing Loan: All</option>
-            <option value="no">Housing Loan: No</option>
-            <option value="yes">Housing Loan: Yes</option>
+            <option value="all">Housing loan: all</option>
+            <option value="no">Housing loan: no</option>
+            <option value="yes">Housing loan: yes</option>
           </select>
 
           <select
             value={poutcome}
             onChange={(e) => setPoutcome(e.target.value)}
-            className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
+            className="h-8 rounded-lg border border-[#111820]/[0.14] bg-white px-2.5 text-xs"
           >
-            <option value="all">Past Campaign: All</option>
+            <option value="all">Past campaign: all</option>
             {(data?.filter_options.poutcomes ?? []).map((p) => (
               <option key={p} value={p}>
                 {p}
@@ -410,56 +412,58 @@ export function CustomersPage({
               setSortBy(sb);
               setSortDir(sd);
             }}
-            className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
+            className="h-8 rounded-lg border border-[#111820]/[0.14] bg-white px-2.5 text-xs"
           >
-            <option value="priority_rank:asc">Sort: Highest Priority First</option>
-            <option value="prob_calibrated:asc">Sort: Lowest Likelihood First</option>
-            <option value="balance:desc">Sort: Highest Balance First</option>
-            <option value="age:desc">Sort: Oldest Age First</option>
+            <option value="priority_rank:asc">Sort: highest priority</option>
+            <option value="prob_calibrated:asc">Sort: lowest likelihood</option>
+            <option value="balance:desc">Sort: highest balance</option>
+            <option value="age:desc">Sort: oldest age</option>
           </select>
 
-          <label className="inline-flex cursor-pointer items-center gap-1.5 text-[#334155]">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 text-[#4b5563]">
             <input
               type="checkbox"
               checked={selectedOnly}
               onChange={(e) => setSelectedOnly(e.target.checked)}
-              className="accent-[#0f766e]"
+              className="accent-[#0f6b5c]"
             />
-            Show recommended calls only
+            Recommended calls only
           </label>
 
           {data && (
-            <span className="ml-auto font-mono-num text-[#5b6572]">
+            <span className="ml-auto font-mono-num text-[#737d8a]">
               {data.total.toLocaleString()} matching ({data.selected_in_filter.toLocaleString()} to call)
             </span>
           )}
         </div>
-      </SectionCard>
+      </section>
 
       {error && <ErrorPanel message={error} />}
       {!data && !error && <LoadingPanel label="Loading prioritized call list..." />}
 
       {data && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <SectionCard
-            title="Prioritized Call List"
-            subtitle="Click any row to view pre-call talking cues and score factors"
-            className="lg:col-span-2"
-          >
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Table: 8 columns */}
+          <section className="rounded-xl border border-[#111820]/[0.08] bg-white p-5 lg:col-span-8">
+            <div className="mb-3 flex items-baseline justify-between">
+              <h3 className="text-sm font-semibold text-[#111820]">Prioritized call sheet</h3>
+              <p className="text-xs text-[#737d8a]">Click any row for pre-call brief</p>
+            </div>
+
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#e6e4de] text-[#5b6572]">
-                    <th className="py-2 pr-3 font-semibold">Priority</th>
-                    <th className="py-2 pr-3 font-semibold">Reference ID</th>
-                    <th className="py-2 pr-3 font-semibold">Tier</th>
-                    <th className="py-2 pr-3 text-right font-semibold">Likelihood</th>
-                    <th className="py-2 pr-3 font-semibold">Action</th>
-                    <th className="py-2 pr-3 font-semibold">Customer Profile</th>
-                    <th className="py-2 text-right font-semibold">Balance (EUR)</th>
+                  <tr className="border-b border-[#111820]/[0.08] text-[#737d8a]">
+                    <th className="py-2.5 pr-3 font-medium">Rank</th>
+                    <th className="py-2.5 pr-3 font-medium">Reference ID</th>
+                    <th className="py-2.5 pr-3 font-medium">Tier</th>
+                    <th className="py-2.5 pr-3 text-right font-medium">Likelihood</th>
+                    <th className="py-2.5 pr-3 font-medium">Action</th>
+                    <th className="py-2.5 pr-3 font-medium">Profile</th>
+                    <th className="py-2.5 text-right font-medium">Balance (EUR)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f1f0eb]">
+                <tbody className="divide-y divide-[#111820]/[0.06]">
                   {data.items.map((row) => {
                     const active = selectedRow?.synthetic_row_id === row.synthetic_row_id;
                     return (
@@ -467,40 +471,40 @@ export function CustomersPage({
                         key={row.synthetic_row_id}
                         onClick={() => setSelectedRow(row)}
                         className={`cursor-pointer transition-colors ${
-                          active ? "bg-[#0f766e]/10" : "hover:bg-[#faf9f6]"
+                          active ? "bg-[#0f6b5c]/[0.06]" : "hover:bg-[#f6f6f4]"
                         }`}
                       >
-                        <td className="font-mono-num py-2 pr-3 text-[#5b6572]">
+                        <td className="font-mono-num py-2.5 pr-3 text-[#737d8a]">
                           #{row.priority_rank}
                         </td>
-                        <td className="font-mono-num py-2 pr-3 font-medium text-[#14191f]">
+                        <td className="font-mono-num py-2.5 pr-3 font-medium text-[#111820]">
                           {row.synthetic_row_id}
                         </td>
-                        <td className="py-2 pr-3">
-                          <span
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${tierBadgeClass(row.priority_tier)}`}
-                          >
+                        <td className="py-2.5 pr-3">
+                          <span className="inline-flex items-center gap-2 text-[#4b5563]">
+                            <span
+                              className="h-3.5 w-1 rounded-full"
+                              style={{ backgroundColor: tierSignalColor(row.priority_tier) }}
+                            />
                             {row.priority_tier}
                           </span>
                         </td>
-                        <td className="font-mono-num py-2 pr-3 text-right font-semibold text-[#0f766e]">
+                        <td className="font-mono-num py-2.5 pr-3 text-right font-medium text-[#0f6b5c]">
                           {formatPct(row.prob_calibrated, 1)}
                         </td>
-                        <td className="py-2 pr-3">
+                        <td className="py-2.5 pr-3">
                           <span
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                              row.selected
-                                ? "bg-teal-100 text-teal-900"
-                                : "bg-slate-100 text-slate-600"
+                            className={`text-xs font-medium ${
+                              row.selected ? "text-[#0f6b5c]" : "text-[#737d8a]"
                             }`}
                           >
                             {row.selected ? "Call" : "Skip"}
                           </span>
                         </td>
-                        <td className="py-2 pr-3 text-[#334155]">
+                        <td className="py-2.5 pr-3 text-[#4b5563]">
                           {row.age}y, {row.job}
                         </td>
-                        <td className="font-mono-num py-2 text-right">
+                        <td className="font-mono-num py-2.5 text-right text-[#111820]">
                           {row.balance.toLocaleString()}
                         </td>
                       </tr>
@@ -510,8 +514,8 @@ export function CustomersPage({
               </table>
             </div>
 
-            <div className="mt-4 flex items-center justify-between border-t border-[#f1f0eb] pt-3 text-xs">
-              <span className="font-mono-num text-[#5b6572]">
+            <div className="mt-4 flex items-center justify-between border-t border-[#111820]/[0.08] pt-3 text-xs">
+              <span className="font-mono-num text-[#737d8a]">
                 Page {data.page} of {data.total_pages}
               </span>
               <div className="flex gap-2">
@@ -519,7 +523,7 @@ export function CustomersPage({
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="rounded border border-[#d6d3cb] px-2.5 py-1 font-medium disabled:opacity-40"
+                  className="h-7 rounded-md border border-[#111820]/[0.14] px-2.5 font-medium text-[#111820] disabled:opacity-40"
                 >
                   Previous
                 </button>
@@ -527,71 +531,98 @@ export function CustomersPage({
                   type="button"
                   disabled={page >= data.total_pages}
                   onClick={() => setPage((p) => Math.min(data.total_pages, p + 1))}
-                  className="rounded border border-[#d6d3cb] px-2.5 py-1 font-medium disabled:opacity-40"
+                  className="h-7 rounded-md border border-[#111820]/[0.14] px-2.5 font-medium text-[#111820] disabled:opacity-40"
                 >
                   Next
                 </button>
               </div>
             </div>
-          </SectionCard>
+          </section>
 
-          <SectionCard
-            title="Pre-Call Brief: Why This Customer?"
-            subtitle={
-              selectedRow
-                ? `${selectedRow.synthetic_row_id} | ${selectedRow.priority_tier}`
-                : "Select a customer row"
-            }
-          >
+          {/* Flattened Pre-Call Brief Panel: 4 columns, hairline-separated, no nested boxes */}
+          <aside className="rounded-xl border border-[#111820]/[0.08] bg-white p-5 lg:col-span-4">
             {selectedRow ? (
-              <div className="space-y-4">
-                <div className="grid grid-cols-2 gap-2.5 rounded-lg bg-[#f8f7f4] p-3 text-xs">
-                  <div>
-                    <p className="text-[#5b6572]">Sign-Up Likelihood</p>
-                    <p className="font-mono-num mt-0.5 text-base font-semibold text-[#0f766e]">
-                      {formatPct(selectedRow.prob_calibrated, 1)}
-                    </p>
+              <div className="divide-y divide-[#111820]/[0.08]">
+                <div className="pb-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-num text-sm font-semibold text-[#111820]">
+                      {selectedRow.synthetic_row_id}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4b5563]">
+                      <span
+                        className="h-3 w-1 rounded-full"
+                        style={{ backgroundColor: tierSignalColor(selectedRow.priority_tier) }}
+                      />
+                      {selectedRow.priority_tier}
+                    </span>
                   </div>
-                  <div>
-                    <p className="text-[#5b6572]">Past Campaign</p>
-                    <p className="mt-0.5 text-sm font-semibold capitalize text-[#14191f]">
-                      {selectedRow.poutcome}
-                    </p>
+
+                  <div className="mt-3 flex items-baseline justify-between">
+                    <div>
+                      <p className="text-xs text-[#737d8a]">Sign-up likelihood</p>
+                      <p className="font-mono-num mt-0.5 text-2xl font-medium text-[#0f6b5c]">
+                        {formatPct(selectedRow.prob_calibrated, 1)}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-xs text-[#737d8a]">Priority rank</p>
+                      <p className="font-mono-num mt-0.5 text-base font-medium text-[#111820]">
+                        #{selectedRow.priority_rank}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-[#5b6572]">Housing / Personal Loan</p>
-                    <p className="mt-0.5 font-medium">
-                      {selectedRow.housing} / {selectedRow.loan}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[#5b6572]">Channel / Month</p>
-                    <p className="mt-0.5 font-medium">
-                      {selectedRow.contact} / {selectedRow.month}
-                    </p>
-                  </div>
+
+                  <dl className="mt-4 grid grid-cols-2 gap-y-2 text-xs">
+                    <div>
+                      <dt className="text-[#737d8a]">Past campaign</dt>
+                      <dd className="font-medium capitalize text-[#111820]">
+                        {selectedRow.poutcome}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#737d8a]">Housing / loan</dt>
+                      <dd className="font-medium text-[#111820]">
+                        {selectedRow.housing} / {selectedRow.loan}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#737d8a]">Account balance</dt>
+                      <dd className="font-mono-num font-medium text-[#111820]">
+                        EUR {selectedRow.balance.toLocaleString()}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#737d8a]">Channel / month</dt>
+                      <dd className="font-medium text-[#111820]">
+                        {selectedRow.contact} / {selectedRow.month}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
 
-                <div className="rounded-lg border border-teal-200 bg-teal-50/40 p-3">
-                  <p className="text-xs font-semibold text-teal-950">Suggested Call Angle</p>
-                  <ul className="mt-1.5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#334155]">
+                <div className="py-4">
+                  <p className="text-xs font-semibold text-[#111820]">Suggested call angle</p>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#4b5563]">
                     {buildPreCallBrief(selectedRow).map((cue, idx) => (
                       <li key={idx}>{cue}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div>
-                  <p className="mb-1 text-xs font-semibold text-[#334155]">
-                    Main Factors Behind This Score
+                <div className="pt-4">
+                  <p className="mb-1 text-xs font-semibold text-[#111820]">
+                    Main factors behind this score
                   </p>
-                  <EChart option={localReasonOption} height={210} />
+                  <EChart option={localReasonOption} height={195} />
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-[#64748b]">No matching customer rows.</p>
+              <p className="text-xs text-[#737d8a]">
+                No customers match the active filters. Widen the tier or search filter to inspect a
+                pre-call brief.
+              </p>
             )}
-          </SectionCard>
+          </aside>
         </div>
       )}
     </div>
