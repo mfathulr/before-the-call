@@ -41,21 +41,21 @@ const NAV_SECTIONS: Array<{
       {
         id: "overview",
         label: "Campaign Overview",
-        subtitle: "Decision brief & expected value",
+        subtitle: "Decision brief & expected return",
         section: "workspace",
         icon: LayoutDashboard,
       },
       {
         id: "simulator",
         label: "Campaign Simulator",
-        subtitle: "Threshold, Top-K & economics",
+        subtitle: "Budget, call capacity & scenarios",
         section: "workspace",
         icon: SlidersHorizontal,
       },
       {
         id: "customers",
         label: "Call List Explorer",
-        subtitle: "Prioritized list, SHAP & CSV",
+        subtitle: "Prioritized call list & CSV export",
         section: "workspace",
         icon: Users,
       },
@@ -252,7 +252,7 @@ export default function App() {
 
           <div className="flex items-center gap-2">
             <span className="hidden text-xs font-medium text-[#5b6572] sm:inline">
-              Feature Policy:
+              Scoring Mode:
             </span>
             <div className="inline-flex rounded-lg border border-[#d6d3cb] bg-[#f8f7f4] p-0.5 text-xs">
               <button
@@ -264,7 +264,7 @@ export default function App() {
                     : "text-[#5b6572] hover:text-[#14191f]"
                 }`}
               >
-                Exp A: Strict Pre-Campaign
+                Customer Profile Only
               </button>
               <button
                 type="button"
@@ -275,7 +275,7 @@ export default function App() {
                     : "text-[#5b6572] hover:text-[#14191f]"
                 }`}
               >
-                Exp B: Pre-Contact Context
+                With Contact Schedule
               </button>
             </div>
           </div>

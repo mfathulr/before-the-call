@@ -10,6 +10,23 @@ import type {
   TargetingMode,
 } from "../types/api";
 
+const HUMAN_FEATURE_LABELS: Record<string, string> = {
+  poutcome: "Past Campaign Result",
+  pdays_history: "Recent Contact History",
+  balance: "Account Balance",
+  contact: "Contact Channel",
+  housing: "Housing Loan",
+  loan: "Personal Loan",
+  month: "Campaign Month",
+  day: "Day of Month",
+  age: "Age Profile",
+  job: "Occupation",
+  education: "Education Level",
+  marital: "Marital Status",
+  previous: "Prior Contacts Count",
+  default: "Credit Default Status",
+};
+
 export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
   const [mode, setMode] = useState<TargetingMode>("top_k_capacity");
   const [threshold, setThreshold] = useState(0.2);
@@ -85,14 +102,31 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
     page,
   ]);
 
-  const localShapOption = useMemo(() => {
+  const localReasonOption = useMemo(() => {
     if (!selectedRow) return {};
     const drivers = [...selectedRow.top_drivers].reverse();
     return {
-      tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-      grid: { left: 95, right: 20, top: 14, bottom: 28 },
-      xAxis: { type: "value", name: "SHAP", splitLine: { lineStyle: { color: "#f1f0eb" } } },
-      yAxis: { type: "category", data: drivers.map((d) => d.feature), axisLabel: { fontSize: 11 } },
+      tooltip: {
+        trigger: "axis",
+        axisPointer: { type: "shadow" },
+        formatter: (params: Array<{ name: string; value: number }>) => {
+          const item = params[0];
+          const effect = item.value >= 0 ? "Raises likelihood" : "Lowers likelihood";
+          return `${item.name}<br/>${effect} (${item.value >= 0 ? "+" : ""}${item.value.toFixed(2)})`;
+        },
+      },
+      grid: { left: 132, right: 16, top: 12, bottom: 26 },
+      xAxis: {
+        type: "value",
+        name: "Score Impact",
+        nameTextStyle: { fontSize: 10 },
+        splitLine: { lineStyle: { color: "#f1f0eb" } },
+      },
+      yAxis: {
+        type: "category",
+        data: drivers.map((d) => HUMAN_FEATURE_LABELS[d.feature] ?? d.feature),
+        axisLabel: { fontSize: 11 },
+      },
       series: [
         {
           type: "bar",
@@ -125,15 +159,15 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
   return (
     <div className="space-y-6">
       <SectionCard
-        title="Customer Explorer Filters"
-        subtitle="Synthetic row IDs are deterministic holdout identifiers, not operational customer identities"
+        title="Filter & Build Your Call List"
+        subtitle="Browse ranked customers, see why each person is prioritized, and export your call list to CSV (IDs are anonymized reference codes)"
         action={
           <a
             href={exportUrl}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#115e59]"
           >
             <Download className="h-3.5 w-3.5" />
-            Export Filtered CSV
+            Export Call List (CSV)
           </a>
         }
       >
@@ -142,7 +176,7 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
             <Search className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 text-[#64748b]" />
             <input
               type="text"
-              placeholder="Search synthetic ID, job, education..."
+              placeholder="Search reference ID, occupation, education..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded-lg border border-[#d6d3cb] py-1.5 pr-3 pl-8 text-xs focus:border-[#0f766e] focus:outline-none"
@@ -154,8 +188,8 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
             onChange={(e) => setMode(e.target.value as TargetingMode)}
             className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
           >
-            <option value="top_k_capacity">Rule: Top-K Capacity</option>
-            <option value="threshold">Rule: Threshold (p &gt;= t)</option>
+            <option value="top_k_capacity">Selection: Top-K Call List</option>
+            <option value="threshold">Selection: Min Likelihood</option>
           </select>
 
           {mode === "top_k_capacity" ? (
@@ -167,7 +201,7 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
               value={maxCapacity}
               onChange={(e) => setMaxCapacity(Math.max(1, Number(e.target.value) || 1000))}
               className="font-mono-num rounded-lg border border-[#d6d3cb] px-2.5 py-1.5 text-xs"
-              aria-label="Max Capacity"
+              aria-label="Call Capacity"
             />
           ) : (
             <input
@@ -176,9 +210,11 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
               max={0.95}
               step={0.05}
               value={threshold}
-              onChange={(e) => setThreshold(Math.min(0.99, Math.max(0.01, Number(e.target.value) || 0.2)))}
+              onChange={(e) =>
+                setThreshold(Math.min(0.99, Math.max(0.01, Number(e.target.value) || 0.2)))
+              }
               className="font-mono-num rounded-lg border border-[#d6d3cb] px-2.5 py-1.5 text-xs"
-              aria-label="Threshold"
+              aria-label="Minimum Likelihood"
             />
           )}
 
@@ -187,7 +223,7 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
             onChange={(e) => setJob(e.target.value)}
             className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
           >
-            <option value="all">All Jobs</option>
+            <option value="all">All Occupations</option>
             {(data?.filter_options.jobs ?? []).map((j) => (
               <option key={j} value={j}>
                 {j}
@@ -215,9 +251,9 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
             onChange={(e) => setHousing(e.target.value)}
             className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
           >
-            <option value="all">Housing: All</option>
-            <option value="no">Housing: No</option>
-            <option value="yes">Housing: Yes</option>
+            <option value="all">Housing Loan: All</option>
+            <option value="no">Housing Loan: No</option>
+            <option value="yes">Housing Loan: Yes</option>
           </select>
 
           <select
@@ -225,7 +261,7 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
             onChange={(e) => setPoutcome(e.target.value)}
             className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
           >
-            <option value="all">Prior Outcome: All</option>
+            <option value="all">Past Campaign: All</option>
             {(data?.filter_options.poutcomes ?? []).map((p) => (
               <option key={p} value={p}>
                 {p}
@@ -245,10 +281,10 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
             }}
             className="rounded-lg border border-[#d6d3cb] bg-white px-2.5 py-1.5 text-xs"
           >
-            <option value="priority_rank:asc">Sort: Highest Priority</option>
-            <option value="prob_calibrated:asc">Sort: Lowest Probability</option>
-            <option value="balance:desc">Sort: Highest Balance</option>
-            <option value="age:desc">Sort: Oldest Age</option>
+            <option value="priority_rank:asc">Sort: Highest Priority First</option>
+            <option value="prob_calibrated:asc">Sort: Lowest Likelihood First</option>
+            <option value="balance:desc">Sort: Highest Balance First</option>
+            <option value="age:desc">Sort: Oldest Age First</option>
           </select>
 
           <label className="inline-flex cursor-pointer items-center gap-1.5 text-[#334155]">
@@ -258,38 +294,38 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
               onChange={(e) => setSelectedOnly(e.target.checked)}
               className="accent-[#0f766e]"
             />
-            Selected targets only
+            Show recommended calls only
           </label>
 
           {data && (
             <span className="ml-auto font-mono-num text-[#5b6572]">
-              Matching: {data.total.toLocaleString()} | Selected: {data.selected_in_filter.toLocaleString()}
+              Showing {data.total.toLocaleString()} customers ({data.selected_in_filter.toLocaleString()} recommended to call)
             </span>
           )}
         </div>
       </SectionCard>
 
       {error && <ErrorPanel message={error} />}
-      {!data && !error && <LoadingPanel label="Loading scored customer records..." />}
+      {!data && !error && <LoadingPanel label="Loading prioritized call list..." />}
 
       {data && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <SectionCard
-            title="Scored Holdout Records"
-            subtitle="Click any row to inspect local SHAP drivers"
+            title="Prioritized Call List"
+            subtitle="Click any customer row to see why they received this priority score"
             className="lg:col-span-2"
           >
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#e6e4de] text-[#5b6572]">
-                    <th className="py-2 pr-3 font-semibold">Rank</th>
-                    <th className="py-2 pr-3 font-semibold">Synthetic ID</th>
-                    <th className="py-2 pr-3 text-right font-semibold">Cal. Prob</th>
-                    <th className="py-2 pr-3 font-semibold">Decision</th>
-                    <th className="py-2 pr-3 font-semibold">Age / Job</th>
-                    <th className="py-2 pr-3 text-right font-semibold">Balance</th>
-                    <th className="py-2 font-semibold">Prior</th>
+                    <th className="py-2 pr-3 font-semibold">Priority</th>
+                    <th className="py-2 pr-3 font-semibold">Reference ID</th>
+                    <th className="py-2 pr-3 text-right font-semibold">Sign-Up Likelihood</th>
+                    <th className="py-2 pr-3 font-semibold">Action</th>
+                    <th className="py-2 pr-3 font-semibold">Customer Profile</th>
+                    <th className="py-2 pr-3 text-right font-semibold">Balance (EUR)</th>
+                    <th className="py-2 font-semibold">Past Campaign</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#f1f0eb]">
@@ -320,7 +356,7 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
                                 : "bg-slate-100 text-slate-600"
                             }`}
                           >
-                            {row.selected ? "Target" : "Skip"}
+                            {row.selected ? "Call" : "Skip"}
                           </span>
                         </td>
                         <td className="py-2 pr-3 text-[#334155]">
@@ -363,10 +399,10 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
           </SectionCard>
 
           <SectionCard
-            title="Local Prediction Explanation"
+            title="Why This Customer?"
             subtitle={
               selectedRow
-                ? `${selectedRow.synthetic_row_id} | Rank #${selectedRow.priority_rank}`
+                ? `${selectedRow.synthetic_row_id} | Priority #${selectedRow.priority_rank}`
                 : "Select a customer row"
             }
           >
@@ -374,19 +410,19 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-2.5 rounded-lg bg-[#f8f7f4] p-3 text-xs">
                   <div>
-                    <p className="text-[#5b6572]">Calibrated Prob.</p>
+                    <p className="text-[#5b6572]">Sign-Up Likelihood</p>
                     <p className="font-mono-num mt-0.5 text-base font-semibold text-[#0f766e]">
-                      {formatPct(selectedRow.prob_calibrated, 2)}
+                      {formatPct(selectedRow.prob_calibrated, 1)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[#5b6572]">Holdout Outcome</p>
+                    <p className="text-[#5b6572]">Historical Result</p>
                     <p className="font-mono-num mt-0.5 text-base font-semibold">
-                      {selectedRow.actual_target === 1 ? "Subscribed (yes)" : "No (no)"}
+                      {selectedRow.actual_target === 1 ? "Subscribed" : "Declined"}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[#5b6572]">Housing / Loan</p>
+                    <p className="text-[#5b6572]">Housing / Personal Loan</p>
                     <p className="mt-0.5 font-medium">
                       {selectedRow.housing} / {selectedRow.loan}
                     </p>
@@ -401,14 +437,15 @@ export function CustomersPage({ experiment }: { experiment: ExperimentName }) {
 
                 <div>
                   <p className="mb-1 text-xs font-semibold text-[#334155]">
-                    Top 5 Local SHAP Drivers (Log-Odds)
+                    Main Factors Behind This Score
                   </p>
-                  <EChart option={localShapOption} height={220} />
+                  <EChart option={localReasonOption} height={225} />
                 </div>
 
                 <p className="text-[11px] leading-relaxed text-[#64748b]">
-                  Positive bars push predicted propensity upward; negative bars pull it downward.
-                  Local SHAP reflects model association, not causal outreach lift.
+                  Green bars raise this customer&apos;s sign-up likelihood; red bars lower it. Use
+                  these cues to tailor the call opening, while keeping in mind they reflect
+                  historical patterns rather than guaranteed outcomes.
                 </p>
               </div>
             ) : (
