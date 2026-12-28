@@ -1,0 +1,24 @@
+training:
+  random_seed: 42
+  experiments:
+    - "experiment_a"
+    - "experiment_b"
+  candidates:
+    - "dummy"
+    - "logistic_regression"
+    - "random_forest"
+    - "hist_gradient_boosting"
+    - "xgboost"
+    - "catboost"
+  cv:
+    n_splits: 5
+    n_repeats: 3
+  optuna:
+    enabled: true
+    n_trials: 12
+    tuned_models:
+      - "hist_gradient_boosting"
+      - "xgboost"
+      - "catboost"
+  mlflow:
+    experiment_name: "before-the-call-benchmark"
