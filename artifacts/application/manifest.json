@@ -1,0 +1,23 @@
+{
+  "project": "before-the-call",
+  "version": "0.1.0",
+  "dataset": "bank-full.csv",
+  "license": "CC BY 4.0",
+  "split": "test",
+  "default_experiment": "experiment_b",
+  "available_experiments": [
+    "experiment_a",
+    "experiment_b"
+  ],
+  "generated_at_utc": "2026-12-28T11:39:48.595351+00:00",
+  "files": {
+    "model_benchmark": "artifacts/metrics/model_benchmark.json",
+    "optuna_summary": "artifacts/metrics/optuna_summary.json",
+    "reliability_evaluation": "artifacts/metrics/reliability_evaluation.json",
+    "fairness_assessment": "artifacts/metrics/fairness_assessment.json",
+    "decision_analysis": "artifacts/metrics/decision_analysis.json",
+    "global_explainability": "artifacts/explanations/global_explainability.json",
+    "scored_customers_experiment_a": "artifacts/application/scored_customers_experiment_a.parquet",
+    "scored_customers_experiment_b": "artifacts/application/scored_customers_experiment_b.parquet"
+  }
+}

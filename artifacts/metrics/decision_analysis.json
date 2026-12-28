@@ -1,0 +1,3070 @@
+{
+  "caveat": "Expected net value reflects predictive targeting under illustrative economic assumptions, not realized historical profit or causal incremental uplift.",
+  "currency": "EUR",
+  "experiments": {
+    "experiment_a": {
+      "defaults": {
+        "cost_per_call": 5.0,
+        "net_value_per_subscription": 100.0,
+        "max_capacity": 1000,
+        "default_threshold": 0.2,
+        "optimal_expected_value_threshold": 0.04,
+        "optimal_expected_net_value": 45116.62
+      },
+      "strategy_comparison": {
+        "random_top_k": {
+          "population_size": 6782,
+          "targeted_count": 1000,
+          "targeted_share": 0.1474,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5000.0,
+          "expected": {
+            "subscriptions": 115.83,
+            "conversion_rate": 0.1158,
+            "gross_value": 11583.26,
+            "net_value": 6583.26
+          },
+          "realized_holdout": {
+            "subscriptions": 133,
+            "conversion_rate": 0.133,
+            "recall": 0.1677,
+            "lift": 1.1375,
+            "gross_value": 13300.0,
+            "net_value": 8300.0
+          },
+          "strategy_label": "Random Selection (Top 1,000)"
+        },
+        "rule_based": {
+          "population_size": 6782,
+          "targeted_count": 1000,
+          "targeted_share": 0.1474,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5000.0,
+          "expected": {
+            "subscriptions": 280.57,
+            "conversion_rate": 0.2806,
+            "gross_value": 28057.07,
+            "net_value": 23057.07
+          },
+          "realized_holdout": {
+            "subscriptions": 304,
+            "conversion_rate": 0.304,
+            "recall": 0.3834,
+            "lift": 2.5999,
+            "gross_value": 30400.0,
+            "net_value": 25400.0
+          },
+          "strategy_label": "Rule-Based Heuristic (Capped at K)",
+          "rule_definition": "poutcome == 'success' OR (housing == 'no' AND balance >= 1000)"
+        },
+        "model_threshold": {
+          "population_size": 6782,
+          "targeted_count": 732,
+          "targeted_share": 0.1079,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3660.0,
+          "expected": {
+            "subscriptions": 293.83,
+            "conversion_rate": 0.4014,
+            "gross_value": 29382.9,
+            "net_value": 25722.9
+          },
+          "realized_holdout": {
+            "subscriptions": 327,
+            "conversion_rate": 0.4467,
+            "recall": 0.4124,
+            "lift": 3.8205,
+            "gross_value": 32700.0,
+            "net_value": 29040.0
+          },
+          "mode": "threshold",
+          "threshold": 0.2,
+          "strategy_label": "Model Threshold (p >= 0.20)"
+        },
+        "model_top_k": {
+          "population_size": 6782,
+          "targeted_count": 1000,
+          "targeted_share": 0.1474,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5000.0,
+          "expected": {
+            "subscriptions": 340.87,
+            "conversion_rate": 0.3409,
+            "gross_value": 34087.43,
+            "net_value": 29087.43
+          },
+          "realized_holdout": {
+            "subscriptions": 373,
+            "conversion_rate": 0.373,
+            "recall": 0.4704,
+            "lift": 3.19,
+            "gross_value": 37300.0,
+            "net_value": 32300.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 1000,
+          "effective_threshold": 0.1576,
+          "strategy_label": "Model Top-K Capacity (K = 1,000)"
+        }
+      },
+      "threshold_curve": [
+        {
+          "population_size": 6782,
+          "targeted_count": 6782,
+          "targeted_share": 1.0,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 33910.0,
+          "expected": {
+            "subscriptions": 785.37,
+            "conversion_rate": 0.1158,
+            "gross_value": 78536.92,
+            "net_value": 44626.92
+          },
+          "realized_holdout": {
+            "subscriptions": 793,
+            "conversion_rate": 0.1169,
+            "recall": 1.0,
+            "lift": 1.0,
+            "gross_value": 79300.0,
+            "net_value": 45390.0
+          },
+          "mode": "threshold",
+          "threshold": 0.02
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 6448,
+          "targeted_share": 0.9508,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 32240.0,
+          "expected": {
+            "subscriptions": 773.57,
+            "conversion_rate": 0.12,
+            "gross_value": 77356.62,
+            "net_value": 45116.62
+          },
+          "realized_holdout": {
+            "subscriptions": 774,
+            "conversion_rate": 0.12,
+            "recall": 0.976,
+            "lift": 1.0266,
+            "gross_value": 77400.0,
+            "net_value": 45160.0
+          },
+          "mode": "threshold",
+          "threshold": 0.04
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 4799,
+          "targeted_share": 0.7076,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 23995.0,
+          "expected": {
+            "subscriptions": 689.79,
+            "conversion_rate": 0.1437,
+            "gross_value": 68978.61,
+            "net_value": 44983.61
+          },
+          "realized_holdout": {
+            "subscriptions": 701,
+            "conversion_rate": 0.1461,
+            "recall": 0.884,
+            "lift": 1.2493,
+            "gross_value": 70100.0,
+            "net_value": 46105.0
+          },
+          "mode": "threshold",
+          "threshold": 0.06
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 3185,
+          "targeted_share": 0.4696,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 15925.0,
+          "expected": {
+            "subscriptions": 577.31,
+            "conversion_rate": 0.1813,
+            "gross_value": 57731.38,
+            "net_value": 41806.38
+          },
+          "realized_holdout": {
+            "subscriptions": 590,
+            "conversion_rate": 0.1852,
+            "recall": 0.744,
+            "lift": 1.5843,
+            "gross_value": 59000.0,
+            "net_value": 43075.0
+          },
+          "mode": "threshold",
+          "threshold": 0.08
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 2201,
+          "targeted_share": 0.3245,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 11005.0,
+          "expected": {
+            "subscriptions": 489.28,
+            "conversion_rate": 0.2223,
+            "gross_value": 48927.9,
+            "net_value": 37922.9
+          },
+          "realized_holdout": {
+            "subscriptions": 502,
+            "conversion_rate": 0.2281,
+            "recall": 0.633,
+            "lift": 1.9506,
+            "gross_value": 50200.0,
+            "net_value": 39195.0
+          },
+          "mode": "threshold",
+          "threshold": 0.1
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1635,
+          "targeted_share": 0.2411,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 8175.0,
+          "expected": {
+            "subscriptions": 427.39,
+            "conversion_rate": 0.2614,
+            "gross_value": 42738.76,
+            "net_value": 34563.76
+          },
+          "realized_holdout": {
+            "subscriptions": 445,
+            "conversion_rate": 0.2722,
+            "recall": 0.5612,
+            "lift": 2.3277,
+            "gross_value": 44500.0,
+            "net_value": 36325.0
+          },
+          "mode": "threshold",
+          "threshold": 0.12
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1229,
+          "targeted_share": 0.1812,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 6145.0,
+          "expected": {
+            "subscriptions": 374.9,
+            "conversion_rate": 0.305,
+            "gross_value": 37489.75,
+            "net_value": 31344.75
+          },
+          "realized_holdout": {
+            "subscriptions": 410,
+            "conversion_rate": 0.3336,
+            "recall": 0.517,
+            "lift": 2.8531,
+            "gross_value": 41000.0,
+            "net_value": 34855.0
+          },
+          "mode": "threshold",
+          "threshold": 0.14
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 983,
+          "targeted_share": 0.1449,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 4915.0,
+          "expected": {
+            "subscriptions": 338.17,
+            "conversion_rate": 0.344,
+            "gross_value": 33817.41,
+            "net_value": 28902.41
+          },
+          "realized_holdout": {
+            "subscriptions": 371,
+            "conversion_rate": 0.3774,
+            "recall": 0.4678,
+            "lift": 3.2278,
+            "gross_value": 37100.0,
+            "net_value": 32185.0
+          },
+          "mode": "threshold",
+          "threshold": 0.16
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 828,
+          "targeted_share": 0.1221,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 4140.0,
+          "expected": {
+            "subscriptions": 312.03,
+            "conversion_rate": 0.3768,
+            "gross_value": 31202.57,
+            "net_value": 27062.57
+          },
+          "realized_holdout": {
+            "subscriptions": 345,
+            "conversion_rate": 0.4167,
+            "recall": 0.4351,
+            "lift": 3.5635,
+            "gross_value": 34500.0,
+            "net_value": 30360.0
+          },
+          "mode": "threshold",
+          "threshold": 0.18
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 732,
+          "targeted_share": 0.1079,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3660.0,
+          "expected": {
+            "subscriptions": 293.83,
+            "conversion_rate": 0.4014,
+            "gross_value": 29382.9,
+            "net_value": 25722.9
+          },
+          "realized_holdout": {
+            "subscriptions": 327,
+            "conversion_rate": 0.4467,
+            "recall": 0.4124,
+            "lift": 3.8205,
+            "gross_value": 32700.0,
+            "net_value": 29040.0
+          },
+          "mode": "threshold",
+          "threshold": 0.2
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 626,
+          "targeted_share": 0.0923,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3130.0,
+          "expected": {
+            "subscriptions": 271.43,
+            "conversion_rate": 0.4336,
+            "gross_value": 27142.57,
+            "net_value": 24012.57
+          },
+          "realized_holdout": {
+            "subscriptions": 294,
+            "conversion_rate": 0.4696,
+            "recall": 0.3707,
+            "lift": 4.0166,
+            "gross_value": 29400.0,
+            "net_value": 26270.0
+          },
+          "mode": "threshold",
+          "threshold": 0.22
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 574,
+          "targeted_share": 0.0846,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2870.0,
+          "expected": {
+            "subscriptions": 259.44,
+            "conversion_rate": 0.452,
+            "gross_value": 25943.66,
+            "net_value": 23073.66
+          },
+          "realized_holdout": {
+            "subscriptions": 276,
+            "conversion_rate": 0.4808,
+            "recall": 0.348,
+            "lift": 4.1123,
+            "gross_value": 27600.0,
+            "net_value": 24730.0
+          },
+          "mode": "threshold",
+          "threshold": 0.24
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 533,
+          "targeted_share": 0.0786,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2665.0,
+          "expected": {
+            "subscriptions": 249.23,
+            "conversion_rate": 0.4676,
+            "gross_value": 24923.05,
+            "net_value": 22258.05
+          },
+          "realized_holdout": {
+            "subscriptions": 263,
+            "conversion_rate": 0.4934,
+            "recall": 0.3317,
+            "lift": 4.22,
+            "gross_value": 26300.0,
+            "net_value": 23635.0
+          },
+          "mode": "threshold",
+          "threshold": 0.26
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 490,
+          "targeted_share": 0.0723,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2450.0,
+          "expected": {
+            "subscriptions": 237.62,
+            "conversion_rate": 0.4849,
+            "gross_value": 23761.51,
+            "net_value": 21311.51
+          },
+          "realized_holdout": {
+            "subscriptions": 248,
+            "conversion_rate": 0.5061,
+            "recall": 0.3127,
+            "lift": 4.3285,
+            "gross_value": 24800.0,
+            "net_value": 22350.0
+          },
+          "mode": "threshold",
+          "threshold": 0.28
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 443,
+          "targeted_share": 0.0653,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2215.0,
+          "expected": {
+            "subscriptions": 223.97,
+            "conversion_rate": 0.5056,
+            "gross_value": 22397.11,
+            "net_value": 20182.11
+          },
+          "realized_holdout": {
+            "subscriptions": 231,
+            "conversion_rate": 0.5214,
+            "recall": 0.2913,
+            "lift": 4.4596,
+            "gross_value": 23100.0,
+            "net_value": 20885.0
+          },
+          "mode": "threshold",
+          "threshold": 0.3
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 410,
+          "targeted_share": 0.0605,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2050.0,
+          "expected": {
+            "subscriptions": 213.74,
+            "conversion_rate": 0.5213,
+            "gross_value": 21373.62,
+            "net_value": 19323.62
+          },
+          "realized_holdout": {
+            "subscriptions": 220,
+            "conversion_rate": 0.5366,
+            "recall": 0.2774,
+            "lift": 4.5891,
+            "gross_value": 22000.0,
+            "net_value": 19950.0
+          },
+          "mode": "threshold",
+          "threshold": 0.32
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 364,
+          "targeted_share": 0.0537,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1820.0,
+          "expected": {
+            "subscriptions": 198.55,
+            "conversion_rate": 0.5455,
+            "gross_value": 19854.85,
+            "net_value": 18034.85
+          },
+          "realized_holdout": {
+            "subscriptions": 205,
+            "conversion_rate": 0.5632,
+            "recall": 0.2585,
+            "lift": 4.8166,
+            "gross_value": 20500.0,
+            "net_value": 18680.0
+          },
+          "mode": "threshold",
+          "threshold": 0.34
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 321,
+          "targeted_share": 0.0473,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1605.0,
+          "expected": {
+            "subscriptions": 183.48,
+            "conversion_rate": 0.5716,
+            "gross_value": 18348.09,
+            "net_value": 16743.09
+          },
+          "realized_holdout": {
+            "subscriptions": 192,
+            "conversion_rate": 0.5981,
+            "recall": 0.2421,
+            "lift": 5.1154,
+            "gross_value": 19200.0,
+            "net_value": 17595.0
+          },
+          "mode": "threshold",
+          "threshold": 0.36
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 284,
+          "targeted_share": 0.0419,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1420.0,
+          "expected": {
+            "subscriptions": 169.79,
+            "conversion_rate": 0.5979,
+            "gross_value": 16979.36,
+            "net_value": 15559.36
+          },
+          "realized_holdout": {
+            "subscriptions": 177,
+            "conversion_rate": 0.6232,
+            "recall": 0.2232,
+            "lift": 5.3302,
+            "gross_value": 17700.0,
+            "net_value": 16280.0
+          },
+          "mode": "threshold",
+          "threshold": 0.38
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 265,
+          "targeted_share": 0.0391,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1325.0,
+          "expected": {
+            "subscriptions": 162.41,
+            "conversion_rate": 0.6129,
+            "gross_value": 16240.82,
+            "net_value": 14915.82
+          },
+          "realized_holdout": {
+            "subscriptions": 169,
+            "conversion_rate": 0.6377,
+            "recall": 0.2131,
+            "lift": 5.4541,
+            "gross_value": 16900.0,
+            "net_value": 15575.0
+          },
+          "mode": "threshold",
+          "threshold": 0.4
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 248,
+          "targeted_share": 0.0366,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1240.0,
+          "expected": {
+            "subscriptions": 155.46,
+            "conversion_rate": 0.6268,
+            "gross_value": 15545.57,
+            "net_value": 14305.57
+          },
+          "realized_holdout": {
+            "subscriptions": 162,
+            "conversion_rate": 0.6532,
+            "recall": 0.2043,
+            "lift": 5.5866,
+            "gross_value": 16200.0,
+            "net_value": 14960.0
+          },
+          "mode": "threshold",
+          "threshold": 0.42
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 234,
+          "targeted_share": 0.0345,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1170.0,
+          "expected": {
+            "subscriptions": 149.43,
+            "conversion_rate": 0.6386,
+            "gross_value": 14942.65,
+            "net_value": 13772.65
+          },
+          "realized_holdout": {
+            "subscriptions": 156,
+            "conversion_rate": 0.6667,
+            "recall": 0.1967,
+            "lift": 5.7016,
+            "gross_value": 15600.0,
+            "net_value": 14430.0
+          },
+          "mode": "threshold",
+          "threshold": 0.44
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 220,
+          "targeted_share": 0.0324,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1100.0,
+          "expected": {
+            "subscriptions": 143.17,
+            "conversion_rate": 0.6508,
+            "gross_value": 14316.83,
+            "net_value": 13216.83
+          },
+          "realized_holdout": {
+            "subscriptions": 148,
+            "conversion_rate": 0.6727,
+            "recall": 0.1866,
+            "lift": 5.7534,
+            "gross_value": 14800.0,
+            "net_value": 13700.0
+          },
+          "mode": "threshold",
+          "threshold": 0.46
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 205,
+          "targeted_share": 0.0302,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1025.0,
+          "expected": {
+            "subscriptions": 136.12,
+            "conversion_rate": 0.664,
+            "gross_value": 13612.49,
+            "net_value": 12587.49
+          },
+          "realized_holdout": {
+            "subscriptions": 144,
+            "conversion_rate": 0.7024,
+            "recall": 0.1816,
+            "lift": 6.0075,
+            "gross_value": 14400.0,
+            "net_value": 13375.0
+          },
+          "mode": "threshold",
+          "threshold": 0.48
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 190,
+          "targeted_share": 0.028,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 950.0,
+          "expected": {
+            "subscriptions": 128.75,
+            "conversion_rate": 0.6776,
+            "gross_value": 12875.24,
+            "net_value": 11925.24
+          },
+          "realized_holdout": {
+            "subscriptions": 137,
+            "conversion_rate": 0.7211,
+            "recall": 0.1728,
+            "lift": 6.1667,
+            "gross_value": 13700.0,
+            "net_value": 12750.0
+          },
+          "mode": "threshold",
+          "threshold": 0.5
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 183,
+          "targeted_share": 0.027,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 915.0,
+          "expected": {
+            "subscriptions": 125.19,
+            "conversion_rate": 0.6841,
+            "gross_value": 12518.99,
+            "net_value": 11603.99
+          },
+          "realized_holdout": {
+            "subscriptions": 132,
+            "conversion_rate": 0.7213,
+            "recall": 0.1665,
+            "lift": 6.1689,
+            "gross_value": 13200.0,
+            "net_value": 12285.0
+          },
+          "mode": "threshold",
+          "threshold": 0.52
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 176,
+          "targeted_share": 0.026,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 880.0,
+          "expected": {
+            "subscriptions": 121.46,
+            "conversion_rate": 0.6901,
+            "gross_value": 12146.31,
+            "net_value": 11266.31
+          },
+          "realized_holdout": {
+            "subscriptions": 131,
+            "conversion_rate": 0.7443,
+            "recall": 0.1652,
+            "lift": 6.3657,
+            "gross_value": 13100.0,
+            "net_value": 12220.0
+          },
+          "mode": "threshold",
+          "threshold": 0.54
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 174,
+          "targeted_share": 0.0257,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 870.0,
+          "expected": {
+            "subscriptions": 120.38,
+            "conversion_rate": 0.6918,
+            "gross_value": 12037.68,
+            "net_value": 11167.68
+          },
+          "realized_holdout": {
+            "subscriptions": 129,
+            "conversion_rate": 0.7414,
+            "recall": 0.1627,
+            "lift": 6.3405,
+            "gross_value": 12900.0,
+            "net_value": 12030.0
+          },
+          "mode": "threshold",
+          "threshold": 0.56
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 167,
+          "targeted_share": 0.0246,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 835.0,
+          "expected": {
+            "subscriptions": 116.39,
+            "conversion_rate": 0.697,
+            "gross_value": 11639.1,
+            "net_value": 10804.1
+          },
+          "realized_holdout": {
+            "subscriptions": 124,
+            "conversion_rate": 0.7425,
+            "recall": 0.1564,
+            "lift": 6.3502,
+            "gross_value": 12400.0,
+            "net_value": 11565.0
+          },
+          "mode": "threshold",
+          "threshold": 0.58
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 160,
+          "targeted_share": 0.0236,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 800.0,
+          "expected": {
+            "subscriptions": 112.24,
+            "conversion_rate": 0.7015,
+            "gross_value": 11223.82,
+            "net_value": 10423.82
+          },
+          "realized_holdout": {
+            "subscriptions": 119,
+            "conversion_rate": 0.7438,
+            "recall": 0.1501,
+            "lift": 6.3608,
+            "gross_value": 11900.0,
+            "net_value": 11100.0
+          },
+          "mode": "threshold",
+          "threshold": 0.6
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 147,
+          "targeted_share": 0.0217,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 735.0,
+          "expected": {
+            "subscriptions": 104.29,
+            "conversion_rate": 0.7095,
+            "gross_value": 10428.97,
+            "net_value": 9693.97
+          },
+          "realized_holdout": {
+            "subscriptions": 110,
+            "conversion_rate": 0.7483,
+            "recall": 0.1387,
+            "lift": 6.3997,
+            "gross_value": 11000.0,
+            "net_value": 10265.0
+          },
+          "mode": "threshold",
+          "threshold": 0.62
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 133,
+          "targeted_share": 0.0196,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 665.0,
+          "expected": {
+            "subscriptions": 95.47,
+            "conversion_rate": 0.7178,
+            "gross_value": 9546.57,
+            "net_value": 8881.57
+          },
+          "realized_holdout": {
+            "subscriptions": 101,
+            "conversion_rate": 0.7594,
+            "recall": 0.1274,
+            "lift": 6.4946,
+            "gross_value": 10100.0,
+            "net_value": 9435.0
+          },
+          "mode": "threshold",
+          "threshold": 0.64
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 121,
+          "targeted_share": 0.0178,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 605.0,
+          "expected": {
+            "subscriptions": 87.69,
+            "conversion_rate": 0.7247,
+            "gross_value": 8768.83,
+            "net_value": 8163.83
+          },
+          "realized_holdout": {
+            "subscriptions": 93,
+            "conversion_rate": 0.7686,
+            "recall": 0.1173,
+            "lift": 6.5733,
+            "gross_value": 9300.0,
+            "net_value": 8695.0
+          },
+          "mode": "threshold",
+          "threshold": 0.66
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 97,
+          "targeted_share": 0.0143,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 485.0,
+          "expected": {
+            "subscriptions": 71.65,
+            "conversion_rate": 0.7386,
+            "gross_value": 7164.66,
+            "net_value": 6679.66
+          },
+          "realized_holdout": {
+            "subscriptions": 71,
+            "conversion_rate": 0.732,
+            "recall": 0.0895,
+            "lift": 6.26,
+            "gross_value": 7100.0,
+            "net_value": 6615.0
+          },
+          "mode": "threshold",
+          "threshold": 0.68
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 72,
+          "targeted_share": 0.0106,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 360.0,
+          "expected": {
+            "subscriptions": 54.41,
+            "conversion_rate": 0.7556,
+            "gross_value": 5440.54,
+            "net_value": 5080.54
+          },
+          "realized_holdout": {
+            "subscriptions": 54,
+            "conversion_rate": 0.75,
+            "recall": 0.0681,
+            "lift": 6.4142,
+            "gross_value": 5400.0,
+            "net_value": 5040.0
+          },
+          "mode": "threshold",
+          "threshold": 0.7
+        }
+      ],
+      "capacity_curve": [
+        {
+          "population_size": 6782,
+          "targeted_count": 200,
+          "targeted_share": 0.0295,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1000.0,
+          "expected": {
+            "subscriptions": 133.7,
+            "conversion_rate": 0.6685,
+            "gross_value": 13370.06,
+            "net_value": 12370.06
+          },
+          "realized_holdout": {
+            "subscriptions": 141,
+            "conversion_rate": 0.705,
+            "recall": 0.1778,
+            "lift": 6.0294,
+            "gross_value": 14100.0,
+            "net_value": 13100.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 200,
+          "effective_threshold": 0.4887
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 400,
+          "targeted_share": 0.059,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2000.0,
+          "expected": {
+            "subscriptions": 210.52,
+            "conversion_rate": 0.5263,
+            "gross_value": 21052.19,
+            "net_value": 19052.19
+          },
+          "realized_holdout": {
+            "subscriptions": 216,
+            "conversion_rate": 0.54,
+            "recall": 0.2724,
+            "lift": 4.6183,
+            "gross_value": 21600.0,
+            "net_value": 19600.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 400,
+          "effective_threshold": 0.3226
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 600,
+          "targeted_share": 0.0885,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3000.0,
+          "expected": {
+            "subscriptions": 265.56,
+            "conversion_rate": 0.4426,
+            "gross_value": 26555.96,
+            "net_value": 23555.96
+          },
+          "realized_holdout": {
+            "subscriptions": 286,
+            "conversion_rate": 0.4767,
+            "recall": 0.3607,
+            "lift": 4.0766,
+            "gross_value": 28600.0,
+            "net_value": 25600.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 600,
+          "effective_threshold": 0.2309
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 800,
+          "targeted_share": 0.118,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 4000.0,
+          "expected": {
+            "subscriptions": 306.9,
+            "conversion_rate": 0.3836,
+            "gross_value": 30690.32,
+            "net_value": 26690.32
+          },
+          "realized_holdout": {
+            "subscriptions": 339,
+            "conversion_rate": 0.4238,
+            "recall": 0.4275,
+            "lift": 3.6241,
+            "gross_value": 33900.0,
+            "net_value": 29900.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 800,
+          "effective_threshold": 0.1856
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1000,
+          "targeted_share": 0.1474,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5000.0,
+          "expected": {
+            "subscriptions": 340.87,
+            "conversion_rate": 0.3409,
+            "gross_value": 34087.43,
+            "net_value": 29087.43
+          },
+          "realized_holdout": {
+            "subscriptions": 373,
+            "conversion_rate": 0.373,
+            "recall": 0.4704,
+            "lift": 3.19,
+            "gross_value": 37300.0,
+            "net_value": 32300.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 1000,
+          "effective_threshold": 0.1576
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1500,
+          "targeted_share": 0.2212,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 7500.0,
+          "expected": {
+            "subscriptions": 410.77,
+            "conversion_rate": 0.2738,
+            "gross_value": 41076.99,
+            "net_value": 33576.99
+          },
+          "realized_holdout": {
+            "subscriptions": 432,
+            "conversion_rate": 0.288,
+            "recall": 0.5448,
+            "lift": 2.4631,
+            "gross_value": 43200.0,
+            "net_value": 35700.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 1500,
+          "effective_threshold": 0.1262
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 2000,
+          "targeted_share": 0.2949,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 10000.0,
+          "expected": {
+            "subscriptions": 468.59,
+            "conversion_rate": 0.2343,
+            "gross_value": 46858.93,
+            "net_value": 36858.93
+          },
+          "realized_holdout": {
+            "subscriptions": 480,
+            "conversion_rate": 0.24,
+            "recall": 0.6053,
+            "lift": 2.0526,
+            "gross_value": 48000.0,
+            "net_value": 38000.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 2000,
+          "effective_threshold": 0.1059
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 2500,
+          "targeted_share": 0.3686,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 12500.0,
+          "expected": {
+            "subscriptions": 518.17,
+            "conversion_rate": 0.2073,
+            "gross_value": 51817.07,
+            "net_value": 39317.07
+          },
+          "realized_holdout": {
+            "subscriptions": 532,
+            "conversion_rate": 0.2128,
+            "recall": 0.6709,
+            "lift": 1.8199,
+            "gross_value": 53200.0,
+            "net_value": 40700.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 2500,
+          "effective_threshold": 0.0934
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 3000,
+          "targeted_share": 0.4423,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 15000.0,
+          "expected": {
+            "subscriptions": 562.22,
+            "conversion_rate": 0.1874,
+            "gross_value": 56221.99,
+            "net_value": 41221.99
+          },
+          "realized_holdout": {
+            "subscriptions": 578,
+            "conversion_rate": 0.1927,
+            "recall": 0.7289,
+            "lift": 1.6477,
+            "gross_value": 57800.0,
+            "net_value": 42800.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 3000,
+          "effective_threshold": 0.0833
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 4000,
+          "targeted_share": 0.5898,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 20000.0,
+          "expected": {
+            "subscriptions": 637.95,
+            "conversion_rate": 0.1595,
+            "gross_value": 63794.77,
+            "net_value": 43794.77
+          },
+          "realized_holdout": {
+            "subscriptions": 641,
+            "conversion_rate": 0.1603,
+            "recall": 0.8083,
+            "lift": 1.3705,
+            "gross_value": 64100.0,
+            "net_value": 44100.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 4000,
+          "effective_threshold": 0.0697
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 5000,
+          "targeted_share": 0.7372,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 25000.0,
+          "expected": {
+            "subscriptions": 701.61,
+            "conversion_rate": 0.1403,
+            "gross_value": 70160.97,
+            "net_value": 45160.97
+          },
+          "realized_holdout": {
+            "subscriptions": 714,
+            "conversion_rate": 0.1428,
+            "recall": 0.9004,
+            "lift": 1.2213,
+            "gross_value": 71400.0,
+            "net_value": 46400.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 5000,
+          "effective_threshold": 0.0576
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 6782,
+          "targeted_share": 1.0,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 33910.0,
+          "expected": {
+            "subscriptions": 785.37,
+            "conversion_rate": 0.1158,
+            "gross_value": 78536.92,
+            "net_value": 44626.92
+          },
+          "realized_holdout": {
+            "subscriptions": 793,
+            "conversion_rate": 0.1169,
+            "recall": 1.0,
+            "lift": 1.0,
+            "gross_value": 79300.0,
+            "net_value": 45390.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 6782,
+          "effective_threshold": 0.0217
+        }
+      ],
+      "sensitivity_grid": [
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.04,
+          "top_k_expected_net_value": 15043.72,
+          "top_k_realized_net_value": 16650.0,
+          "optimal_threshold_targeted_count": 6448,
+          "optimal_threshold_expected_net_value": 25782.31
+        },
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.0267,
+          "top_k_expected_net_value": 23565.58,
+          "top_k_realized_net_value": 25975.0,
+          "optimal_threshold_targeted_count": 6777,
+          "optimal_threshold_expected_net_value": 45339.49
+        },
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.02,
+          "top_k_expected_net_value": 32087.43,
+          "top_k_realized_net_value": 35300.0,
+          "optimal_threshold_targeted_count": 6782,
+          "optimal_threshold_expected_net_value": 64972.92
+        },
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.0133,
+          "top_k_expected_net_value": 49131.15,
+          "top_k_realized_net_value": 53950.0,
+          "optimal_threshold_targeted_count": 6782,
+          "optimal_threshold_expected_net_value": 104241.38
+        },
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.01,
+          "top_k_expected_net_value": 66174.87,
+          "top_k_realized_net_value": 72600.0,
+          "optimal_threshold_targeted_count": 6782,
+          "optimal_threshold_expected_net_value": 143509.84
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.1,
+          "top_k_expected_net_value": 12043.72,
+          "top_k_realized_net_value": 13650.0,
+          "optimal_threshold_targeted_count": 2201,
+          "optimal_threshold_expected_net_value": 13458.95
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.0667,
+          "top_k_expected_net_value": 20565.58,
+          "top_k_realized_net_value": 22975.0,
+          "optimal_threshold_targeted_count": 4247,
+          "optimal_threshold_expected_net_value": 27874.79
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.05,
+          "top_k_expected_net_value": 29087.43,
+          "top_k_realized_net_value": 32300.0,
+          "optimal_threshold_targeted_count": 5746,
+          "optimal_threshold_expected_net_value": 45454.04
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.0333,
+          "top_k_expected_net_value": 46131.15,
+          "top_k_realized_net_value": 50950.0,
+          "optimal_threshold_targeted_count": 6695,
+          "optimal_threshold_expected_net_value": 83936.0
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.025,
+          "top_k_expected_net_value": 63174.87,
+          "top_k_realized_net_value": 69600.0,
+          "optimal_threshold_targeted_count": 6780,
+          "optimal_threshold_expected_net_value": 123164.8
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.16,
+          "top_k_expected_net_value": 9043.72,
+          "top_k_realized_net_value": 10650.0,
+          "optimal_threshold_targeted_count": 983,
+          "optimal_threshold_expected_net_value": 9044.7
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.1067,
+          "top_k_expected_net_value": 17565.58,
+          "top_k_realized_net_value": 19975.0,
+          "optimal_threshold_targeted_count": 1980,
+          "optimal_threshold_expected_net_value": 19144.9
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.08,
+          "top_k_expected_net_value": 26087.43,
+          "top_k_realized_net_value": 29300.0,
+          "optimal_threshold_targeted_count": 3185,
+          "optimal_threshold_expected_net_value": 32251.38
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.0533,
+          "top_k_expected_net_value": 43131.15,
+          "top_k_realized_net_value": 47950.0,
+          "optimal_threshold_targeted_count": 5438,
+          "optimal_threshold_expected_net_value": 65381.7
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.04,
+          "top_k_expected_net_value": 60174.87,
+          "top_k_realized_net_value": 66600.0,
+          "optimal_threshold_targeted_count": 6448,
+          "optimal_threshold_expected_net_value": 103129.24
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.24,
+          "top_k_expected_net_value": 5043.72,
+          "top_k_realized_net_value": 6650.0,
+          "optimal_threshold_targeted_count": 574,
+          "optimal_threshold_expected_net_value": 6083.83
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.16,
+          "top_k_expected_net_value": 13565.58,
+          "top_k_realized_net_value": 15975.0,
+          "optimal_threshold_targeted_count": 983,
+          "optimal_threshold_expected_net_value": 13567.06
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.12,
+          "top_k_expected_net_value": 22087.43,
+          "top_k_realized_net_value": 25300.0,
+          "optimal_threshold_targeted_count": 1635,
+          "optimal_threshold_expected_net_value": 23118.76
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.08,
+          "top_k_expected_net_value": 39131.15,
+          "top_k_realized_net_value": 43950.0,
+          "optimal_threshold_targeted_count": 3185,
+          "optimal_threshold_expected_net_value": 48377.08
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.06,
+          "top_k_expected_net_value": 56174.87,
+          "top_k_realized_net_value": 62600.0,
+          "optimal_threshold_targeted_count": 4799,
+          "optimal_threshold_expected_net_value": 80369.23
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.4,
+          "top_k_expected_net_value": -2956.28,
+          "top_k_realized_net_value": -1350.0,
+          "optimal_threshold_targeted_count": 265,
+          "optimal_threshold_expected_net_value": 2820.41
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.2667,
+          "top_k_expected_net_value": 5565.58,
+          "top_k_realized_net_value": 7975.0,
+          "optimal_threshold_targeted_count": 521,
+          "optimal_threshold_expected_net_value": 8035.91
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.2,
+          "top_k_expected_net_value": 14087.43,
+          "top_k_realized_net_value": 17300.0,
+          "optimal_threshold_targeted_count": 732,
+          "optimal_threshold_expected_net_value": 14742.9
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.1333,
+          "top_k_expected_net_value": 31131.15,
+          "top_k_realized_net_value": 35950.0,
+          "optimal_threshold_targeted_count": 1337,
+          "optimal_threshold_expected_net_value": 31708.06
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.1,
+          "top_k_expected_net_value": 48174.87,
+          "top_k_realized_net_value": 54600.0,
+          "optimal_threshold_targeted_count": 2201,
+          "optimal_threshold_expected_net_value": 53835.8
+        }
+      ]
+    },
+    "experiment_b": {
+      "defaults": {
+        "cost_per_call": 5.0,
+        "net_value_per_subscription": 100.0,
+        "max_capacity": 1000,
+        "default_threshold": 0.2,
+        "optimal_expected_value_threshold": 0.06,
+        "optimal_expected_net_value": 49073.78
+      },
+      "strategy_comparison": {
+        "random_top_k": {
+          "population_size": 6782,
+          "targeted_count": 1000,
+          "targeted_share": 0.1474,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5000.0,
+          "expected": {
+            "subscriptions": 117.28,
+            "conversion_rate": 0.1173,
+            "gross_value": 11728.44,
+            "net_value": 6728.44
+          },
+          "realized_holdout": {
+            "subscriptions": 133,
+            "conversion_rate": 0.133,
+            "recall": 0.1677,
+            "lift": 1.1375,
+            "gross_value": 13300.0,
+            "net_value": 8300.0
+          },
+          "strategy_label": "Random Selection (Top 1,000)"
+        },
+        "rule_based": {
+          "population_size": 6782,
+          "targeted_count": 1000,
+          "targeted_share": 0.1474,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5000.0,
+          "expected": {
+            "subscriptions": 304.99,
+            "conversion_rate": 0.305,
+            "gross_value": 30498.82,
+            "net_value": 25498.82
+          },
+          "realized_holdout": {
+            "subscriptions": 304,
+            "conversion_rate": 0.304,
+            "recall": 0.3834,
+            "lift": 2.5999,
+            "gross_value": 30400.0,
+            "net_value": 25400.0
+          },
+          "strategy_label": "Rule-Based Heuristic (Capped at K)",
+          "rule_definition": "poutcome == 'success' OR (housing == 'no' AND balance >= 1000)"
+        },
+        "model_threshold": {
+          "population_size": 6782,
+          "targeted_count": 878,
+          "targeted_share": 0.1295,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 4390.0,
+          "expected": {
+            "subscriptions": 412.25,
+            "conversion_rate": 0.4695,
+            "gross_value": 41225.07,
+            "net_value": 36835.07
+          },
+          "realized_holdout": {
+            "subscriptions": 418,
+            "conversion_rate": 0.4761,
+            "recall": 0.5271,
+            "lift": 4.0716,
+            "gross_value": 41800.0,
+            "net_value": 37410.0
+          },
+          "mode": "threshold",
+          "threshold": 0.2,
+          "strategy_label": "Model Threshold (p >= 0.20)"
+        },
+        "model_top_k": {
+          "population_size": 6782,
+          "targeted_count": 1000,
+          "targeted_share": 0.1474,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5000.0,
+          "expected": {
+            "subscriptions": 434.36,
+            "conversion_rate": 0.4344,
+            "gross_value": 43436.23,
+            "net_value": 38436.23
+          },
+          "realized_holdout": {
+            "subscriptions": 442,
+            "conversion_rate": 0.442,
+            "recall": 0.5574,
+            "lift": 3.7801,
+            "gross_value": 44200.0,
+            "net_value": 39200.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 1000,
+          "effective_threshold": 0.165,
+          "strategy_label": "Model Top-K Capacity (K = 1,000)"
+        }
+      },
+      "threshold_curve": [
+        {
+          "population_size": 6782,
+          "targeted_count": 6567,
+          "targeted_share": 0.9683,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 32835.0,
+          "expected": {
+            "subscriptions": 787.45,
+            "conversion_rate": 0.1199,
+            "gross_value": 78744.6,
+            "net_value": 45909.6
+          },
+          "realized_holdout": {
+            "subscriptions": 790,
+            "conversion_rate": 0.1203,
+            "recall": 0.9962,
+            "lift": 1.0288,
+            "gross_value": 79000.0,
+            "net_value": 46165.0
+          },
+          "mode": "threshold",
+          "threshold": 0.02
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 4963,
+          "targeted_share": 0.7318,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 24815.0,
+          "expected": {
+            "subscriptions": 738.12,
+            "conversion_rate": 0.1487,
+            "gross_value": 73811.94,
+            "net_value": 48996.94
+          },
+          "realized_holdout": {
+            "subscriptions": 729,
+            "conversion_rate": 0.1469,
+            "recall": 0.9193,
+            "lift": 1.2562,
+            "gross_value": 72900.0,
+            "net_value": 48085.0
+          },
+          "mode": "threshold",
+          "threshold": 0.04
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 3454,
+          "targeted_share": 0.5093,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 17270.0,
+          "expected": {
+            "subscriptions": 663.44,
+            "conversion_rate": 0.1921,
+            "gross_value": 66343.78,
+            "net_value": 49073.78
+          },
+          "realized_holdout": {
+            "subscriptions": 655,
+            "conversion_rate": 0.1896,
+            "recall": 0.826,
+            "lift": 1.6218,
+            "gross_value": 65500.0,
+            "net_value": 48230.0
+          },
+          "mode": "threshold",
+          "threshold": 0.06
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 2463,
+          "targeted_share": 0.3632,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 12315.0,
+          "expected": {
+            "subscriptions": 594.81,
+            "conversion_rate": 0.2415,
+            "gross_value": 59481.07,
+            "net_value": 47166.07
+          },
+          "realized_holdout": {
+            "subscriptions": 590,
+            "conversion_rate": 0.2395,
+            "recall": 0.744,
+            "lift": 2.0487,
+            "gross_value": 59000.0,
+            "net_value": 46685.0
+          },
+          "mode": "threshold",
+          "threshold": 0.08
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1844,
+          "targeted_share": 0.2719,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 9220.0,
+          "expected": {
+            "subscriptions": 539.7,
+            "conversion_rate": 0.2927,
+            "gross_value": 53969.7,
+            "net_value": 44749.7
+          },
+          "realized_holdout": {
+            "subscriptions": 541,
+            "conversion_rate": 0.2934,
+            "recall": 0.6822,
+            "lift": 2.5091,
+            "gross_value": 54100.0,
+            "net_value": 44880.0
+          },
+          "mode": "threshold",
+          "threshold": 0.1
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1452,
+          "targeted_share": 0.2141,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 7260.0,
+          "expected": {
+            "subscriptions": 496.93,
+            "conversion_rate": 0.3422,
+            "gross_value": 49693.38,
+            "net_value": 42433.38
+          },
+          "realized_holdout": {
+            "subscriptions": 501,
+            "conversion_rate": 0.345,
+            "recall": 0.6318,
+            "lift": 2.9509,
+            "gross_value": 50100.0,
+            "net_value": 42840.0
+          },
+          "mode": "threshold",
+          "threshold": 0.12
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1184,
+          "targeted_share": 0.1746,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5920.0,
+          "expected": {
+            "subscriptions": 462.16,
+            "conversion_rate": 0.3903,
+            "gross_value": 46216.46,
+            "net_value": 40296.46
+          },
+          "realized_holdout": {
+            "subscriptions": 476,
+            "conversion_rate": 0.402,
+            "recall": 0.6003,
+            "lift": 3.4383,
+            "gross_value": 47600.0,
+            "net_value": 41680.0
+          },
+          "mode": "threshold",
+          "threshold": 0.14
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1026,
+          "targeted_share": 0.1513,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5130.0,
+          "expected": {
+            "subscriptions": 438.59,
+            "conversion_rate": 0.4275,
+            "gross_value": 43859.23,
+            "net_value": 38729.23
+          },
+          "realized_holdout": {
+            "subscriptions": 446,
+            "conversion_rate": 0.4347,
+            "recall": 0.5624,
+            "lift": 3.7177,
+            "gross_value": 44600.0,
+            "net_value": 39470.0
+          },
+          "mode": "threshold",
+          "threshold": 0.16
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 937,
+          "targeted_share": 0.1382,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 4685.0,
+          "expected": {
+            "subscriptions": 423.52,
+            "conversion_rate": 0.452,
+            "gross_value": 42351.8,
+            "net_value": 37666.8
+          },
+          "realized_holdout": {
+            "subscriptions": 434,
+            "conversion_rate": 0.4632,
+            "recall": 0.5473,
+            "lift": 3.9613,
+            "gross_value": 43400.0,
+            "net_value": 38715.0
+          },
+          "mode": "threshold",
+          "threshold": 0.18
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 878,
+          "targeted_share": 0.1295,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 4390.0,
+          "expected": {
+            "subscriptions": 412.25,
+            "conversion_rate": 0.4695,
+            "gross_value": 41225.07,
+            "net_value": 36835.07
+          },
+          "realized_holdout": {
+            "subscriptions": 418,
+            "conversion_rate": 0.4761,
+            "recall": 0.5271,
+            "lift": 4.0716,
+            "gross_value": 41800.0,
+            "net_value": 37410.0
+          },
+          "mode": "threshold",
+          "threshold": 0.2
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 844,
+          "targeted_share": 0.1244,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 4220.0,
+          "expected": {
+            "subscriptions": 405.12,
+            "conversion_rate": 0.48,
+            "gross_value": 40511.91,
+            "net_value": 36291.91
+          },
+          "realized_holdout": {
+            "subscriptions": 413,
+            "conversion_rate": 0.4893,
+            "recall": 0.5208,
+            "lift": 4.185,
+            "gross_value": 41300.0,
+            "net_value": 37080.0
+          },
+          "mode": "threshold",
+          "threshold": 0.22
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 796,
+          "targeted_share": 0.1174,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3980.0,
+          "expected": {
+            "subscriptions": 394.13,
+            "conversion_rate": 0.4951,
+            "gross_value": 39412.59,
+            "net_value": 35432.59
+          },
+          "realized_holdout": {
+            "subscriptions": 394,
+            "conversion_rate": 0.495,
+            "recall": 0.4968,
+            "lift": 4.2332,
+            "gross_value": 39400.0,
+            "net_value": 35420.0
+          },
+          "mode": "threshold",
+          "threshold": 0.24
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 752,
+          "targeted_share": 0.1109,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3760.0,
+          "expected": {
+            "subscriptions": 383.18,
+            "conversion_rate": 0.5095,
+            "gross_value": 38317.67,
+            "net_value": 34557.67
+          },
+          "realized_holdout": {
+            "subscriptions": 381,
+            "conversion_rate": 0.5066,
+            "recall": 0.4805,
+            "lift": 4.333,
+            "gross_value": 38100.0,
+            "net_value": 34340.0
+          },
+          "mode": "threshold",
+          "threshold": 0.26
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 703,
+          "targeted_share": 0.1037,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3515.0,
+          "expected": {
+            "subscriptions": 369.91,
+            "conversion_rate": 0.5262,
+            "gross_value": 36990.96,
+            "net_value": 33475.96
+          },
+          "realized_holdout": {
+            "subscriptions": 361,
+            "conversion_rate": 0.5135,
+            "recall": 0.4552,
+            "lift": 4.3917,
+            "gross_value": 36100.0,
+            "net_value": 32585.0
+          },
+          "mode": "threshold",
+          "threshold": 0.28
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 672,
+          "targeted_share": 0.0991,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3360.0,
+          "expected": {
+            "subscriptions": 360.96,
+            "conversion_rate": 0.5371,
+            "gross_value": 36095.62,
+            "net_value": 32735.62
+          },
+          "realized_holdout": {
+            "subscriptions": 348,
+            "conversion_rate": 0.5179,
+            "recall": 0.4388,
+            "lift": 4.4289,
+            "gross_value": 34800.0,
+            "net_value": 31440.0
+          },
+          "mode": "threshold",
+          "threshold": 0.3
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 641,
+          "targeted_share": 0.0945,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3205.0,
+          "expected": {
+            "subscriptions": 351.33,
+            "conversion_rate": 0.5481,
+            "gross_value": 35132.77,
+            "net_value": 31927.77
+          },
+          "realized_holdout": {
+            "subscriptions": 337,
+            "conversion_rate": 0.5257,
+            "recall": 0.425,
+            "lift": 4.4963,
+            "gross_value": 33700.0,
+            "net_value": 30495.0
+          },
+          "mode": "threshold",
+          "threshold": 0.32
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 604,
+          "targeted_share": 0.0891,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3020.0,
+          "expected": {
+            "subscriptions": 339.1,
+            "conversion_rate": 0.5614,
+            "gross_value": 33909.76,
+            "net_value": 30889.76
+          },
+          "realized_holdout": {
+            "subscriptions": 322,
+            "conversion_rate": 0.5331,
+            "recall": 0.4061,
+            "lift": 4.5594,
+            "gross_value": 32200.0,
+            "net_value": 29180.0
+          },
+          "mode": "threshold",
+          "threshold": 0.34
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 558,
+          "targeted_share": 0.0823,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2790.0,
+          "expected": {
+            "subscriptions": 323.02,
+            "conversion_rate": 0.5789,
+            "gross_value": 32301.6,
+            "net_value": 29511.6
+          },
+          "realized_holdout": {
+            "subscriptions": 299,
+            "conversion_rate": 0.5358,
+            "recall": 0.377,
+            "lift": 4.5827,
+            "gross_value": 29900.0,
+            "net_value": 27110.0
+          },
+          "mode": "threshold",
+          "threshold": 0.36
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 533,
+          "targeted_share": 0.0786,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2665.0,
+          "expected": {
+            "subscriptions": 313.78,
+            "conversion_rate": 0.5887,
+            "gross_value": 31378.31,
+            "net_value": 28713.31
+          },
+          "realized_holdout": {
+            "subscriptions": 291,
+            "conversion_rate": 0.546,
+            "recall": 0.367,
+            "lift": 4.6693,
+            "gross_value": 29100.0,
+            "net_value": 26435.0
+          },
+          "mode": "threshold",
+          "threshold": 0.38
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 491,
+          "targeted_share": 0.0724,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2455.0,
+          "expected": {
+            "subscriptions": 297.37,
+            "conversion_rate": 0.6056,
+            "gross_value": 29736.94,
+            "net_value": 27281.94
+          },
+          "realized_holdout": {
+            "subscriptions": 281,
+            "conversion_rate": 0.5723,
+            "recall": 0.3544,
+            "lift": 4.8945,
+            "gross_value": 28100.0,
+            "net_value": 25645.0
+          },
+          "mode": "threshold",
+          "threshold": 0.4
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 455,
+          "targeted_share": 0.0671,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2275.0,
+          "expected": {
+            "subscriptions": 282.59,
+            "conversion_rate": 0.6211,
+            "gross_value": 28259.33,
+            "net_value": 25984.33
+          },
+          "realized_holdout": {
+            "subscriptions": 265,
+            "conversion_rate": 0.5824,
+            "recall": 0.3342,
+            "lift": 4.981,
+            "gross_value": 26500.0,
+            "net_value": 24225.0
+          },
+          "mode": "threshold",
+          "threshold": 0.42
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 426,
+          "targeted_share": 0.0628,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2130.0,
+          "expected": {
+            "subscriptions": 270.12,
+            "conversion_rate": 0.6341,
+            "gross_value": 27011.56,
+            "net_value": 24881.56
+          },
+          "realized_holdout": {
+            "subscriptions": 254,
+            "conversion_rate": 0.5962,
+            "recall": 0.3203,
+            "lift": 5.0993,
+            "gross_value": 25400.0,
+            "net_value": 23270.0
+          },
+          "mode": "threshold",
+          "threshold": 0.44
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 406,
+          "targeted_share": 0.0599,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2030.0,
+          "expected": {
+            "subscriptions": 261.15,
+            "conversion_rate": 0.6432,
+            "gross_value": 26114.76,
+            "net_value": 24084.76
+          },
+          "realized_holdout": {
+            "subscriptions": 246,
+            "conversion_rate": 0.6059,
+            "recall": 0.3102,
+            "lift": 5.182,
+            "gross_value": 24600.0,
+            "net_value": 22570.0
+          },
+          "mode": "threshold",
+          "threshold": 0.46
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 366,
+          "targeted_share": 0.054,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1830.0,
+          "expected": {
+            "subscriptions": 242.37,
+            "conversion_rate": 0.6622,
+            "gross_value": 24236.9,
+            "net_value": 22406.9
+          },
+          "realized_holdout": {
+            "subscriptions": 232,
+            "conversion_rate": 0.6339,
+            "recall": 0.2926,
+            "lift": 5.4212,
+            "gross_value": 23200.0,
+            "net_value": 21370.0
+          },
+          "mode": "threshold",
+          "threshold": 0.48
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 340,
+          "targeted_share": 0.0501,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1700.0,
+          "expected": {
+            "subscriptions": 229.65,
+            "conversion_rate": 0.6754,
+            "gross_value": 22965.23,
+            "net_value": 21265.23
+          },
+          "realized_holdout": {
+            "subscriptions": 220,
+            "conversion_rate": 0.6471,
+            "recall": 0.2774,
+            "lift": 5.5339,
+            "gross_value": 22000.0,
+            "net_value": 20300.0
+          },
+          "mode": "threshold",
+          "threshold": 0.5
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 309,
+          "targeted_share": 0.0456,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1545.0,
+          "expected": {
+            "subscriptions": 213.81,
+            "conversion_rate": 0.6919,
+            "gross_value": 21380.69,
+            "net_value": 19835.69
+          },
+          "realized_holdout": {
+            "subscriptions": 203,
+            "conversion_rate": 0.657,
+            "recall": 0.256,
+            "lift": 5.6185,
+            "gross_value": 20300.0,
+            "net_value": 18755.0
+          },
+          "mode": "threshold",
+          "threshold": 0.52
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 284,
+          "targeted_share": 0.0419,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1420.0,
+          "expected": {
+            "subscriptions": 200.56,
+            "conversion_rate": 0.7062,
+            "gross_value": 20056.46,
+            "net_value": 18636.46
+          },
+          "realized_holdout": {
+            "subscriptions": 191,
+            "conversion_rate": 0.6725,
+            "recall": 0.2409,
+            "lift": 5.7517,
+            "gross_value": 19100.0,
+            "net_value": 17680.0
+          },
+          "mode": "threshold",
+          "threshold": 0.54
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 255,
+          "targeted_share": 0.0376,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1275.0,
+          "expected": {
+            "subscriptions": 184.59,
+            "conversion_rate": 0.7239,
+            "gross_value": 18459.28,
+            "net_value": 17184.28
+          },
+          "realized_holdout": {
+            "subscriptions": 179,
+            "conversion_rate": 0.702,
+            "recall": 0.2257,
+            "lift": 6.0034,
+            "gross_value": 17900.0,
+            "net_value": 16625.0
+          },
+          "mode": "threshold",
+          "threshold": 0.56
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 233,
+          "targeted_share": 0.0344,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1165.0,
+          "expected": {
+            "subscriptions": 172.06,
+            "conversion_rate": 0.7385,
+            "gross_value": 17206.28,
+            "net_value": 16041.28
+          },
+          "realized_holdout": {
+            "subscriptions": 168,
+            "conversion_rate": 0.721,
+            "recall": 0.2119,
+            "lift": 6.1665,
+            "gross_value": 16800.0,
+            "net_value": 15635.0
+          },
+          "mode": "threshold",
+          "threshold": 0.58
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 216,
+          "targeted_share": 0.0318,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1080.0,
+          "expected": {
+            "subscriptions": 161.99,
+            "conversion_rate": 0.75,
+            "gross_value": 16199.3,
+            "net_value": 15119.3
+          },
+          "realized_holdout": {
+            "subscriptions": 157,
+            "conversion_rate": 0.7269,
+            "recall": 0.198,
+            "lift": 6.2163,
+            "gross_value": 15700.0,
+            "net_value": 14620.0
+          },
+          "mode": "threshold",
+          "threshold": 0.6
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 200,
+          "targeted_share": 0.0295,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1000.0,
+          "expected": {
+            "subscriptions": 152.2,
+            "conversion_rate": 0.761,
+            "gross_value": 15220.17,
+            "net_value": 14220.17
+          },
+          "realized_holdout": {
+            "subscriptions": 145,
+            "conversion_rate": 0.725,
+            "recall": 0.1828,
+            "lift": 6.2004,
+            "gross_value": 14500.0,
+            "net_value": 13500.0
+          },
+          "mode": "threshold",
+          "threshold": 0.62
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 188,
+          "targeted_share": 0.0277,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 940.0,
+          "expected": {
+            "subscriptions": 144.66,
+            "conversion_rate": 0.7695,
+            "gross_value": 14465.8,
+            "net_value": 13525.8
+          },
+          "realized_holdout": {
+            "subscriptions": 136,
+            "conversion_rate": 0.7234,
+            "recall": 0.1715,
+            "lift": 6.1868,
+            "gross_value": 13600.0,
+            "net_value": 12660.0
+          },
+          "mode": "threshold",
+          "threshold": 0.64
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 177,
+          "targeted_share": 0.0261,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 885.0,
+          "expected": {
+            "subscriptions": 137.56,
+            "conversion_rate": 0.7772,
+            "gross_value": 13755.86,
+            "net_value": 12870.86
+          },
+          "realized_holdout": {
+            "subscriptions": 131,
+            "conversion_rate": 0.7401,
+            "recall": 0.1652,
+            "lift": 6.3297,
+            "gross_value": 13100.0,
+            "net_value": 12215.0
+          },
+          "mode": "threshold",
+          "threshold": 0.66
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 158,
+          "targeted_share": 0.0233,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 790.0,
+          "expected": {
+            "subscriptions": 124.83,
+            "conversion_rate": 0.7901,
+            "gross_value": 12483.33,
+            "net_value": 11693.33
+          },
+          "realized_holdout": {
+            "subscriptions": 118,
+            "conversion_rate": 0.7468,
+            "recall": 0.1488,
+            "lift": 6.3872,
+            "gross_value": 11800.0,
+            "net_value": 11010.0
+          },
+          "mode": "threshold",
+          "threshold": 0.68
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 141,
+          "targeted_share": 0.0208,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 705.0,
+          "expected": {
+            "subscriptions": 113.1,
+            "conversion_rate": 0.8022,
+            "gross_value": 11310.48,
+            "net_value": 10605.48
+          },
+          "realized_holdout": {
+            "subscriptions": 108,
+            "conversion_rate": 0.766,
+            "recall": 0.1362,
+            "lift": 6.5507,
+            "gross_value": 10800.0,
+            "net_value": 10095.0
+          },
+          "mode": "threshold",
+          "threshold": 0.7
+        }
+      ],
+      "capacity_curve": [
+        {
+          "population_size": 6782,
+          "targeted_count": 200,
+          "targeted_share": 0.0295,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 1000.0,
+          "expected": {
+            "subscriptions": 152.2,
+            "conversion_rate": 0.761,
+            "gross_value": 15220.17,
+            "net_value": 14220.17
+          },
+          "realized_holdout": {
+            "subscriptions": 145,
+            "conversion_rate": 0.725,
+            "recall": 0.1828,
+            "lift": 6.2004,
+            "gross_value": 14500.0,
+            "net_value": 13500.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 200,
+          "effective_threshold": 0.6206
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 400,
+          "targeted_share": 0.059,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 2000.0,
+          "expected": {
+            "subscriptions": 258.38,
+            "conversion_rate": 0.6459,
+            "gross_value": 25837.62,
+            "net_value": 23837.62
+          },
+          "realized_holdout": {
+            "subscriptions": 244,
+            "conversion_rate": 0.61,
+            "recall": 0.3077,
+            "lift": 5.2169,
+            "gross_value": 24400.0,
+            "net_value": 22400.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 400,
+          "effective_threshold": 0.4635
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 600,
+          "targeted_share": 0.0885,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 3000.0,
+          "expected": {
+            "subscriptions": 337.73,
+            "conversion_rate": 0.5629,
+            "gross_value": 33773.37,
+            "net_value": 30773.37
+          },
+          "realized_holdout": {
+            "subscriptions": 320,
+            "conversion_rate": 0.5333,
+            "recall": 0.4035,
+            "lift": 4.5612,
+            "gross_value": 32000.0,
+            "net_value": 29000.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 600,
+          "effective_threshold": 0.3415
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 800,
+          "targeted_share": 0.118,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 4000.0,
+          "expected": {
+            "subscriptions": 395.08,
+            "conversion_rate": 0.4939,
+            "gross_value": 39508.09,
+            "net_value": 35508.09
+          },
+          "realized_holdout": {
+            "subscriptions": 395,
+            "conversion_rate": 0.4938,
+            "recall": 0.4981,
+            "lift": 4.2227,
+            "gross_value": 39500.0,
+            "net_value": 35500.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 800,
+          "effective_threshold": 0.2377
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1000,
+          "targeted_share": 0.1474,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 5000.0,
+          "expected": {
+            "subscriptions": 434.36,
+            "conversion_rate": 0.4344,
+            "gross_value": 43436.23,
+            "net_value": 38436.23
+          },
+          "realized_holdout": {
+            "subscriptions": 442,
+            "conversion_rate": 0.442,
+            "recall": 0.5574,
+            "lift": 3.7801,
+            "gross_value": 44200.0,
+            "net_value": 39200.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 1000,
+          "effective_threshold": 0.165
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 1500,
+          "targeted_share": 0.2212,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 7500.0,
+          "expected": {
+            "subscriptions": 502.61,
+            "conversion_rate": 0.3351,
+            "gross_value": 50261.26,
+            "net_value": 42761.26
+          },
+          "realized_holdout": {
+            "subscriptions": 508,
+            "conversion_rate": 0.3387,
+            "recall": 0.6406,
+            "lift": 2.8964,
+            "gross_value": 50800.0,
+            "net_value": 43300.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 1500,
+          "effective_threshold": 0.1169
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 2000,
+          "targeted_share": 0.2949,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 10000.0,
+          "expected": {
+            "subscriptions": 554.8,
+            "conversion_rate": 0.2774,
+            "gross_value": 55480.47,
+            "net_value": 45480.47
+          },
+          "realized_holdout": {
+            "subscriptions": 549,
+            "conversion_rate": 0.2745,
+            "recall": 0.6923,
+            "lift": 2.3476,
+            "gross_value": 54900.0,
+            "net_value": 44900.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 2000,
+          "effective_threshold": 0.0938
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 2500,
+          "targeted_share": 0.3686,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 12500.0,
+          "expected": {
+            "subscriptions": 597.75,
+            "conversion_rate": 0.2391,
+            "gross_value": 59774.52,
+            "net_value": 47274.52
+          },
+          "realized_holdout": {
+            "subscriptions": 593,
+            "conversion_rate": 0.2372,
+            "recall": 0.7478,
+            "lift": 2.0286,
+            "gross_value": 59300.0,
+            "net_value": 46800.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 2500,
+          "effective_threshold": 0.0788
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 3000,
+          "targeted_share": 0.4423,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 15000.0,
+          "expected": {
+            "subscriptions": 634.43,
+            "conversion_rate": 0.2115,
+            "gross_value": 63442.52,
+            "net_value": 48442.52
+          },
+          "realized_holdout": {
+            "subscriptions": 627,
+            "conversion_rate": 0.209,
+            "recall": 0.7907,
+            "lift": 1.7874,
+            "gross_value": 62700.0,
+            "net_value": 47700.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 3000,
+          "effective_threshold": 0.0679
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 4000,
+          "targeted_share": 0.5898,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 20000.0,
+          "expected": {
+            "subscriptions": 693.97,
+            "conversion_rate": 0.1735,
+            "gross_value": 69396.56,
+            "net_value": 49396.56
+          },
+          "realized_holdout": {
+            "subscriptions": 683,
+            "conversion_rate": 0.1708,
+            "recall": 0.8613,
+            "lift": 1.4603,
+            "gross_value": 68300.0,
+            "net_value": 48300.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 4000,
+          "effective_threshold": 0.0521
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 5000,
+          "targeted_share": 0.7372,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 25000.0,
+          "expected": {
+            "subscriptions": 739.59,
+            "conversion_rate": 0.1479,
+            "gross_value": 73959.14,
+            "net_value": 48959.14
+          },
+          "realized_holdout": {
+            "subscriptions": 730,
+            "conversion_rate": 0.146,
+            "recall": 0.9206,
+            "lift": 1.2486,
+            "gross_value": 73000.0,
+            "net_value": 48000.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 5000,
+          "effective_threshold": 0.0396
+        },
+        {
+          "population_size": 6782,
+          "targeted_count": 6782,
+          "targeted_share": 1.0,
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_probability": 0.05,
+          "total_contact_cost": 33910.0,
+          "expected": {
+            "subscriptions": 790.98,
+            "conversion_rate": 0.1166,
+            "gross_value": 79098.31,
+            "net_value": 45188.31
+          },
+          "realized_holdout": {
+            "subscriptions": 793,
+            "conversion_rate": 0.1169,
+            "recall": 1.0,
+            "lift": 1.0,
+            "gross_value": 79300.0,
+            "net_value": 45390.0
+          },
+          "mode": "top_k_capacity",
+          "max_capacity": 6782,
+          "effective_threshold": 0.0073
+        }
+      ],
+      "sensitivity_grid": [
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.04,
+          "top_k_expected_net_value": 19718.11,
+          "top_k_realized_net_value": 20100.0,
+          "optimal_threshold_targeted_count": 4963,
+          "optimal_threshold_expected_net_value": 26979.97
+        },
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.0267,
+          "top_k_expected_net_value": 30577.17,
+          "top_k_realized_net_value": 31150.0,
+          "optimal_threshold_targeted_count": 6131,
+          "optimal_threshold_expected_net_value": 46023.27
+        },
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.02,
+          "top_k_expected_net_value": 41436.23,
+          "top_k_realized_net_value": 42200.0,
+          "optimal_threshold_targeted_count": 6567,
+          "optimal_threshold_expected_net_value": 65610.6
+        },
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.0133,
+          "top_k_expected_net_value": 63154.34,
+          "top_k_realized_net_value": 64300.0,
+          "optimal_threshold_targeted_count": 6756,
+          "optimal_threshold_expected_net_value": 105092.23
+        },
+        {
+          "cost_per_call": 2.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.01,
+          "top_k_expected_net_value": 84872.46,
+          "top_k_realized_net_value": 86400.0,
+          "optimal_threshold_targeted_count": 6775,
+          "optimal_threshold_expected_net_value": 144634.23
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.1,
+          "top_k_expected_net_value": 16718.11,
+          "top_k_realized_net_value": 17100.0,
+          "optimal_threshold_targeted_count": 1844,
+          "optimal_threshold_expected_net_value": 17764.85
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.0667,
+          "top_k_expected_net_value": 27577.17,
+          "top_k_realized_net_value": 28150.0,
+          "optimal_threshold_targeted_count": 3069,
+          "optimal_threshold_expected_net_value": 32584.96
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.05,
+          "top_k_expected_net_value": 38436.23,
+          "top_k_realized_net_value": 39200.0,
+          "optimal_threshold_targeted_count": 4160,
+          "optimal_threshold_expected_net_value": 49411.98
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.0333,
+          "top_k_expected_net_value": 60154.34,
+          "top_k_realized_net_value": 61300.0,
+          "optimal_threshold_targeted_count": 5553,
+          "optimal_threshold_expected_net_value": 86200.19
+        },
+        {
+          "cost_per_call": 5.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.025,
+          "top_k_expected_net_value": 81872.46,
+          "top_k_realized_net_value": 83400.0,
+          "optimal_threshold_targeted_count": 6263,
+          "optimal_threshold_expected_net_value": 124794.88
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.16,
+          "top_k_expected_net_value": 13718.11,
+          "top_k_realized_net_value": 14100.0,
+          "optimal_threshold_targeted_count": 1026,
+          "optimal_threshold_expected_net_value": 13721.62
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.1067,
+          "top_k_expected_net_value": 24577.17,
+          "top_k_realized_net_value": 25150.0,
+          "optimal_threshold_targeted_count": 1679,
+          "optimal_threshold_expected_net_value": 25767.88
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.08,
+          "top_k_expected_net_value": 35436.23,
+          "top_k_realized_net_value": 36200.0,
+          "optimal_threshold_targeted_count": 2463,
+          "optimal_threshold_expected_net_value": 39777.07
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.0533,
+          "top_k_expected_net_value": 57154.34,
+          "top_k_realized_net_value": 58300.0,
+          "optimal_threshold_targeted_count": 3913,
+          "optimal_threshold_expected_net_value": 72103.77
+        },
+        {
+          "cost_per_call": 8.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.04,
+          "top_k_expected_net_value": 78872.46,
+          "top_k_realized_net_value": 80400.0,
+          "optimal_threshold_targeted_count": 4963,
+          "optimal_threshold_expected_net_value": 107919.87
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.24,
+          "top_k_expected_net_value": 9718.11,
+          "top_k_realized_net_value": 10100.0,
+          "optimal_threshold_targeted_count": 796,
+          "optimal_threshold_expected_net_value": 10154.29
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.16,
+          "top_k_expected_net_value": 20577.17,
+          "top_k_realized_net_value": 21150.0,
+          "optimal_threshold_targeted_count": 1026,
+          "optimal_threshold_expected_net_value": 20582.42
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.12,
+          "top_k_expected_net_value": 31436.23,
+          "top_k_realized_net_value": 32200.0,
+          "optimal_threshold_targeted_count": 1452,
+          "optimal_threshold_expected_net_value": 32269.38
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.08,
+          "top_k_expected_net_value": 53154.34,
+          "top_k_realized_net_value": 54300.0,
+          "optimal_threshold_targeted_count": 2463,
+          "optimal_threshold_expected_net_value": 59665.6
+        },
+        {
+          "cost_per_call": 12.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.06,
+          "top_k_expected_net_value": 74872.46,
+          "top_k_realized_net_value": 76400.0,
+          "optimal_threshold_targeted_count": 3454,
+          "optimal_threshold_expected_net_value": 91239.56
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 50.0,
+          "break_even_threshold": 0.4,
+          "top_k_expected_net_value": 1718.11,
+          "top_k_realized_net_value": 2100.0,
+          "optimal_threshold_targeted_count": 491,
+          "optimal_threshold_expected_net_value": 5048.47
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 75.0,
+          "break_even_threshold": 0.2667,
+          "top_k_expected_net_value": 12577.17,
+          "top_k_realized_net_value": 13150.0,
+          "optimal_threshold_targeted_count": 738,
+          "optimal_threshold_expected_net_value": 13702.39
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 100.0,
+          "break_even_threshold": 0.2,
+          "top_k_expected_net_value": 23436.23,
+          "top_k_realized_net_value": 24200.0,
+          "optimal_threshold_targeted_count": 878,
+          "optimal_threshold_expected_net_value": 23665.07
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 150.0,
+          "break_even_threshold": 0.1333,
+          "top_k_expected_net_value": 45154.34,
+          "top_k_realized_net_value": 46300.0,
+          "optimal_threshold_targeted_count": 1269,
+          "optimal_threshold_expected_net_value": 45694.79
+        },
+        {
+          "cost_per_call": 20.0,
+          "net_value_per_subscription": 200.0,
+          "break_even_threshold": 0.1,
+          "top_k_expected_net_value": 66872.46,
+          "top_k_realized_net_value": 68400.0,
+          "optimal_threshold_targeted_count": 1844,
+          "optimal_threshold_expected_net_value": 71059.4
+        }
+      ]
+    }
+  }
+}
