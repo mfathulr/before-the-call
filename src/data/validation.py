@@ -1,4 +1,4 @@
-"""Schema validation and data quality profiling for bank-full.csv."""
+﻿"""Schema validation and data quality profiling for bank-full.csv."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import duckdb
 import pandas as pd
 from pandera.pandas import Check, Column, DataFrameSchema
 
-from before_the_call.config import load_all_configs, resolve_project_path
+from src.config import load_all_configs, resolve_project_path
 
 ALLOWED_MONTHS = [
     "jan", "feb", "mar", "apr", "may", "jun",

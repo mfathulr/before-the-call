@@ -68,6 +68,8 @@ htmlcov/
 mlruns/
 mlartifacts/
 mlflow.db
+artifacts/models/*.joblib
+artifacts/models/*.pkl
 
 # Data files (downloaded/generated reproducibly via pipeline)
 data/raw/*.csv

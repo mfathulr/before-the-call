@@ -33,7 +33,7 @@ before-the-call/
 ├── configs/                 # Project, dataset, feature policy, and evaluation configs
 ├── docs/                    # Technical documentation and data dictionary
 ├── research/                # Project charter and research protocol
-├── src/before_the_call/     # Modular Python data science package
+├── src/                     # Modular Python data science package
 ├── tests/                   # Automated unit and integration tests
 ├── pyproject.toml           # Python project metadata and dependencies
 ├── .env.example             # Environment variable template

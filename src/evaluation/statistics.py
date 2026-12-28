@@ -1,4 +1,4 @@
-"""Statistical hypothesis tests, confidence intervals, and subgroup summaries."""
+﻿"""Statistical hypothesis tests, confidence intervals, and subgroup summaries."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import pandas as pd
 from scipy import stats
 from statsmodels.stats.proportion import proportion_confint
 
-from before_the_call.config import load_all_configs, resolve_project_path
+from src.config import load_all_configs, resolve_project_path
 
 
 def add_age_group(df: pd.DataFrame, age_col: str = "age") -> pd.Series:

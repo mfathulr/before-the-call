@@ -1,8 +1,8 @@
-"""Unit tests for configuration loading and core policy invariants."""
+﻿"""Unit tests for configuration loading and core policy invariants."""
 
 from __future__ import annotations
 
-from before_the_call.config import PROJECT_ROOT, load_all_configs, resolve_project_path
+from src.config import PROJECT_ROOT, load_all_configs, resolve_project_path
 
 
 def test_load_all_configs_contains_expected_sections() -> None:

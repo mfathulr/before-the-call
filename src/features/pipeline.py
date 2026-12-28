@@ -1,4 +1,4 @@
-"""Stratified data splitting and sklearn preprocessing pipeline builders."""
+﻿"""Stratified data splitting and sklearn preprocessing pipeline builders."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from sklearn.compose import ColumnTransformer, make_column_selector
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from before_the_call.config import load_all_configs
-from before_the_call.features.policy import get_experiment_columns
-from before_the_call.features.transformers import BankFeatureEngineer
+from src.config import load_all_configs
+from src.features.policy import get_experiment_columns
+from src.features.transformers import BankFeatureEngineer
 
 
 @dataclass(frozen=True)

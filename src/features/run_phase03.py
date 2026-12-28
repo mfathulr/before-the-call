@@ -1,4 +1,4 @@
-"""CLI runner for Stage 3: Feature Engineering & Leakage Demonstration (validation only)."""
+﻿"""CLI runner for Stage 3: Feature Engineering & Leakage Demonstration (validation only)."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, brier_score_loss, log_loss, roc_auc_score
 from sklearn.pipeline import Pipeline
 
-from before_the_call.config import load_all_configs, resolve_project_path
-from before_the_call.features.pipeline import (
+from src.config import load_all_configs, resolve_project_path
+from src.features.pipeline import (
     build_preprocessor,
     make_stratified_splits,
     select_feature_matrix,

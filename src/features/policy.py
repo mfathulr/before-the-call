@@ -1,10 +1,10 @@
-"""Feature availability policy and data leakage guards."""
+﻿"""Feature availability policy and data leakage guards."""
 
 from __future__ import annotations
 
 from typing import Iterable
 
-from before_the_call.config import load_all_configs
+from src.config import load_all_configs
 
 LEAKAGE_COLUMNS = frozenset({"duration", "campaign"})
 

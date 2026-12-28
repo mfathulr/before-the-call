@@ -1,11 +1,11 @@
-"""Unit tests for statistical analysis utilities."""
+﻿"""Unit tests for statistical analysis utilities."""
 
 from __future__ import annotations
 
 import pandas as pd
 import pytest
 
-from before_the_call.evaluation.statistics import (
+from src.evaluation.statistics import (
     add_age_group,
     categorical_chi_square_test,
     numeric_mann_whitney_test,

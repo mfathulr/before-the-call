@@ -1,4 +1,4 @@
-"""Automated unit tests for data leakage prevention, feature engineering, and splitting."""
+﻿"""Automated unit tests for data leakage prevention, feature engineering, and splitting."""
 
 from __future__ import annotations
 
@@ -6,13 +6,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from before_the_call.features.pipeline import (
+from src.features.pipeline import (
     build_preprocessor,
     make_stratified_splits,
     select_feature_matrix,
 )
-from before_the_call.features.policy import assert_no_leakage, get_experiment_columns
-from before_the_call.features.transformers import BankFeatureEngineer
+from src.features.policy import assert_no_leakage, get_experiment_columns
+from src.features.transformers import BankFeatureEngineer
 
 
 def _mini_dataset(n: int = 120) -> pd.DataFrame:

@@ -1,4 +1,4 @@
-"""Dataset download and integrity verification for UCI Bank Marketing."""
+﻿"""Dataset download and integrity verification for UCI Bank Marketing."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from typing import Any
 
 import requests
 
-from before_the_call.config import load_all_configs, resolve_project_path
+from src.config import load_all_configs, resolve_project_path
 
 
 def compute_sha256(file_path: Path) -> str:

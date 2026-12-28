@@ -1,11 +1,11 @@
-"""CLI runner for Phase 01: Data Acquisition & Quality."""
+﻿"""CLI runner for Phase 01: Data Acquisition & Quality."""
 
 from __future__ import annotations
 
 import json
 
-from before_the_call.data.acquisition import download_bank_marketing
-from before_the_call.data.validation import (
+from src.data.acquisition import download_bank_marketing
+from src.data.validation import (
     export_validated_artifacts,
     load_raw_bank_data,
     profile_data_quality,

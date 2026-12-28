@@ -14,7 +14,7 @@ Folder ini menyimpan data mentah, interim, dan hasil olahan secara lokal. File C
 Jalankan perintah berikut dari root repository:
 
 ```bash
-uv run python -m before_the_call.data.run_phase01
+uv run python -m src.data.run_phase01
 ```
 
 Script tersebut akan:

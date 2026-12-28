@@ -1,4 +1,4 @@
-"""Unit tests for Phase 01 data schema validation and quality profiling."""
+﻿"""Unit tests for Phase 01 data schema validation and quality profiling."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import pandas as pd
 import pandera.errors
 import pytest
 
-from before_the_call.config import load_all_configs, resolve_project_path
-from before_the_call.data.validation import (
+from src.config import load_all_configs, resolve_project_path
+from src.data.validation import (
     add_synthetic_row_id_and_target,
     load_raw_bank_data,
     profile_data_quality,

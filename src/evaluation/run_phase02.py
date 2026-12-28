@@ -1,11 +1,11 @@
-"""CLI runner for exploratory and statistical analysis summary generation."""
+﻿"""CLI runner for exploratory and statistical analysis summary generation."""
 
 from __future__ import annotations
 
 import pandas as pd
 
-from before_the_call.config import load_all_configs, resolve_project_path
-from before_the_call.evaluation.statistics import (
+from src.config import load_all_configs, resolve_project_path
+from src.evaluation.statistics import (
     run_statistical_profile,
     save_statistical_profile,
 )
