@@ -1,0 +1,115 @@
+{
+  "row_count": 45211,
+  "column_count": 17,
+  "exact_duplicate_rows": 0,
+  "total_missing_cells": 0,
+  "missing_by_column": {
+    "age": 0,
+    "job": 0,
+    "marital": 0,
+    "education": 0,
+    "default": 0,
+    "balance": 0,
+    "housing": 0,
+    "loan": 0,
+    "contact": 0,
+    "day": 0,
+    "month": 0,
+    "duration": 0,
+    "campaign": 0,
+    "pdays": 0,
+    "previous": 0,
+    "poutcome": 0,
+    "y": 0
+  },
+  "unknown_categories": {
+    "job": {
+      "count": 288,
+      "rate": 0.00637
+    },
+    "education": {
+      "count": 1857,
+      "rate": 0.041074
+    },
+    "contact": {
+      "count": 13020,
+      "rate": 0.287983
+    },
+    "poutcome": {
+      "count": 36959,
+      "rate": 0.817478
+    }
+  },
+  "target_distribution": {
+    "no": {
+      "count": 39922,
+      "rate": 0.883015
+    },
+    "yes": {
+      "count": 5289,
+      "rate": 0.116985
+    }
+  },
+  "pdays_sentinel_minus_one": {
+    "count": 36954,
+    "rate": 0.817367
+  },
+  "numeric_summary": {
+    "age": {
+      "min": 18.0,
+      "p25": 33.0,
+      "median": 39.0,
+      "mean": 40.9362,
+      "p75": 48.0,
+      "max": 95.0
+    },
+    "balance": {
+      "min": -8019.0,
+      "p25": 72.0,
+      "median": 448.0,
+      "mean": 1362.2721,
+      "p75": 1428.0,
+      "max": 102127.0
+    },
+    "day": {
+      "min": 1.0,
+      "p25": 8.0,
+      "median": 16.0,
+      "mean": 15.8064,
+      "p75": 21.0,
+      "max": 31.0
+    },
+    "duration": {
+      "min": 0.0,
+      "p25": 103.0,
+      "median": 180.0,
+      "mean": 258.1631,
+      "p75": 319.0,
+      "max": 4918.0
+    },
+    "campaign": {
+      "min": 1.0,
+      "p25": 1.0,
+      "median": 2.0,
+      "mean": 2.7638,
+      "p75": 3.0,
+      "max": 63.0
+    },
+    "pdays": {
+      "min": -1.0,
+      "p25": -1.0,
+      "median": -1.0,
+      "mean": 40.1978,
+      "p75": -1.0,
+      "max": 871.0
+    },
+    "previous": {
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "mean": 0.5803,
+      "p75": 0.0,
+      "max": 275.0
+    }
+  }
+}
