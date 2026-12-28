@@ -1,0 +1,23 @@
+dataset:
+  name: "UCI Bank Marketing"
+  uci_id: 222
+  variant: "bank-full.csv"
+  license: "CC BY 4.0"
+  source_url: "https://archive.ics.uci.edu/dataset/222/bank+marketing"
+  zip_url: "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip"
+  delimiter: ";"
+  expected_rows: 45211
+  expected_columns: 17
+  target_column: "y"
+  positive_label: "yes"
+  negative_label: "no"
+
+split:
+  strategy: "stratified"
+  train_size: 0.70
+  validation_size: 0.15
+  test_size: 0.15
+  random_seed: 42
+  cv_splits: 5
+  cv_repeats: 3
+  sensitivity_seeds: [42, 7, 101, 2024, 999]
