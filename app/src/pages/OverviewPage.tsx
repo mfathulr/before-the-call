@@ -1,3 +1,4 @@
+import { ArrowRight, ShieldCheck, SlidersHorizontal, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { EChart } from "../components/EChart";
 import {
@@ -9,9 +10,15 @@ import {
   SectionCard,
 } from "../components/UiPrimitives";
 import { api } from "../lib/api";
-import type { ExperimentName, OverviewResponse } from "../types/api";
+import type { ExperimentName, OverviewResponse, PageId } from "../types/api";
 
-export function OverviewPage({ experiment }: { experiment: ExperimentName }) {
+export function OverviewPage({
+  experiment,
+  onNavigate,
+}: {
+  experiment: ExperimentName;
+  onNavigate: (page: PageId) => void;
+}) {
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -70,6 +77,55 @@ export function OverviewPage({ experiment }: { experiment: ExperimentName }) {
 
   return (
     <div className="space-y-6">
+      {/* Real-case Decision Context Brief */}
+      <section className="rounded-xl border border-[#e6e4de] bg-white p-5 shadow-[0_1px_2px_rgba(20,25,31,0.04)]">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="max-w-3xl">
+            <p className="font-mono-num text-[11px] font-semibold tracking-wider text-[#0f766e] uppercase">
+              Campaign Decision Brief
+            </p>
+            <h3 className="mt-1 text-lg font-semibold tracking-tight text-[#14191f]">
+              Who should the telemarketing team call first when outreach capacity is limited?
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+              Instead of calling {data.scored_population.toLocaleString("en-US")} customers at random
+              (baseline conversion {formatPct(data.observed_subscription_rate)}), this workspace ranks
+              each customer using calibrated pre-call probabilities so campaign leads can size call
+              budgets, compare strategies, and export a prioritized call list. Technical reviewers can
+              audit model quality, calibration, and subgroup fairness under Model Governance.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate("simulator")}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f766e] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#115e59]"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              Simulate Campaign
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate("customers")}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6d3cb] bg-white px-3.5 py-2 text-xs font-medium text-[#14191f] hover:bg-[#f8f7f4]"
+            >
+              <Users className="h-3.5 w-3.5" />
+              Open Call List
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate("calibration")}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#d6d3cb] bg-white px-3.5 py-2 text-xs font-medium text-[#1d4ed8] hover:bg-[#f8f7f4]"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Audit Governance
+            </button>
+          </div>
+        </div>
+      </section>
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard
           label="Scored Holdout Population"
@@ -77,21 +133,21 @@ export function OverviewPage({ experiment }: { experiment: ExperimentName }) {
           meta={`Observed rate: ${formatPct(data.observed_subscription_rate)} (${data.dataset})`}
         />
         <KpiCard
+          label="Default Top-1,000 Expected Net Value"
+          value={formatEur(data.default_scenario.expected.net_value)}
+          meta={`Realized holdout: ${formatEur(data.default_scenario.realized_holdout?.net_value ?? 0)} | Lift ${data.test_metrics.lift_at_1000.toFixed(2)}x`}
+          accent="teal"
+        />
+        <KpiCard
           label="Selected Model (Test ROC-AUC)"
           value={data.test_metrics.roc_auc.toFixed(4)}
           meta={`${data.selected_model} | 95% CI [${rocCi.ci_low.toFixed(3)}, ${rocCi.ci_high.toFixed(3)}]`}
-          accent="teal"
+          accent="blue"
         />
         <KpiCard
           label="Probability Reliability"
           value={data.reliability_status}
           meta={`Method: ${data.calibration_method} | Brier ${data.test_metrics.brier_score.toFixed(4)} | ECE ${data.test_metrics.ece.toFixed(4)}`}
-          accent="blue"
-        />
-        <KpiCard
-          label="Default Top-1,000 Expected Net Value"
-          value={formatEur(data.default_scenario.expected.net_value)}
-          meta={`Realized holdout: ${formatEur(data.default_scenario.realized_holdout?.net_value ?? 0)} | Lift ${data.test_metrics.lift_at_1000.toFixed(2)}x`}
           accent="amber"
         />
       </div>

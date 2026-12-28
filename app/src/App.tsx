@@ -19,32 +19,98 @@ import { OverviewPage } from "./pages/OverviewPage";
 import { SimulatorPage } from "./pages/SimulatorPage";
 import type { ExperimentName, PageId } from "./types/api";
 
-const NAV_ITEMS: Array<{
+interface NavItem {
   id: PageId;
   label: string;
   subtitle: string;
+  section: "workspace" | "governance";
   icon: typeof LayoutDashboard;
+}
+
+const NAV_SECTIONS: Array<{
+  key: "workspace" | "governance";
+  heading: string;
+  audience: string;
+  items: NavItem[];
 }> = [
-  { id: "overview", label: "Overview", subtitle: "Executive summary & KPIs", icon: LayoutDashboard },
-  { id: "models", label: "Model Performance", subtitle: "6-model benchmark & Optuna", icon: BarChart3 },
-  { id: "calibration", label: "Probability Reliability", subtitle: "Calibration, CI & multi-seed", icon: Activity },
-  { id: "simulator", label: "Campaign Simulator", subtitle: "Threshold, Top-K & economics", icon: SlidersHorizontal },
-  { id: "customers", label: "Customer Explorer", subtitle: "Scored list, SHAP & CSV", icon: Users },
-  { id: "fairness", label: "Responsible Modeling", subtitle: "Subgroup metrics & disparity", icon: Scale },
-  { id: "methodology", label: "Research & Methodology", subtitle: "Provenance, policy & caveats", icon: BookOpen },
+  {
+    key: "workspace",
+    heading: "Decision Workspace",
+    audience: "Campaign & Telemarketing Teams",
+    items: [
+      {
+        id: "overview",
+        label: "Campaign Overview",
+        subtitle: "Decision brief & expected value",
+        section: "workspace",
+        icon: LayoutDashboard,
+      },
+      {
+        id: "simulator",
+        label: "Campaign Simulator",
+        subtitle: "Threshold, Top-K & economics",
+        section: "workspace",
+        icon: SlidersHorizontal,
+      },
+      {
+        id: "customers",
+        label: "Call List Explorer",
+        subtitle: "Prioritized list, SHAP & CSV",
+        section: "workspace",
+        icon: Users,
+      },
+    ],
+  },
+  {
+    key: "governance",
+    heading: "Model Governance",
+    audience: "DS, Risk & Compliance Review",
+    items: [
+      {
+        id: "models",
+        label: "Model Performance",
+        subtitle: "6-model benchmark & Optuna",
+        section: "governance",
+        icon: BarChart3,
+      },
+      {
+        id: "calibration",
+        label: "Probability Reliability",
+        subtitle: "Calibration, CI & multi-seed",
+        section: "governance",
+        icon: Activity,
+      },
+      {
+        id: "fairness",
+        label: "Responsible Modeling",
+        subtitle: "Subgroup metrics & disparity",
+        section: "governance",
+        icon: Scale,
+      },
+      {
+        id: "methodology",
+        label: "Research & Methodology",
+        subtitle: "Provenance, policy & caveats",
+        section: "governance",
+        icon: BookOpen,
+      },
+    ],
+  },
 ];
+
+const ALL_NAV_ITEMS: NavItem[] = NAV_SECTIONS.flatMap((s) => s.items);
 
 export default function App() {
   const [page, setPage] = useState<PageId>("overview");
   const [experiment, setExperiment] = useState<ExperimentName>("experiment_b");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const activeNav = NAV_ITEMS.find((item) => item.id === page) ?? NAV_ITEMS[0];
+  const activeNav = ALL_NAV_ITEMS.find((item) => item.id === page) ?? ALL_NAV_ITEMS[0];
 
   const renderPage = () => {
     switch (page) {
       case "overview":
-        return <OverviewPage experiment={experiment} />;
+        return <OverviewPage experiment={experiment} onNavigate={setPage} />;
       case "models":
         return <ModelsPage experiment={experiment} />;
       case "calibration":
@@ -60,10 +126,56 @@ export default function App() {
     }
   };
 
+  const renderNavSections = (onSelect?: () => void) => (
+    <nav className="flex-1 space-y-5 overflow-y-auto p-3">
+      {NAV_SECTIONS.map((group) => (
+        <div key={group.key}>
+          <div className="mb-1.5 px-3">
+            <p className="text-[10px] font-semibold tracking-wider text-[#5b6572] uppercase">
+              {group.heading}
+            </p>
+            <p className="text-[10px] text-[#8a94a2]">{group.audience}</p>
+          </div>
+          <div className="space-y-0.5">
+            {group.items.map((item) => {
+              const Icon = item.icon;
+              const active = page === item.id;
+              const activeStyle =
+                group.key === "workspace"
+                  ? "bg-[#0f766e]/10 text-[#0f766e]"
+                  : "bg-[#1d4ed8]/10 text-[#1d4ed8]";
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setPage(item.id);
+                    onSelect?.();
+                  }}
+                  className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
+                    active ? activeStyle : "text-[#334155] hover:bg-[#f8f7f4]"
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <div className="min-w-0">
+                    <p className={`truncate text-xs ${active ? "font-semibold" : "font-medium"}`}>
+                      {item.label}
+                    </p>
+                    <p className="truncate text-[10px] text-[#64748b]">{item.subtitle}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </nav>
+  );
+
   return (
     <div className="flex min-h-screen bg-[#f8f7f4] text-[#14191f]">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#e6e4de] bg-white lg:flex">
+      <aside className="hidden w-68 shrink-0 flex-col border-r border-[#e6e4de] bg-white lg:flex">
         <div className="border-b border-[#e6e4de] px-5 py-5">
           <p className="font-mono-num text-[11px] font-semibold tracking-wider text-[#0f766e] uppercase">
             DS01 Decision Lab
@@ -76,32 +188,7 @@ export default function App() {
           </p>
         </div>
 
-        <nav className="flex-1 space-y-1 p-3">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = page === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setPage(item.id)}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
-                  active
-                    ? "bg-[#0f766e]/10 text-[#0f766e]"
-                    : "text-[#334155] hover:bg-[#f8f7f4]"
-                }`}
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                <div className="min-w-0">
-                  <p className={`truncate text-xs ${active ? "font-semibold" : "font-medium"}`}>
-                    {item.label}
-                  </p>
-                  <p className="truncate text-[10px] text-[#64748b]">{item.subtitle}</p>
-                </div>
-              </button>
-            );
-          })}
-        </nav>
+        {renderNavSections()}
 
         <div className="border-t border-[#e6e4de] p-4 text-[11px] text-[#64748b]">
           <p className="font-medium text-[#334155]">Historical Research Environment</p>
@@ -116,7 +203,7 @@ export default function App() {
             className="fixed inset-0 bg-black/30"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 flex w-64 flex-col bg-white shadow-xl">
+          <aside className="relative z-10 flex w-68 flex-col bg-white shadow-xl">
             <div className="flex items-center justify-between border-b border-[#e6e4de] px-4 py-4">
               <span className="text-sm font-bold">Before the Call</span>
               <button
@@ -127,28 +214,7 @@ export default function App() {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <nav className="flex-1 space-y-1 p-3">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = page === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setPage(item.id);
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs ${
-                      active ? "bg-[#0f766e]/10 font-semibold text-[#0f766e]" : "text-[#334155]"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
+            {renderNavSections(() => setMobileMenuOpen(false))}
           </aside>
         </div>
       )}
@@ -166,9 +232,20 @@ export default function App() {
               <Menu className="h-4 w-4" />
             </button>
             <div>
-              <h2 className="text-base font-semibold tracking-tight text-[#14191f]">
-                {activeNav.label}
-              </h2>
+              <div className="flex items-center gap-2">
+                <h2 className="text-base font-semibold tracking-tight text-[#14191f]">
+                  {activeNav.label}
+                </h2>
+                <span
+                  className={`rounded px-2 py-0.5 text-[10px] font-semibold ${
+                    activeNav.section === "workspace"
+                      ? "bg-[#0f766e]/10 text-[#0f766e]"
+                      : "bg-[#1d4ed8]/10 text-[#1d4ed8]"
+                  }`}
+                >
+                  {activeNav.section === "workspace" ? "Decision Workspace" : "Model Governance"}
+                </span>
+              </div>
               <p className="text-xs text-[#5b6572]">{activeNav.subtitle}</p>
             </div>
           </div>
