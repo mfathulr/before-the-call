@@ -144,23 +144,17 @@ export function OverviewPage({
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              {role !== "telemarketing_lead" && (
-                <button
-                  type="button"
-                  onClick={() => onNavigate("simulator")}
-                  className="h-9 rounded-lg bg-[#0f6b5c] px-4 text-xs font-medium text-white transition-colors hover:bg-[#0c564a] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
-                >
-                  Simulate budget & capacity
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => onNavigate("simulator")}
+                className="h-9 rounded-lg bg-[#0f6b5c] px-4 text-xs font-medium text-white transition-colors hover:bg-[#0c564a] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
+              >
+                Simulate budget & capacity
+              </button>
               <button
                 type="button"
                 onClick={() => onSelectTier("all")}
-                className={`h-9 rounded-lg px-4 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
-                  role === "telemarketing_lead"
-                    ? "bg-[#0f6b5c] text-white hover:bg-[#0c564a]"
-                    : "border border-[#111820]/[0.14] bg-white text-[#111820] hover:bg-[#f6f6f4]"
-                }`}
+                className="h-9 rounded-lg border border-[#111820]/[0.14] bg-white px-4 text-xs font-medium text-[#111820] transition-colors hover:bg-[#f6f6f4] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
               >
                 Open call list
               </button>

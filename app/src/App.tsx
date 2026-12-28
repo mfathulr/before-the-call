@@ -5,7 +5,6 @@ import {
   Check,
   ChevronDown,
   Code2,
-  Headphones,
   LayoutDashboard,
   Menu,
   PanelLeftClose,
@@ -48,24 +47,14 @@ interface RoleConfig {
 
 const ROLE_CONFIGS: RoleConfig[] = [
   {
-    id: "campaign_manager",
-    label: "Campaign Manager",
-    shortLabel: "Campaign Mgr",
+    id: "business_user",
+    label: "Business User",
+    shortLabel: "User",
     group: "Business user",
-    description: "Budget planning, call capacity, priority tiers and call list",
+    description: "Campaign overview, budget simulator, priority tiers and call list",
     defaultPage: "overview",
     allowedPages: ["overview", "simulator", "customers"],
     icon: Target,
-  },
-  {
-    id: "telemarketing_lead",
-    label: "Telemarketing Lead",
-    shortLabel: "Telemarketing",
-    group: "Business user",
-    description: "Daily prioritized call queue, pre-call brief and CSV export",
-    defaultPage: "customers",
-    allowedPages: ["customers", "overview"],
-    icon: Headphones,
   },
   {
     id: "ds_dev",
@@ -158,7 +147,7 @@ const NAV_SECTIONS: Array<{
 const ALL_NAV_ITEMS: NavItem[] = NAV_SECTIONS.flatMap((s) => s.items);
 
 export default function App() {
-  const [role, setRole] = useState<UserRole>("campaign_manager");
+  const [role, setRole] = useState<UserRole>("business_user");
   const [page, setPage] = useState<PageId>("overview");
   const [experiment, setExperiment] = useState<ExperimentName>("experiment_b");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -251,14 +240,7 @@ export default function App() {
             onUpdatePlan={setPlan}
             tierFilter={tierFilter}
             onChangeTierFilter={setTierFilter}
-            onOpenSimulator={() => {
-              if (activeRole.allowedPages.includes("simulator")) {
-                setPage("simulator");
-              } else {
-                setRole("campaign_manager");
-                setPage("simulator");
-              }
-            }}
+            onOpenSimulator={() => setPage("simulator")}
           />
         );
       case "fairness":

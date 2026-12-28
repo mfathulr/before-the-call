@@ -10,12 +10,6 @@ import {
 import { api } from "../lib/api";
 import type { CampaignPlan, ExperimentName, SimulationResponse } from "../types/api";
 
-const PRESETS = [
-  { label: "Lean pilot (500)", maxCapacity: 500, threshold: 0.3, mode: "top_k_capacity" as const },
-  { label: "Standard sprint (1,000)", maxCapacity: 1000, threshold: 0.2, mode: "top_k_capacity" as const },
-  { label: "Broad reach (2,500)", maxCapacity: 2500, threshold: 0.12, mode: "top_k_capacity" as const },
-];
-
 export function SimulatorPage({
   experiment,
   plan,
@@ -205,8 +199,17 @@ export function SimulatorPage({
         title="Campaign planning controls"
         subtitle="Changes stay synced with Call list explorer and CSV export"
         action={
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4">
             {loading && <span className="text-xs text-[#64707d]">Updating...</span>}
+            <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#64707d]">
+              <input
+                type="checkbox"
+                checked={showBacktest}
+                onChange={(e) => setShowBacktest(e.target.checked)}
+                className="accent-[#0f6b5c]"
+              />
+              Historical backtest
+            </label>
             <button
               type="button"
               onClick={onApplyToCallList}
@@ -217,43 +220,6 @@ export function SimulatorPage({
           </div>
         }
       >
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#111820]/[0.08] pb-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[#737d8a]">Presets:</span>
-            {PRESETS.map((preset) => (
-              <button
-                key={preset.label}
-                type="button"
-                onClick={() =>
-                  onUpdatePlan({
-                    ...plan,
-                    mode: preset.mode,
-                    maxCapacity: preset.maxCapacity,
-                    threshold: preset.threshold,
-                  })
-                }
-                className={`h-7 rounded-md border px-2.5 text-xs font-medium transition-colors ${
-                  plan.maxCapacity === preset.maxCapacity
-                    ? "border-[#0f6b5c] bg-[#0f6b5c]/[0.08] text-[#0f6b5c]"
-                    : "border-[#111820]/[0.12] bg-white text-[#4b5563] hover:bg-[#f6f6f4]"
-                }`}
-              >
-                {preset.label}
-              </button>
-            ))}
-          </div>
-
-          <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[#64707d]">
-            <input
-              type="checkbox"
-              checked={showBacktest}
-              onChange={(e) => setShowBacktest(e.target.checked)}
-              className="accent-[#0f6b5c]"
-            />
-            Historical backtest
-          </label>
-        </div>
-
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-5">
           <div>
             <div className="flex justify-between text-xs font-medium text-[#4b5563]">
