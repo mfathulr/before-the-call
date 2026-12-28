@@ -25,23 +25,39 @@ export function ModelsPage({ experiment }: { experiment: ExperimentName }) {
     if (!data) return {};
     return {
       tooltip: { trigger: "axis" },
-      grid: { left: 48, right: 20, top: 20, bottom: 38 },
-      xAxis: { type: "value", name: "FPR", min: 0, max: 1, nameLocation: "middle", nameGap: 24 },
-      yAxis: { type: "value", name: "TPR", min: 0, max: 1, splitLine: { lineStyle: { color: "#f1f0eb" } } },
+      grid: { left: 48, right: 16, top: 18, bottom: 36 },
+      xAxis: {
+        type: "value",
+        name: "FPR",
+        min: 0,
+        max: 1,
+        nameLocation: "middle",
+        nameGap: 24,
+        axisLine: { lineStyle: { color: "#e5e7eb" } },
+        axisLabel: { color: "#737d8a", fontSize: 11 },
+      },
+      yAxis: {
+        type: "value",
+        name: "TPR",
+        min: 0,
+        max: 1,
+        axisLabel: { color: "#737d8a", fontSize: 11 },
+        splitLine: { lineStyle: { color: "#f1f2ef" } },
+      },
       series: [
         {
-          name: "Selected Model",
+          name: "Selected model",
           type: "line",
           showSymbol: false,
-          lineStyle: { color: "#0f766e", width: 2.5 },
-          areaStyle: { color: "rgba(15, 118, 110, 0.08)" },
+          lineStyle: { color: "#0f6b5c", width: 2.2 },
+          areaStyle: { color: "rgba(15, 107, 92, 0.07)" },
           data: data.roc_curve,
         },
         {
-          name: "Random Baseline",
+          name: "Random baseline",
           type: "line",
           showSymbol: false,
-          lineStyle: { color: "#94a3b8", type: "dashed", width: 1.2 },
+          lineStyle: { color: "#9ca3af", type: "dashed", width: 1.2 },
           data: [
             [0, 0],
             [1, 1],
@@ -55,23 +71,39 @@ export function ModelsPage({ experiment }: { experiment: ExperimentName }) {
     if (!data) return {};
     return {
       tooltip: { trigger: "axis" },
-      grid: { left: 48, right: 20, top: 20, bottom: 38 },
-      xAxis: { type: "value", name: "Recall", min: 0, max: 1, nameLocation: "middle", nameGap: 24 },
-      yAxis: { type: "value", name: "Precision", min: 0, max: 1, splitLine: { lineStyle: { color: "#f1f0eb" } } },
+      grid: { left: 48, right: 16, top: 18, bottom: 36 },
+      xAxis: {
+        type: "value",
+        name: "Recall",
+        min: 0,
+        max: 1,
+        nameLocation: "middle",
+        nameGap: 24,
+        axisLine: { lineStyle: { color: "#e5e7eb" } },
+        axisLabel: { color: "#737d8a", fontSize: 11 },
+      },
+      yAxis: {
+        type: "value",
+        name: "Precision",
+        min: 0,
+        max: 1,
+        axisLabel: { color: "#737d8a", fontSize: 11 },
+        splitLine: { lineStyle: { color: "#f1f2ef" } },
+      },
       series: [
         {
-          name: "Selected Model",
+          name: "Selected model",
           type: "line",
           showSymbol: false,
-          lineStyle: { color: "#1d4ed8", width: 2.5 },
-          areaStyle: { color: "rgba(29, 78, 216, 0.08)" },
+          lineStyle: { color: "#0f6b5c", width: 2.2 },
+          areaStyle: { color: "rgba(15, 107, 92, 0.07)" },
           data: data.pr_curve,
         },
         {
-          name: "Positive Rate Baseline",
+          name: "Positive rate baseline",
           type: "line",
           showSymbol: false,
-          lineStyle: { color: "#94a3b8", type: "dashed", width: 1.2 },
+          lineStyle: { color: "#9ca3af", type: "dashed", width: 1.2 },
           data: [
             [0, data.baseline_positive_rate],
             [1, data.baseline_positive_rate],
@@ -91,33 +123,35 @@ export function ModelsPage({ experiment }: { experiment: ExperimentName }) {
     });
     return {
       tooltip: { trigger: "axis" },
-      legend: { top: 0, textStyle: { fontSize: 11, color: "#475569" } },
-      grid: { left: 54, right: 20, top: 34, bottom: 32 },
+      legend: { top: 0, right: 0, textStyle: { fontSize: 11, color: "#64707d" } },
+      grid: { left: 54, right: 16, top: 32, bottom: 30 },
       xAxis: {
         type: "category",
-        name: "Trial",
+        axisLine: { lineStyle: { color: "#e5e7eb" } },
+        axisLabel: { color: "#737d8a", fontSize: 11 },
         data: trials.map((t) => `#${t.trial_number}`),
       },
       yAxis: {
         type: "value",
         scale: true,
         name: "Val ROC-AUC",
-        splitLine: { lineStyle: { color: "#f1f0eb" } },
+        axisLabel: { color: "#737d8a", fontSize: 11 },
+        splitLine: { lineStyle: { color: "#f1f2ef" } },
       },
       series: [
         {
-          name: "Trial Value",
+          name: "Trial value",
           type: "scatter",
-          symbolSize: 9,
-          itemStyle: { color: "#64748b" },
+          symbolSize: 8,
+          itemStyle: { color: "#737d8a" },
           data: trials.map((t) => t.value),
         },
         {
-          name: "Best So Far",
+          name: "Best so far",
           type: "line",
           step: "end",
-          lineStyle: { color: "#0f766e", width: 2.2 },
-          itemStyle: { color: "#0f766e" },
+          lineStyle: { color: "#0f6b5c", width: 2.2 },
+          itemStyle: { color: "#0f6b5c" },
           data: bestSeries,
         },
       ],
@@ -129,14 +163,25 @@ export function ModelsPage({ experiment }: { experiment: ExperimentName }) {
     const entries = Object.entries(data.optuna.param_importances).sort((a, b) => a[1] - b[1]);
     return {
       tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
-      grid: { left: 115, right: 24, top: 16, bottom: 28 },
-      xAxis: { type: "value", max: 1, splitLine: { lineStyle: { color: "#f1f0eb" } } },
-      yAxis: { type: "category", data: entries.map(([k]) => k), axisLabel: { fontSize: 11 } },
+      grid: { left: 110, right: 20, top: 12, bottom: 26 },
+      xAxis: {
+        type: "value",
+        max: 1,
+        axisLabel: { color: "#737d8a", fontSize: 11 },
+        splitLine: { lineStyle: { color: "#f1f2ef" } },
+      },
+      yAxis: {
+        type: "category",
+        data: entries.map(([k]) => k),
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: { color: "#4b5563", fontSize: 11 },
+      },
       series: [
         {
           type: "bar",
-          barMaxWidth: 20,
-          itemStyle: { color: "#b45309", borderRadius: [0, 4, 4, 0] },
+          barMaxWidth: 18,
+          itemStyle: { color: "#0f6b5c", borderRadius: [0, 3, 3, 0] },
           data: entries.map(([, v]) => v),
         },
       ],
@@ -144,7 +189,7 @@ export function ModelsPage({ experiment }: { experiment: ExperimentName }) {
   }, [data]);
 
   if (error) return <ErrorPanel message={error} />;
-  if (!data) return <LoadingPanel />;
+  if (!data) return <LoadingPanel label="Loading model benchmark..." />;
 
   const sortedCandidates = [...data.candidates].sort(
     (a, b) => b.validation.roc_auc - a.validation.roc_auc
@@ -154,56 +199,56 @@ export function ModelsPage({ experiment }: { experiment: ExperimentName }) {
   return (
     <div className="space-y-6">
       <SectionCard
-        title="Candidate Model Benchmark (Validation Set & Repeated Stratified CV)"
+        title="Candidate model benchmark (validation set and repeated stratified CV)"
         subtitle={`${data.split_policy} | ${data.cv_policy}`}
       >
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#e6e4de] text-[#5b6572]">
-                <th className="py-2.5 pr-4 font-semibold">Model</th>
-                <th className="py-2.5 pr-4 font-semibold">Role</th>
-                <th className="py-2.5 pr-4 text-right font-semibold">CV ROC-AUC</th>
-                <th className="py-2.5 pr-4 text-right font-semibold">Val ROC-AUC</th>
-                <th className="py-2.5 pr-4 text-right font-semibold">Val PR-AUC</th>
-                <th className="py-2.5 pr-4 text-right font-semibold">Val Brier</th>
-                <th className="py-2.5 pr-4 text-right font-semibold">Val Log Loss</th>
-                <th className="py-2.5 text-right font-semibold">Lift@1000</th>
+              <tr className="border-b border-[#111820]/[0.08] text-[#737d8a]">
+                <th className="py-2.5 pr-4 font-medium">Model</th>
+                <th className="py-2.5 pr-4 font-medium">Role</th>
+                <th className="py-2.5 pr-4 text-right font-medium">CV ROC-AUC</th>
+                <th className="py-2.5 pr-4 text-right font-medium">Val ROC-AUC</th>
+                <th className="py-2.5 pr-4 text-right font-medium">Val PR-AUC</th>
+                <th className="py-2.5 pr-4 text-right font-medium">Val Brier</th>
+                <th className="py-2.5 pr-4 text-right font-medium">Val Log Loss</th>
+                <th className="py-2.5 text-right font-medium">Lift@1000</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#f1f0eb]">
+            <tbody className="divide-y divide-[#111820]/[0.06]">
               {sortedCandidates.map((row) => {
                 const isWinner = row.model_key === data.selected_candidate.model_key;
                 return (
                   <tr
                     key={row.model_key}
-                    className={isWinner ? "bg-[#0f766e]/5 font-medium" : "hover:bg-[#faf9f6]"}
+                    className={isWinner ? "bg-[#0f6b5c]/[0.05] font-medium" : "hover:bg-[#f6f6f4]"}
                   >
-                    <td className="py-2.5 pr-4 text-[#14191f]">
+                    <td className="py-2.5 pr-4 text-[#111820]">
                       {row.display_name}
                       {isWinner && (
-                        <span className="ml-2 rounded bg-[#0f766e] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        <span className="ml-2 text-[11px] font-semibold text-[#0f6b5c]">
                           Selected
                         </span>
                       )}
                     </td>
-                    <td className="py-2.5 pr-4 text-[#5b6572]">{row.role}</td>
-                    <td className="font-mono-num py-2.5 pr-4 text-right">
+                    <td className="py-2.5 pr-4 text-[#64707d]">{row.role}</td>
+                    <td className="font-mono-num py-2.5 pr-4 text-right text-[#4b5563]">
                       {row.cv.cv_roc_auc_mean.toFixed(4)} +/- {row.cv.cv_roc_auc_std.toFixed(4)}
                     </td>
-                    <td className="font-mono-num py-2.5 pr-4 text-right">
+                    <td className="font-mono-num py-2.5 pr-4 text-right text-[#111820]">
                       {row.validation.roc_auc.toFixed(4)}
                     </td>
-                    <td className="font-mono-num py-2.5 pr-4 text-right">
+                    <td className="font-mono-num py-2.5 pr-4 text-right text-[#111820]">
                       {row.validation.pr_auc.toFixed(4)}
                     </td>
-                    <td className="font-mono-num py-2.5 pr-4 text-right">
+                    <td className="font-mono-num py-2.5 pr-4 text-right text-[#4b5563]">
                       {row.validation.brier_score.toFixed(4)}
                     </td>
-                    <td className="font-mono-num py-2.5 pr-4 text-right">
+                    <td className="font-mono-num py-2.5 pr-4 text-right text-[#4b5563]">
                       {row.validation.log_loss.toFixed(4)}
                     </td>
-                    <td className="font-mono-num py-2.5 text-right text-[#0f766e]">
+                    <td className="font-mono-num py-2.5 text-right text-[#0f6b5c]">
                       {row.validation.lift_at_1000.toFixed(2)}x
                     </td>
                   </tr>
@@ -215,57 +260,59 @@ export function ModelsPage({ experiment }: { experiment: ExperimentName }) {
       </SectionCard>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <SectionCard title="ROC Curve (Holdout Test Set)" subtitle="Selected calibrated model">
-          <EChart option={rocOption} height={290} />
+        <SectionCard title="ROC curve (holdout test set)" subtitle="Selected calibrated model">
+          <EChart option={rocOption} height={280} />
         </SectionCard>
         <SectionCard
-          title="Precision-Recall Curve (Holdout Test Set)"
+          title="Precision-recall curve (holdout test set)"
           subtitle={`Baseline positive rate: ${formatPct(data.baseline_positive_rate)}`}
         >
-          <EChart option={prOption} height={290} />
+          <EChart option={prOption} height={280} />
         </SectionCard>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <SectionCard
-          title="Optuna Hyperparameter Optimization History"
+          title="Optuna hyperparameter optimization history"
           subtitle={`Model: ${data.optuna.model_key ?? "catboost"} | Best Val ROC-AUC: ${data.optuna.best_value?.toFixed(4) ?? "n/a"}`}
           className="lg:col-span-2"
         >
-          <EChart option={optunaOption} height={250} />
+          <EChart option={optunaOption} height={240} />
         </SectionCard>
         <SectionCard
-          title="Optuna Parameter Importance"
+          title="Optuna parameter importance"
           subtitle="Relative contribution to validation ROC-AUC"
         >
-          <EChart option={paramImpOption} height={250} />
+          <EChart option={paramImpOption} height={240} />
         </SectionCard>
       </div>
 
       <SectionCard
-        title={`Test Set Confusion Matrix (Validation-Tuned Threshold t = ${data.test_error_analysis.threshold})`}
+        title={`Test set confusion matrix (validation-tuned threshold t = ${data.test_error_analysis.threshold})`}
         subtitle={`Precision ${formatPct(data.test_error_analysis.precision)} | Recall ${formatPct(data.test_error_analysis.recall)} | F1 ${data.test_error_analysis.f1.toFixed(3)}`}
       >
-        <div className="grid max-w-md grid-cols-2 gap-3 text-center">
-          <div className="rounded-lg border border-[#e6e4de] bg-[#f8f7f4] p-4">
-            <p className="text-xs text-[#5b6572]">True Negative (TN)</p>
-            <p className="font-mono-num mt-1 text-xl font-semibold">{cm.tn.toLocaleString()}</p>
+        <div className="grid max-w-lg grid-cols-2 divide-x divide-y divide-[#111820]/[0.08] overflow-hidden rounded-lg border border-[#111820]/[0.08] text-center">
+          <div className="bg-[#f6f6f4]/70 p-4">
+            <p className="text-xs text-[#64707d]">True negative (TN)</p>
+            <p className="font-mono-num mt-1 text-xl font-medium text-[#111820]">
+              {cm.tn.toLocaleString()}
+            </p>
           </div>
-          <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-4">
-            <p className="text-xs text-amber-900">False Positive (FP)</p>
-            <p className="font-mono-num mt-1 text-xl font-semibold text-amber-950">
+          <div className="bg-white p-4">
+            <p className="text-xs text-[#64707d]">False positive (FP)</p>
+            <p className="font-mono-num mt-1 text-xl font-medium text-[#111820]">
               {cm.fp.toLocaleString()}
             </p>
           </div>
-          <div className="rounded-lg border border-rose-200 bg-rose-50/70 p-4">
-            <p className="text-xs text-rose-900">False Negative (FN)</p>
-            <p className="font-mono-num mt-1 text-xl font-semibold text-rose-950">
+          <div className="bg-white p-4">
+            <p className="text-xs text-[#64707d]">False negative (FN)</p>
+            <p className="font-mono-num mt-1 text-xl font-medium text-[#b91c1c]">
               {cm.fn.toLocaleString()}
             </p>
           </div>
-          <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-4">
-            <p className="text-xs text-teal-900">True Positive (TP)</p>
-            <p className="font-mono-num mt-1 text-xl font-semibold text-teal-950">
+          <div className="bg-[#0f6b5c]/[0.06] p-4">
+            <p className="text-xs text-[#0f6b5c]">True positive (TP)</p>
+            <p className="font-mono-num mt-1 text-xl font-medium text-[#0f6b5c]">
               {cm.tp.toLocaleString()}
             </p>
           </div>
