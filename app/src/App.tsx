@@ -8,6 +8,8 @@ import {
   Headphones,
   LayoutDashboard,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Scale,
   SlidersHorizontal,
   Target,
@@ -160,6 +162,7 @@ export default function App() {
   const [page, setPage] = useState<PageId>("overview");
   const [experiment, setExperiment] = useState<ExperimentName>("experiment_b");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [tierFilter, setTierFilter] = useState<string>("all");
   const [plan, setPlan] = useState<CampaignPlan>({
@@ -265,63 +268,117 @@ export default function App() {
     }
   };
 
-  const renderNavSections = (onSelect?: () => void) => (
-    <nav className="flex-1 overflow-y-auto px-3 py-4">
-      {visibleSections.map((group, groupIdx) => (
-        <div key={group.key} className={groupIdx > 0 ? "mt-6" : ""}>
-          <p className="mb-2 px-3 text-xs font-medium text-[#737d8a]">
-            {group.heading}
-          </p>
-          <div className="space-y-1">
-            {group.items.map((item) => {
-              const Icon = item.icon;
-              const active = page === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setPage(item.id);
-                    onSelect?.();
-                  }}
-                  className={`relative flex h-9 w-full items-center gap-2.5 rounded-lg px-3 text-left text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
-                    active
-                      ? "bg-[#0f6b5c]/[0.08] font-semibold text-[#0f6b5c]"
-                      : "font-medium text-[#4b5563] hover:bg-[#f2f2ef] hover:text-[#111820]"
-                  }`}
-                >
-                  {active && (
-                    <span className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-[#0f6b5c]" />
-                  )}
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-                  <span className="truncate">{item.label}</span>
-                </button>
-              );
-            })}
+  const renderNavSections = (options?: { collapsed?: boolean; onSelect?: () => void }) => {
+    const collapsed = options?.collapsed ?? false;
+    return (
+      <nav className={`flex-1 overflow-y-auto py-4 ${collapsed ? "px-2" : "px-3"}`}>
+        {visibleSections.map((group, groupIdx) => (
+          <div key={group.key} className={groupIdx > 0 ? "mt-5" : ""}>
+            {collapsed ? (
+              groupIdx > 0 && <div className="mx-2 mb-3 border-t border-[#111820]/[0.08]" />
+            ) : (
+              <p className="mb-2 truncate px-3 text-xs font-medium text-[#737d8a]">
+                {group.heading}
+              </p>
+            )}
+            <div className="space-y-1">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active = page === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-label={item.label}
+                    title={collapsed ? item.label : undefined}
+                    onClick={() => {
+                      setPage(item.id);
+                      options?.onSelect?.();
+                    }}
+                    className={`relative flex h-9 w-full items-center rounded-lg text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
+                      collapsed ? "justify-center px-0" : "gap-2.5 px-3 text-left"
+                    } ${
+                      active
+                        ? "bg-[#0f6b5c]/[0.08] font-semibold text-[#0f6b5c]"
+                        : "font-medium text-[#4b5563] hover:bg-[#f2f2ef] hover:text-[#111820]"
+                    }`}
+                  >
+                    {active && (
+                      <span className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-[#0f6b5c]" />
+                    )}
+                    <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+                    {!collapsed && <span className="truncate whitespace-nowrap">{item.label}</span>}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      ))}
-    </nav>
-  );
+        ))}
+      </nav>
+    );
+  };
+
+  const ActiveRoleIcon = activeRole.icon;
 
   return (
     <div className="flex min-h-screen bg-[#f6f6f4] text-[#111820]">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#111820]/[0.08] bg-white lg:flex">
-        <div className="border-b border-[#111820]/[0.08] px-5 py-5">
-          <h1 className="text-[16px] font-semibold tracking-tight text-[#111820]">
-            Before the Call
-          </h1>
-          <p className="mt-0.5 text-xs text-[#737d8a]">
-            Campaign targeting workspace
-          </p>
+      <aside
+        className={`hidden shrink-0 flex-col border-r border-[#111820]/[0.08] bg-white transition-[width] duration-200 ease-out lg:flex ${
+          sidebarCollapsed ? "w-16" : "w-64"
+        }`}
+      >
+        <div
+          className={`flex items-center border-b border-[#111820]/[0.08] ${
+            sidebarCollapsed ? "justify-center px-2 py-4" : "justify-between px-4 py-4"
+          }`}
+        >
+          {!sidebarCollapsed && (
+            <div className="min-w-0 pr-2">
+              <h1 className="truncate text-[15px] font-semibold tracking-tight text-[#111820]">
+                Before the Call
+              </h1>
+              <p className="truncate text-[11px] text-[#737d8a]">
+                Campaign targeting workspace
+              </p>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed((c) => !c)}
+            aria-expanded={!sidebarCollapsed}
+            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#64707d] transition-colors hover:bg-[#f2f2ef] hover:text-[#111820] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
+          >
+            {sidebarCollapsed ? (
+              <PanelLeftOpen className="h-4 w-4" strokeWidth={1.6} />
+            ) : (
+              <PanelLeftClose className="h-4 w-4" strokeWidth={1.6} />
+            )}
+          </button>
         </div>
 
-        {renderNavSections()}
+        {renderNavSections({ collapsed: sidebarCollapsed })}
 
-        <div className="border-t border-[#111820]/[0.08] px-5 py-4 text-xs text-[#737d8a]">
-          <p className="font-medium text-[#4b5563]">{activeRole.label}</p>
-          <p className="mt-0.5 text-[11px]">UCI Bank Marketing dataset</p>
+        <div
+          className={`border-t border-[#111820]/[0.08] py-4 text-xs text-[#737d8a] ${
+            sidebarCollapsed ? "flex justify-center px-2" : "px-5"
+          }`}
+        >
+          {sidebarCollapsed ? (
+            <span
+              title={`Viewing as: ${activeRole.label}`}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#f6f6f4] text-[#4b5563]"
+            >
+              <ActiveRoleIcon className="h-4 w-4" strokeWidth={1.6} />
+            </span>
+          ) : (
+            <div className="min-w-0">
+              <p className="truncate font-medium text-[#4b5563]">{activeRole.label}</p>
+              <p className="mt-0.5 truncate text-[11px]">UCI Bank Marketing dataset</p>
+            </div>
+          )}
         </div>
       </aside>
 
@@ -344,7 +401,7 @@ export default function App() {
                 <X className="h-4 w-4" strokeWidth={1.6} />
               </button>
             </div>
-            {renderNavSections(() => setMobileMenuOpen(false))}
+            {renderNavSections({ onSelect: () => setMobileMenuOpen(false) })}
           </aside>
         </div>
       )}
