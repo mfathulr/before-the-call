@@ -279,76 +279,47 @@ export default function App() {
     }
   };
 
-  const renderTabButton = (item: NavItem) => {
+  const renderDockItem = (item: NavItem) => {
     const Icon = item.icon;
     const active = page === item.id;
     return (
       <button
         key={item.id}
         type="button"
+        aria-label={item.label}
+        title={item.label}
         onClick={() => setPage(item.id)}
-        className={`relative inline-flex h-11 shrink-0 items-center gap-2 px-3 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
+        className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-xl px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
           active
-            ? "font-semibold text-[#0f6b5c]"
-            : "font-medium text-[#4b5563] hover:text-[#111820]"
+            ? "bg-[#0f6b5c] font-medium text-white"
+            : "font-medium text-[#4b5563] hover:bg-[#f2f2ef] hover:text-[#111820]"
         }`}
       >
-        <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
-        <span className="whitespace-nowrap">{item.shortLabel}</span>
-        {active && (
-          <span className="absolute right-2 bottom-0 left-2 h-0.5 rounded-full bg-[#0f6b5c]" />
-        )}
+        <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+        <span className={active ? "inline whitespace-nowrap" : "hidden whitespace-nowrap sm:inline"}>
+          {item.shortLabel}
+        </span>
       </button>
     );
   };
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f6f6f4] text-[#111820]">
-      {/* Sticky Minimal Top Navigation Shell */}
+      {/* Quiet, Uncluttered Top Bar */}
       <header className="sticky top-0 z-30 border-b border-[#111820]/[0.08] bg-white">
         <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-6">
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => setPage(activeRole.defaultPage)}
-              className="flex items-baseline gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
-            >
-              <span className="text-[15px] font-semibold tracking-tight text-[#111820]">
-                Before the Call
-              </span>
-            </button>
-
-            {/* Business User: inline 3-tab nav directly in main top bar */}
-            {!isDevRole && (
-              <nav
-                aria-label="Primary navigation"
-                className="hidden items-center gap-1 md:flex"
-              >
-                {WORKSPACE_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const active = page === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setPage(item.id)}
-                      className={`relative inline-flex h-14 items-center gap-2 px-3 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
-                        active
-                          ? "font-semibold text-[#0f6b5c]"
-                          : "font-medium text-[#4b5563] hover:text-[#111820]"
-                      }`}
-                    >
-                      <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
-                      <span>{item.shortLabel}</span>
-                      {active && (
-                        <span className="absolute right-2 bottom-0 left-2 h-0.5 rounded-full bg-[#0f6b5c]" />
-                      )}
-                    </button>
-                  );
-                })}
-              </nav>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={() => setPage(activeRole.defaultPage)}
+            className="flex items-baseline gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
+          >
+            <span className="text-[15px] font-semibold tracking-tight text-[#111820]">
+              Before the Call
+            </span>
+            <span className="hidden text-xs text-[#737d8a] sm:inline">
+              Campaign targeting workspace
+            </span>
+          </button>
 
           <div className="flex items-center gap-3">
             {/* Live API Status / Wake-Up Control */}
@@ -358,7 +329,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 text-xs text-[#64707d]"
               >
                 <span className="h-2 w-2 rounded-full bg-[#0f6b5c]" />
-                <span className="hidden lg:inline">API online</span>
+                <span className="hidden md:inline">API online</span>
               </span>
             ) : (
               <button
@@ -477,30 +448,10 @@ export default function App() {
             </div>
           </div>
         </div>
-
-        {/* Sub-navigation tab bar: shown on DS/Dev (all screens) or Business User on small screens */}
-        <div
-          className={`border-t border-[#111820]/[0.06] bg-white ${
-            isDevRole ? "block" : "block md:hidden"
-          }`}
-        >
-          <nav
-            aria-label="Section navigation"
-            className="mx-auto flex max-w-[1360px] items-center gap-1 overflow-x-auto px-6"
-          >
-            {WORKSPACE_ITEMS.map(renderTabButton)}
-            {isDevRole && (
-              <>
-                <span className="mx-2 h-4 w-px shrink-0 bg-[#111820]/[0.12]" />
-                {GOVERNANCE_ITEMS.map(renderTabButton)}
-              </>
-            )}
-          </nav>
-        </div>
       </header>
 
-      {/* Main Content Canvas */}
-      <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 py-6">
+      {/* Main Content Canvas (bottom clearance for floating dock) */}
+      <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 pt-6 pb-28">
         {(apiStatus === "offline" || apiStatus === "waking") && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#b45309]/25 bg-[#fffbeb] px-5 py-3.5 text-xs text-[#78350f]">
             <div>
@@ -534,18 +485,29 @@ export default function App() {
             </h1>
             <p className="text-xs text-[#737d8a]">{activeNav.subtitle}</p>
           </div>
+          <span className="text-xs text-[#737d8a]">
+            UCI Bank Marketing dataset (CC BY 4.0)
+          </span>
         </div>
 
         <div key={`${page}-${refreshKey}`}>{renderPage()}</div>
       </main>
 
-      {/* Quiet Minimal Footer */}
-      <footer className="border-t border-[#111820]/[0.08] bg-white">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 px-6 py-3.5 text-xs text-[#737d8a]">
-          <span>Before the Call | UCI Bank Marketing dataset (CC BY 4.0)</span>
-          <span>Viewing as: {activeRole.label}</span>
+      {/* Floating Bottom Dock Navigation */}
+      <nav
+        aria-label="Workspace navigation dock"
+        className="fixed bottom-5 left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2"
+      >
+        <div className="flex items-center gap-1 overflow-x-auto rounded-2xl border border-[#111820]/[0.12] bg-white/95 p-1.5 shadow-[0_10px_30px_rgba(17,24,32,0.10)] backdrop-blur-sm">
+          {WORKSPACE_ITEMS.map(renderDockItem)}
+          {isDevRole && (
+            <>
+              <span className="mx-1 h-5 w-px shrink-0 bg-[#111820]/[0.12]" />
+              {GOVERNANCE_ITEMS.map(renderDockItem)}
+            </>
+          )}
         </div>
-      </footer>
+      </nav>
     </div>
   );
 }
