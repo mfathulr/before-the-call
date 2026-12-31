@@ -6,16 +6,12 @@ import {
   ChevronDown,
   Code2,
   LayoutDashboard,
-  Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
   Power,
   Scale,
   SlidersHorizontal,
   Target,
   UserCircle2,
   Users,
-  X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { api } from "./lib/api";
@@ -31,6 +27,7 @@ import type { CampaignPlan, ExperimentName, PageId, UserRole } from "./types/api
 interface NavItem {
   id: PageId;
   label: string;
+  shortLabel: string;
   subtitle: string;
   section: "workspace" | "governance";
   icon: typeof LayoutDashboard;
@@ -78,82 +75,74 @@ const ROLE_CONFIGS: RoleConfig[] = [
   },
 ];
 
-const NAV_SECTIONS: Array<{
-  key: "workspace" | "governance";
-  heading: string;
-  items: NavItem[];
-}> = [
+const WORKSPACE_ITEMS: NavItem[] = [
   {
-    key: "workspace",
-    heading: "Decision workspace",
-    items: [
-      {
-        id: "overview",
-        label: "Campaign overview",
-        subtitle: "Decision brief and expected return",
-        section: "workspace",
-        icon: LayoutDashboard,
-      },
-      {
-        id: "simulator",
-        label: "Campaign simulator",
-        subtitle: "Budget, capacity and scenarios",
-        section: "workspace",
-        icon: SlidersHorizontal,
-      },
-      {
-        id: "customers",
-        label: "Call list explorer",
-        subtitle: "Prioritized list and CSV export",
-        section: "workspace",
-        icon: Users,
-      },
-    ],
+    id: "overview",
+    label: "Campaign overview",
+    shortLabel: "Overview",
+    subtitle: "Decision brief and expected return",
+    section: "workspace",
+    icon: LayoutDashboard,
   },
   {
-    key: "governance",
-    heading: "Model governance",
-    items: [
-      {
-        id: "models",
-        label: "Model performance",
-        subtitle: "6-model benchmark and Optuna",
-        section: "governance",
-        icon: BarChart3,
-      },
-      {
-        id: "calibration",
-        label: "Probability reliability",
-        subtitle: "Calibration, CI and multi-seed",
-        section: "governance",
-        icon: Activity,
-      },
-      {
-        id: "fairness",
-        label: "Responsible modeling",
-        subtitle: "Subgroup metrics and disparity",
-        section: "governance",
-        icon: Scale,
-      },
-      {
-        id: "methodology",
-        label: "Research & methodology",
-        subtitle: "Provenance, policy and caveats",
-        section: "governance",
-        icon: BookOpen,
-      },
-    ],
+    id: "simulator",
+    label: "Campaign simulator",
+    shortLabel: "Simulator",
+    subtitle: "Budget, capacity and scenarios",
+    section: "workspace",
+    icon: SlidersHorizontal,
+  },
+  {
+    id: "customers",
+    label: "Call list explorer",
+    shortLabel: "Call list",
+    subtitle: "Prioritized list and CSV export",
+    section: "workspace",
+    icon: Users,
   },
 ];
 
-const ALL_NAV_ITEMS: NavItem[] = NAV_SECTIONS.flatMap((s) => s.items);
+const GOVERNANCE_ITEMS: NavItem[] = [
+  {
+    id: "models",
+    label: "Model performance",
+    shortLabel: "Models",
+    subtitle: "6-model benchmark and Optuna",
+    section: "governance",
+    icon: BarChart3,
+  },
+  {
+    id: "calibration",
+    label: "Probability reliability",
+    shortLabel: "Reliability",
+    subtitle: "Calibration, CI and multi-seed",
+    section: "governance",
+    icon: Activity,
+  },
+  {
+    id: "fairness",
+    label: "Responsible modeling",
+    shortLabel: "Fairness",
+    subtitle: "Subgroup metrics and disparity",
+    section: "governance",
+    icon: Scale,
+  },
+  {
+    id: "methodology",
+    label: "Research & methodology",
+    shortLabel: "Methodology",
+    subtitle: "Provenance, policy and caveats",
+    section: "governance",
+    icon: BookOpen,
+  },
+];
+
+const ALL_NAV_ITEMS: NavItem[] = [...WORKSPACE_ITEMS, ...GOVERNANCE_ITEMS];
 
 export default function App() {
   const [role, setRole] = useState<UserRole>("business_user");
   const [page, setPage] = useState<PageId>("overview");
   const [experiment, setExperiment] = useState<ExperimentName>("experiment_b");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [tierFilter, setTierFilter] = useState<string>("all");
   const [apiStatus, setApiStatus] = useState<"checking" | "online" | "waking" | "offline">(
@@ -230,12 +219,6 @@ export default function App() {
 
   const activeRole = ROLE_CONFIGS.find((r) => r.id === role) ?? ROLE_CONFIGS[0];
   const isDevRole = role === "ds_dev";
-
-  const visibleSections = NAV_SECTIONS.map((sec) => ({
-    ...sec,
-    items: sec.items.filter((item) => activeRole.allowedPages.includes(item.id)),
-  })).filter((sec) => sec.items.length > 0);
-
   const activeNav = ALL_NAV_ITEMS.find((item) => item.id === page) ?? ALL_NAV_ITEMS[0];
 
   const handleSelectRole = (nextRoleId: UserRole) => {
@@ -296,165 +279,78 @@ export default function App() {
     }
   };
 
-  const renderNavSections = (options?: { collapsed?: boolean; onSelect?: () => void }) => {
-    const collapsed = options?.collapsed ?? false;
+  const renderTabButton = (item: NavItem) => {
+    const Icon = item.icon;
+    const active = page === item.id;
     return (
-      <nav className={`flex-1 overflow-y-auto py-4 ${collapsed ? "px-2" : "px-3"}`}>
-        {visibleSections.map((group, groupIdx) => (
-          <div key={group.key} className={groupIdx > 0 ? "mt-5" : ""}>
-            {collapsed ? (
-              groupIdx > 0 && <div className="mx-2 mb-3 border-t border-[#111820]/[0.08]" />
-            ) : (
-              <p className="mb-2 truncate px-3 text-xs font-medium text-[#737d8a]">
-                {group.heading}
-              </p>
-            )}
-            <div className="space-y-1">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const active = page === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-label={item.label}
-                    title={collapsed ? item.label : undefined}
-                    onClick={() => {
-                      setPage(item.id);
-                      options?.onSelect?.();
-                    }}
-                    className={`relative flex h-9 w-full items-center rounded-lg text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
-                      collapsed ? "justify-center px-0" : "gap-2.5 px-3 text-left"
-                    } ${
-                      active
-                        ? "bg-[#0f6b5c]/[0.08] font-semibold text-[#0f6b5c]"
-                        : "font-medium text-[#4b5563] hover:bg-[#f2f2ef] hover:text-[#111820]"
-                    }`}
-                  >
-                    {active && (
-                      <span className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-[#0f6b5c]" />
-                    )}
-                    <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-                    {!collapsed && <span className="truncate whitespace-nowrap">{item.label}</span>}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </nav>
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => setPage(item.id)}
+        className={`relative inline-flex h-11 shrink-0 items-center gap-2 px-3 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
+          active
+            ? "font-semibold text-[#0f6b5c]"
+            : "font-medium text-[#4b5563] hover:text-[#111820]"
+        }`}
+      >
+        <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+        <span className="whitespace-nowrap">{item.shortLabel}</span>
+        {active && (
+          <span className="absolute right-2 bottom-0 left-2 h-0.5 rounded-full bg-[#0f6b5c]" />
+        )}
+      </button>
     );
   };
 
-  const ActiveRoleIcon = activeRole.icon;
-
   return (
-    <div className="flex min-h-screen bg-[#f6f6f4] text-[#111820]">
-      {/* Desktop Sidebar */}
-      <aside
-        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#111820]/[0.08] bg-white transition-[width] duration-200 ease-out lg:flex ${
-          sidebarCollapsed ? "w-16" : "w-64"
-        }`}
-      >
-        <div
-          className={`flex items-center border-b border-[#111820]/[0.08] ${
-            sidebarCollapsed ? "justify-center px-2 py-4" : "justify-between px-4 py-4"
-          }`}
-        >
-          {!sidebarCollapsed && (
-            <div className="min-w-0 pr-2">
-              <h1 className="truncate text-[15px] font-semibold tracking-tight text-[#111820]">
-                Before the Call
-              </h1>
-              <p className="truncate text-[11px] text-[#737d8a]">
-                Campaign targeting workspace
-              </p>
-            </div>
-          )}
-          <button
-            type="button"
-            onClick={() => setSidebarCollapsed((c) => !c)}
-            aria-expanded={!sidebarCollapsed}
-            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#64707d] transition-colors hover:bg-[#f2f2ef] hover:text-[#111820] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
-          >
-            {sidebarCollapsed ? (
-              <PanelLeftOpen className="h-4 w-4" strokeWidth={1.6} />
-            ) : (
-              <PanelLeftClose className="h-4 w-4" strokeWidth={1.6} />
-            )}
-          </button>
-        </div>
-
-        {renderNavSections({ collapsed: sidebarCollapsed })}
-
-        <div
-          className={`border-t border-[#111820]/[0.08] py-4 text-xs text-[#737d8a] ${
-            sidebarCollapsed ? "flex justify-center px-2" : "px-5"
-          }`}
-        >
-          {sidebarCollapsed ? (
-            <span
-              title={`Viewing as: ${activeRole.label}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#f6f6f4] text-[#4b5563]"
-            >
-              <ActiveRoleIcon className="h-4 w-4" strokeWidth={1.6} />
-            </span>
-          ) : (
-            <div className="min-w-0">
-              <p className="truncate font-medium text-[#4b5563]">{activeRole.label}</p>
-              <p className="mt-0.5 truncate text-[11px]">UCI Bank Marketing dataset</p>
-            </div>
-          )}
-        </div>
-      </aside>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-[#111820]/30"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <aside className="relative z-10 flex w-64 flex-col bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-[#111820]/[0.08] px-4 py-4">
-              <span className="text-sm font-semibold">Before the Call</span>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation"
-                className="rounded-lg p-1 text-[#4b5563] hover:bg-[#f2f2ef]"
-              >
-                <X className="h-4 w-4" strokeWidth={1.6} />
-              </button>
-            </div>
-            {renderNavSections({ onSelect: () => setMobileMenuOpen(false) })}
-          </aside>
-        </div>
-      )}
-
-      {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#111820]/[0.08] bg-white px-6 py-3.5">
-          <div className="flex items-center gap-3">
+    <div className="flex min-h-screen flex-col bg-[#f6f6f4] text-[#111820]">
+      {/* Sticky Minimal Top Navigation Shell */}
+      <header className="sticky top-0 z-30 border-b border-[#111820]/[0.08] bg-white">
+        <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-6">
+          <div className="flex items-center gap-6">
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="rounded-lg border border-[#111820]/[0.12] p-1.5 text-[#4b5563] lg:hidden"
-              aria-label="Open navigation"
+              onClick={() => setPage(activeRole.defaultPage)}
+              className="flex items-baseline gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
             >
-              <Menu className="h-4 w-4" strokeWidth={1.6} />
+              <span className="text-[15px] font-semibold tracking-tight text-[#111820]">
+                Before the Call
+              </span>
             </button>
-            <div>
-              <h2 className="text-[15px] font-semibold tracking-tight text-[#111820]">
-                {activeNav.label}
-              </h2>
-              <p className="text-xs text-[#737d8a]">{activeNav.subtitle}</p>
-            </div>
+
+            {/* Business User: inline 3-tab nav directly in main top bar */}
+            {!isDevRole && (
+              <nav
+                aria-label="Primary navigation"
+                className="hidden items-center gap-1 md:flex"
+              >
+                {WORKSPACE_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  const active = page === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setPage(item.id)}
+                      className={`relative inline-flex h-14 items-center gap-2 px-3 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
+                        active
+                          ? "font-semibold text-[#0f6b5c]"
+                          : "font-medium text-[#4b5563] hover:text-[#111820]"
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+                      <span>{item.shortLabel}</span>
+                      {active && (
+                        <span className="absolute right-2 bottom-0 left-2 h-0.5 rounded-full bg-[#0f6b5c]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+            )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-3">
             {/* Live API Status / Wake-Up Control */}
             {apiStatus === "online" ? (
               <span
@@ -462,7 +358,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 text-xs text-[#64707d]"
               >
                 <span className="h-2 w-2 rounded-full bg-[#0f6b5c]" />
-                <span className="hidden md:inline">API online</span>
+                <span className="hidden lg:inline">API online</span>
               </span>
             ) : (
               <button
@@ -473,15 +369,15 @@ export default function App() {
               >
                 <Power className="h-3.5 w-3.5" strokeWidth={1.7} />
                 {apiStatus === "waking" && wakeProgress
-                  ? `Activating API (${wakeProgress.attempt}/${wakeProgress.max})...`
+                  ? `Activating (${wakeProgress.attempt}/${wakeProgress.max})...`
                   : apiStatus === "checking"
-                    ? "Checking API..."
+                    ? "Checking..."
                     : "Activate API"}
               </button>
             )}
 
             {/* Scoring Mode / Experiment Switcher */}
-            <div className="inline-flex rounded-lg border border-[#111820]/[0.1] bg-[#f6f6f4] p-0.5 text-xs">
+            <div className="hidden rounded-lg border border-[#111820]/[0.1] bg-[#f6f6f4] p-0.5 text-xs sm:inline-flex">
               <button
                 type="button"
                 onClick={() => setExperiment("experiment_a")}
@@ -491,7 +387,7 @@ export default function App() {
                     : "text-[#64707d] hover:text-[#111820]"
                 }`}
               >
-                {isDevRole ? "Exp A: Strict pre-campaign" : "Customer profile only"}
+                {isDevRole ? "Exp A: Strict pre-campaign" : "Profile only"}
               </button>
               <button
                 type="button"
@@ -516,7 +412,7 @@ export default function App() {
                 className="inline-flex h-8 items-center gap-2 rounded-lg border border-[#111820]/[0.12] bg-white px-2.5 text-xs font-medium text-[#111820] transition-colors hover:bg-[#f6f6f4] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
               >
                 <UserCircle2 className="h-4 w-4 text-[#0f6b5c]" strokeWidth={1.6} />
-                <span className="hidden sm:inline">{activeRole.shortLabel}</span>
+                <span>{activeRole.shortLabel}</span>
                 <ChevronDown className="h-3.5 w-3.5 text-[#737d8a]" strokeWidth={1.6} />
               </button>
 
@@ -580,37 +476,76 @@ export default function App() {
               )}
             </div>
           </div>
-        </header>
+        </div>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-6">
-          {(apiStatus === "offline" || apiStatus === "waking") && (
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#b45309]/25 bg-[#fffbeb] px-5 py-3.5 text-xs text-[#78350f]">
-              <div>
-                <p className="font-semibold text-[#92400e]">
-                  {apiStatus === "waking"
-                    ? "Waking backend API server..."
-                    : "Backend API is currently idle or offline"}
-                </p>
-                <p className="mt-0.5 text-[#92400e]/90">
-                  {apiStatus === "waking" && wakeProgress
-                    ? `Checking /api/health (attempt ${wakeProgress.attempt} of ${wakeProgress.max}). Render free tier usually takes 30 to 50 seconds to wake.`
-                    : "Free-tier hosting sleeps after inactivity. Click Activate API to wake the service and refresh data automatically."}
-                </p>
-              </div>
-              <button
-                type="button"
-                disabled={apiStatus === "waking"}
-                onClick={() => void handleActivateApi()}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#0f6b5c] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#0c564a] disabled:opacity-60"
-              >
-                <Power className="h-3.5 w-3.5" strokeWidth={1.7} />
-                {apiStatus === "waking" ? "Activating..." : "Activate API"}
-              </button>
+        {/* Sub-navigation tab bar: shown on DS/Dev (all screens) or Business User on small screens */}
+        <div
+          className={`border-t border-[#111820]/[0.06] bg-white ${
+            isDevRole ? "block" : "block md:hidden"
+          }`}
+        >
+          <nav
+            aria-label="Section navigation"
+            className="mx-auto flex max-w-[1360px] items-center gap-1 overflow-x-auto px-6"
+          >
+            {WORKSPACE_ITEMS.map(renderTabButton)}
+            {isDevRole && (
+              <>
+                <span className="mx-2 h-4 w-px shrink-0 bg-[#111820]/[0.12]" />
+                {GOVERNANCE_ITEMS.map(renderTabButton)}
+              </>
+            )}
+          </nav>
+        </div>
+      </header>
+
+      {/* Main Content Canvas */}
+      <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 py-6">
+        {(apiStatus === "offline" || apiStatus === "waking") && (
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#b45309]/25 bg-[#fffbeb] px-5 py-3.5 text-xs text-[#78350f]">
+            <div>
+              <p className="font-semibold text-[#92400e]">
+                {apiStatus === "waking"
+                  ? "Waking backend API server..."
+                  : "Backend API is currently idle or offline"}
+              </p>
+              <p className="mt-0.5 text-[#92400e]/90">
+                {apiStatus === "waking" && wakeProgress
+                  ? `Checking /api/health (attempt ${wakeProgress.attempt} of ${wakeProgress.max}). Render free tier usually takes 30 to 50 seconds to wake.`
+                  : "Free-tier hosting sleeps after inactivity. Click Activate API to wake the service and refresh data automatically."}
+              </p>
             </div>
-          )}
-          <div key={`${page}-${refreshKey}`}>{renderPage()}</div>
-        </main>
-      </div>
+            <button
+              type="button"
+              disabled={apiStatus === "waking"}
+              onClick={() => void handleActivateApi()}
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#0f6b5c] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#0c564a] disabled:opacity-60"
+            >
+              <Power className="h-3.5 w-3.5" strokeWidth={1.7} />
+              {apiStatus === "waking" ? "Activating..." : "Activate API"}
+            </button>
+          </div>
+        )}
+
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h1 className="text-lg font-semibold tracking-tight text-[#111820]">
+              {activeNav.label}
+            </h1>
+            <p className="text-xs text-[#737d8a]">{activeNav.subtitle}</p>
+          </div>
+        </div>
+
+        <div key={`${page}-${refreshKey}`}>{renderPage()}</div>
+      </main>
+
+      {/* Quiet Minimal Footer */}
+      <footer className="border-t border-[#111820]/[0.08] bg-white">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2 px-6 py-3.5 text-xs text-[#737d8a]">
+          <span>Before the Call | UCI Bank Marketing dataset (CC BY 4.0)</span>
+          <span>Viewing as: {activeRole.label}</span>
+        </div>
+      </footer>
     </div>
   );
 }
