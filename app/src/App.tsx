@@ -279,7 +279,30 @@ export default function App() {
     }
   };
 
-  const renderDockItem = (item: NavItem) => {
+  const renderVerticalDockItem = (item: NavItem) => {
+    const Icon = item.icon;
+    const active = page === item.id;
+    return (
+      <button
+        key={item.id}
+        type="button"
+        aria-label={item.label}
+        onClick={() => setPage(item.id)}
+        className={`group relative inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors focus-visible:outline-2 focus-visible:outline-[#0f6b5c] ${
+          active
+            ? "bg-[#0f6b5c] text-white"
+            : "text-[#4b5563] hover:bg-[#f2f2ef] hover:text-[#111820]"
+        }`}
+      >
+        <Icon className="h-4 w-4 shrink-0" strokeWidth={1.7} />
+        <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-lg bg-[#111820] px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+          {item.shortLabel}
+        </span>
+      </button>
+    );
+  };
+
+  const renderMobileDockItem = (item: NavItem) => {
     const Icon = item.icon;
     const active = page === item.id;
     return (
@@ -450,8 +473,8 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content Canvas (bottom clearance for floating dock) */}
-      <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 pt-6 pb-28">
+      {/* Main Content Canvas (left clearance for vertical dock on desktop, bottom clearance on mobile) */}
+      <main className="mx-auto w-full max-w-[1360px] flex-1 px-6 pt-6 pb-24 lg:pb-10 lg:pl-24">
         {(apiStatus === "offline" || apiStatus === "waking") && (
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#b45309]/25 bg-[#fffbeb] px-5 py-3.5 text-xs text-[#78350f]">
             <div>
@@ -493,17 +516,33 @@ export default function App() {
         <div key={`${page}-${refreshKey}`}>{renderPage()}</div>
       </main>
 
-      {/* Floating Bottom Dock Navigation */}
+      {/* Floating Vertical Left Dock (Desktop) */}
       <nav
         aria-label="Workspace navigation dock"
-        className="fixed bottom-5 left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2"
+        className="fixed top-1/2 left-4 z-40 hidden -translate-y-1/2 lg:block"
+      >
+        <div className="flex flex-col items-center gap-1 rounded-2xl border border-[#111820]/[0.12] bg-white/95 p-1.5 shadow-[0_10px_30px_rgba(17,24,32,0.10)] backdrop-blur-sm">
+          {WORKSPACE_ITEMS.map(renderVerticalDockItem)}
+          {isDevRole && (
+            <>
+              <span className="my-1 h-px w-6 bg-[#111820]/[0.12]" />
+              {GOVERNANCE_ITEMS.map(renderVerticalDockItem)}
+            </>
+          )}
+        </div>
+      </nav>
+
+      {/* Floating Bottom Dock (Mobile / Tablet) */}
+      <nav
+        aria-label="Mobile navigation dock"
+        className="fixed bottom-4 left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2 lg:hidden"
       >
         <div className="flex items-center gap-1 overflow-x-auto rounded-2xl border border-[#111820]/[0.12] bg-white/95 p-1.5 shadow-[0_10px_30px_rgba(17,24,32,0.10)] backdrop-blur-sm">
-          {WORKSPACE_ITEMS.map(renderDockItem)}
+          {WORKSPACE_ITEMS.map(renderMobileDockItem)}
           {isDevRole && (
             <>
               <span className="mx-1 h-5 w-px shrink-0 bg-[#111820]/[0.12]" />
-              {GOVERNANCE_ITEMS.map(renderDockItem)}
+              {GOVERNANCE_ITEMS.map(renderMobileDockItem)}
             </>
           )}
         </div>
