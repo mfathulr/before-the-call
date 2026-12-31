@@ -27,7 +27,48 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
+export interface HealthResponse {
+  status: string;
+  project: string;
+  version: string;
+  dataset: string;
+  split: string;
+  scored_population: number;
+}
+
 export const api = {
+  getHealth: async (timeoutMs = 8000): Promise<HealthResponse> => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetchJson<HealthResponse>("/api/health", {
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+
+  wakeUpApi: async (
+    onProgress?: (attempt: number, maxAttempts: number) => void,
+    maxAttempts = 10,
+    delayMs = 5000
+  ): Promise<boolean> => {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      onProgress?.(attempt, maxAttempts);
+      try {
+        const res = await api.getHealth(10000);
+        if (res.status === "ok") return true;
+      } catch {
+        // Ignore transient network / cold-start errors while waking
+      }
+      if (attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+    }
+    return false;
+  },
+
   getOverview: (experiment: ExperimentName) =>
     fetchJson<OverviewResponse>(`/api/overview?experiment=${experiment}`),
 

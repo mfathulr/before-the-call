@@ -9,6 +9,7 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  Power,
   Scale,
   SlidersHorizontal,
   Target,
@@ -17,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { api } from "./lib/api";
 import { CalibrationPage } from "./pages/CalibrationPage";
 import { CustomersPage } from "./pages/CustomersPage";
 import { FairnessPage } from "./pages/FairnessPage";
@@ -154,6 +156,11 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [tierFilter, setTierFilter] = useState<string>("all");
+  const [apiStatus, setApiStatus] = useState<"checking" | "online" | "waking" | "offline">(
+    "checking"
+  );
+  const [wakeProgress, setWakeProgress] = useState<{ attempt: number; max: number } | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
   const [plan, setPlan] = useState<CampaignPlan>({
     mode: "top_k_capacity",
     threshold: 0.2,
@@ -164,6 +171,45 @@ export default function App() {
   });
 
   const profileMenuRef = useRef<HTMLDivElement | null>(null);
+  const wakingRef = useRef(false);
+
+  const handleActivateApi = async () => {
+    if (wakingRef.current) return;
+    wakingRef.current = true;
+    setApiStatus("waking");
+    const ok = await api.wakeUpApi((attempt, max) => {
+      setWakeProgress({ attempt, max });
+    });
+    wakingRef.current = false;
+    setWakeProgress(null);
+    if (ok) {
+      setApiStatus("online");
+      setRefreshKey((k) => k + 1);
+    } else {
+      setApiStatus("offline");
+    }
+  };
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getHealth(5000)
+      .then(() => {
+        if (active) setApiStatus("online");
+      })
+      .catch(() => {
+        if (active) setApiStatus("offline");
+      });
+
+    const onWakeEvent = () => {
+      void handleActivateApi();
+    };
+    window.addEventListener("btc:wake-api", onWakeEvent);
+    return () => {
+      active = false;
+      window.removeEventListener("btc:wake-api", onWakeEvent);
+    };
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -409,6 +455,31 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {/* Live API Status / Wake-Up Control */}
+            {apiStatus === "online" ? (
+              <span
+                title="Backend API is reachable"
+                className="inline-flex items-center gap-1.5 text-xs text-[#64707d]"
+              >
+                <span className="h-2 w-2 rounded-full bg-[#0f6b5c]" />
+                <span className="hidden md:inline">API online</span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                disabled={apiStatus === "waking" || apiStatus === "checking"}
+                onClick={() => void handleActivateApi()}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#b45309]/30 bg-[#fffbeb] px-2.5 text-xs font-medium text-[#92400e] transition-colors hover:bg-[#fef3c7] disabled:opacity-70"
+              >
+                <Power className="h-3.5 w-3.5" strokeWidth={1.7} />
+                {apiStatus === "waking" && wakeProgress
+                  ? `Activating API (${wakeProgress.attempt}/${wakeProgress.max})...`
+                  : apiStatus === "checking"
+                    ? "Checking API..."
+                    : "Activate API"}
+              </button>
+            )}
+
             {/* Scoring Mode / Experiment Switcher */}
             <div className="inline-flex rounded-lg border border-[#111820]/[0.1] bg-[#f6f6f4] p-0.5 text-xs">
               <button
@@ -511,7 +582,34 @@ export default function App() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-6">{renderPage()}</main>
+        <main className="mx-auto w-full max-w-[1440px] flex-1 p-6">
+          {(apiStatus === "offline" || apiStatus === "waking") && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#b45309]/25 bg-[#fffbeb] px-5 py-3.5 text-xs text-[#78350f]">
+              <div>
+                <p className="font-semibold text-[#92400e]">
+                  {apiStatus === "waking"
+                    ? "Waking backend API server..."
+                    : "Backend API is currently idle or offline"}
+                </p>
+                <p className="mt-0.5 text-[#92400e]/90">
+                  {apiStatus === "waking" && wakeProgress
+                    ? `Checking /api/health (attempt ${wakeProgress.attempt} of ${wakeProgress.max}). Render free tier usually takes 30 to 50 seconds to wake.`
+                    : "Free-tier hosting sleeps after inactivity. Click Activate API to wake the service and refresh data automatically."}
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={apiStatus === "waking"}
+                onClick={() => void handleActivateApi()}
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#0f6b5c] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#0c564a] disabled:opacity-60"
+              >
+                <Power className="h-3.5 w-3.5" strokeWidth={1.7} />
+                {apiStatus === "waking" ? "Activating..." : "Activate API"}
+              </button>
+            </div>
+          )}
+          <div key={`${page}-${refreshKey}`}>{renderPage()}</div>
+        </main>
       </div>
     </div>
   );

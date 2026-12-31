@@ -72,10 +72,29 @@ export function LoadingPanel({ label = "Loading campaign data..." }: { label?: s
 }
 
 export function ErrorPanel({ message }: { message: string }) {
+  const triggerWake = () => {
+    window.dispatchEvent(new CustomEvent("btc:wake-api"));
+  };
+
   return (
     <div className="rounded-xl border border-[#b91c1c]/20 bg-[#fef2f2] p-5 text-sm text-[#7f1d1d]">
-      <p className="font-medium">Unable to load data from backend API</p>
-      <p className="mt-1 font-mono text-xs text-[#991b1b]">{message}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="font-semibold">Unable to reach backend API</p>
+          <p className="mt-1 text-xs text-[#991b1b]">
+            The API server may be sleeping (Render free tier idles after 15 minutes) or still
+            starting up. Click Activate API to wake it and reload automatically.
+          </p>
+          <p className="mt-2 font-mono text-[11px] text-[#991b1b]/80">{message}</p>
+        </div>
+        <button
+          type="button"
+          onClick={triggerWake}
+          className="h-9 shrink-0 rounded-lg bg-[#0f6b5c] px-4 text-xs font-medium text-white transition-colors hover:bg-[#0c564a] focus-visible:outline-2 focus-visible:outline-[#0f6b5c]"
+        >
+          Activate API & retry
+        </button>
+      </div>
     </div>
   );
 }
